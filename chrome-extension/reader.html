@@ -1,0 +1,2803 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumina 双语文档对照阅读器</title>
+  <link rel="stylesheet" href="vendor/katex/katex.min.css" />
+  <style>
+    @property --beam-angle {
+      syntax: "<angle>";
+      inherits: false;
+      initial-value: 0deg;
+    }
+    :root {
+      color-scheme: light dark;
+      --bg: #edf2f9;
+      --surface: #ffffff;
+      --glass: linear-gradient(160deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 251, 255, 0.86) 58%, rgba(243, 248, 255, 0.9) 100%);
+      --glass-bar: rgba(255, 255, 255, 0.82);
+      --glass-border: rgba(255, 255, 255, 0.94);
+      --border: rgba(15, 23, 42, 0.085);
+      --rim-top: rgba(255, 255, 255, 0.98);
+      --text: #0f172a;
+      --text-body: #1e293b;
+      --muted: #64748b;
+      --accent: #0071e3;
+      --accent-soft: rgba(0, 113, 227, 0.14);
+      --hover: rgba(15, 23, 42, 0.045);
+      --row-hover: rgba(15, 23, 42, 0.024);
+      --target-bg: rgba(248, 250, 252, 0.55);
+      --interleaved-bg: rgba(15, 23, 42, 0.028);
+      --well: rgba(255, 255, 255, 0.68);
+      --hl-hover: rgba(14, 165, 233, 0.11);
+      --hl-active-bg: rgba(14, 165, 233, 0.2);
+      --hl-active-ring: rgba(2, 132, 199, 0.45);
+      --mark-bg: rgba(252, 211, 77, 0.68);
+      --mark-line: #f59e0b;
+      --shadow: 0 22px 54px -20px rgba(15, 23, 42, 0.18), 0 4px 12px -4px rgba(15, 23, 42, 0.07);
+      --reader-font-size: 15px;
+      --reader-line-height: 1.84;
+      --reader-source-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Segoe UI", sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #080b12;
+        --surface: #121723;
+        --glass: linear-gradient(160deg, rgba(24, 30, 44, 0.94) 0%, rgba(17, 22, 33, 0.9) 55%, rgba(14, 18, 28, 0.95) 100%);
+        --glass-bar: rgba(18, 23, 34, 0.84);
+        --glass-border: rgba(255, 255, 255, 0.14);
+        --border: rgba(255, 255, 255, 0.095);
+        --rim-top: rgba(255, 255, 255, 0.18);
+        --text: #f1f5f9;
+        --text-body: #d8e1ed;
+        --muted: #94a3b8;
+        --accent: #4ea5ff;
+        --accent-soft: rgba(78, 165, 255, 0.2);
+        --hover: rgba(255, 255, 255, 0.07);
+        --row-hover: rgba(255, 255, 255, 0.03);
+        --target-bg: rgba(255, 255, 255, 0.018);
+        --interleaved-bg: rgba(255, 255, 255, 0.035);
+        --well: rgba(255, 255, 255, 0.055);
+        --hl-hover: rgba(56, 189, 248, 0.14);
+        --hl-active-bg: rgba(56, 189, 248, 0.24);
+        --hl-active-ring: rgba(56, 189, 248, 0.5);
+        --mark-bg: rgba(251, 191, 36, 0.35);
+        --mark-line: #fbbf24;
+        --shadow: 0 26px 64px -18px rgba(0, 0, 0, 0.75), 0 4px 14px -4px rgba(0, 0, 0, 0.5);
+      }
+    }
+    /* Explicit Paper / Sepia / Dark Reading Themes */
+    body[data-reader-theme="paper"] {
+      color-scheme: light;
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --glass: #ffffff;
+      --glass-bar: rgba(255, 255, 255, 0.92);
+      --glass-border: rgba(15, 23, 42, 0.08);
+      --border: rgba(15, 23, 42, 0.085);
+      --rim-top: rgba(255, 255, 255, 1);
+      --text: #0f172a;
+      --text-body: #1e293b;
+      --muted: #64748b;
+      --accent: #0071e3;
+      --accent-soft: rgba(0, 113, 227, 0.13);
+      --hover: rgba(15, 23, 42, 0.05);
+      --row-hover: rgba(15, 23, 42, 0.022);
+      --target-bg: #fafbfd;
+      --interleaved-bg: #f6f8fb;
+      --well: rgba(15, 23, 42, 0.04);
+      background-image: none;
+    }
+    body[data-reader-theme="sepia"] {
+      color-scheme: light;
+      --bg: #ede3cf;
+      --surface: #f7f0e1;
+      --glass: #f7f0e1;
+      --glass-bar: rgba(244, 235, 217, 0.94);
+      --glass-border: rgba(92, 70, 38, 0.14);
+      --border: rgba(92, 70, 38, 0.13);
+      --rim-top: rgba(255, 251, 240, 0.85);
+      --text: #2c2214;
+      --text-body: #3c2f1d;
+      --muted: #78654b;
+      --accent: #0b65c2;
+      --accent-soft: rgba(11, 101, 194, 0.13);
+      --hover: rgba(92, 70, 38, 0.075);
+      --row-hover: rgba(92, 70, 38, 0.035);
+      --target-bg: #f2e8d4;
+      --interleaved-bg: #efe4ce;
+      --well: rgba(92, 70, 38, 0.06);
+      --hl-hover: rgba(180, 130, 50, 0.14);
+      --hl-active-bg: rgba(180, 130, 50, 0.22);
+      --hl-active-ring: rgba(161, 106, 28, 0.45);
+      background-image: none;
+    }
+    body[data-reader-theme="dark"] {
+      color-scheme: dark;
+      --bg: #090d16;
+      --surface: #121826;
+      --glass: #121826;
+      --glass-bar: rgba(18, 24, 38, 0.92);
+      --glass-border: rgba(255, 255, 255, 0.11);
+      --border: rgba(255, 255, 255, 0.09);
+      --rim-top: rgba(255, 255, 255, 0.12);
+      --text: #f1f5f9;
+      --text-body: #d6dfec;
+      --muted: #8e9db3;
+      --accent: #58a6ff;
+      --accent-soft: rgba(88, 166, 255, 0.2);
+      --hover: rgba(255, 255, 255, 0.075);
+      --row-hover: rgba(255, 255, 255, 0.028);
+      --target-bg: #151c2c;
+      --interleaved-bg: rgba(255, 255, 255, 0.036);
+      --well: rgba(255, 255, 255, 0.06);
+      background-image: none;
+    }
+    body[data-serif-source="true"] {
+      --reader-source-font: Georgia, "Times New Roman", "Songti SC", "Noto Serif SC", serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(65% 50% at 8% 0%, rgba(147, 197, 253, 0.28), transparent 65%),
+        radial-gradient(60% 48% at 92% 100%, rgba(196, 181, 253, 0.22), transparent 65%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-reader-theme="paper"]):not([data-reader-theme="sepia"]) {
+        background-image:
+          radial-gradient(65% 50% at 8% 0%, rgba(37, 99, 235, 0.18), transparent 65%),
+          radial-gradient(60% 48% at 92% 100%, rgba(99, 102, 241, 0.14), transparent 65%);
+      }
+    }
+
+    /* Sticky Compact 3-Zone Topbar (~54px) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--glass-bar);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border-bottom: 1px solid var(--border);
+    }
+    body.is-zen .topbar { display: none; }
+    .topbar-inner {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 8px 18px;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .topbar-zone {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .topbar-zone-left { flex: 1 1 auto; min-width: 0; }
+    .topbar-zone-center { flex: 0 0 auto; }
+    .topbar-zone-right { flex: 0 0 auto; }
+    .brand {
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+      color: var(--text);
+    }
+    .doc-meta-chip {
+      font-size: 12.5px;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 240px;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    /* Zen Mode Minimal Floating Exit Bar */
+    .zen-bar {
+      display: none;
+      position: fixed;
+      top: 10px;
+      right: 14px;
+      z-index: 65;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--glass-bar);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 10px 28px -10px rgba(15, 23, 42, 0.28);
+    }
+    body.is-zen .zen-bar { display: flex; }
+    body.is-zen .workspace {
+      max-width: none;
+      margin: 0;
+      padding: 0;
+    }
+    body.is-zen .crystal-panel {
+      border-radius: 0;
+      border: none;
+      outline: none;
+      min-height: 100vh;
+      box-shadow: none;
+    }
+    body.is-zen .col-headers { display: none; }
+    body.is-zen .pdf-orig-grid { height: 100vh; }
+    .glass-btn {
+      border: 1px solid var(--border);
+      background: var(--well);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: inset 0 1px 0 var(--rim-top);
+      transition: background 140ms ease, border-color 140ms ease, transform 120ms ease;
+    }
+    .glass-btn:hover { background: var(--hover); border-color: var(--accent); }
+    .glass-btn:active { transform: scale(0.97); }
+    .primary-btn {
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: linear-gradient(180deg, #1683f2 0%, #006ad6 100%);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 6px 16px -6px rgba(0, 113, 227, 0.5);
+      transition: filter 140ms ease, transform 120ms ease;
+    }
+    .primary-btn:hover { filter: brightness(1.06); }
+    .primary-btn:active { transform: scale(0.97); }
+    .select-glass {
+      border: 1px solid var(--border);
+      background: var(--well);
+      color: var(--text);
+      padding: 7px 10px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 500;
+      outline: none;
+      cursor: pointer;
+    }
+    .lang-pair-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px 6px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--well);
+    }
+    .lang-pair-select {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      padding: 5px 4px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 500;
+      outline: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .lang-pair-select:hover {
+      background: rgba(15, 23, 42, 0.05);
+    }
+    .lang-pair-swap {
+      border: none;
+      background: transparent;
+      color: var(--accent, #0071e3);
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 140ms ease, transform 120ms ease;
+    }
+    .lang-pair-swap:hover {
+      background: rgba(0, 113, 227, 0.1);
+    }
+    .lang-pair-swap:active {
+      transform: scale(0.94);
+    }
+    .progress-track {
+      height: 3px;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.05);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0071e3 0%, #38bdf8 50%, #6366f1 100%);
+      transition: width 260ms ease;
+    }
+
+    /* Main Workspace Container */
+    .workspace {
+      max-width: var(--workspace-max-w, 1360px);
+      margin: 22px auto 48px;
+      padding: 0 24px;
+      position: relative;
+    }
+    .crystal-panel {
+      position: relative;
+      background: var(--glass);
+      backdrop-filter: blur(36px) saturate(215%);
+      -webkit-backdrop-filter: blur(36px) saturate(215%);
+      border: 1px solid var(--glass-border);
+      outline: 0.5px solid var(--border);
+      border-radius: 26px;
+      box-shadow: inset 0 1.5px 0 var(--rim-top), var(--shadow);
+      overflow: hidden;
+    }
+    .ws-resize-edge {
+      position: absolute;
+      top: 24px;
+      bottom: 24px;
+      width: 8px;
+      cursor: ew-resize;
+      z-index: 15;
+    }
+    .ws-resize-edge.left { left: 0; }
+    .ws-resize-edge.right { right: 0; }
+
+    /* Empty Dropzone (decorative non-text surface: localized border spotlight + restrained <=2deg tilt) */
+    .dropzone {
+      position: relative;
+      padding: 76px 32px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      border-radius: 26px;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dropzone::before,
+    .dropzone::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: var(--spot-opacity, 0);
+      transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dropzone::before {
+      background: radial-gradient(
+        340px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(56, 189, 248, 0.08),
+        transparent 62%
+      );
+      z-index: 0;
+    }
+    .dropzone::after {
+      padding: 1.5px;
+      background: radial-gradient(
+        260px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(0, 113, 227, 0.45),
+        rgba(56, 189, 248, 0.22) 38%,
+        transparent 72%
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      z-index: 2;
+    }
+    .dropzone > * {
+      position: relative;
+      z-index: 1;
+    }
+    .drop-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      background: var(--well);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 var(--rim-top);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+    .dropzone h1 {
+      margin: 6px 0 0;
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .dropzone p {
+      margin: 0;
+      max-width: 540px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+    .chip-row {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .chip-sep {
+      opacity: 0.45;
+      user-select: none;
+    }
+    .status-banner {
+      display: none;
+      padding: 10px 20px;
+      font-size: 12.5px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(239, 68, 68, 0.08);
+      color: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      .status-banner { color: #fca5a5; }
+    }
+    .status-banner.visible { display: block; }
+    .bookshelf-drawer {
+      display: none;
+      padding: 12px 22px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--well);
+    }
+    .bookshelf-drawer.visible { display: block; }
+    .bookshelf-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .bookshelf-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .bookshelf-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--glass-bar);
+      color: var(--text);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .bookshelf-item:hover { border-color: var(--accent); }
+    .bookshelf-item-meta { color: var(--muted); font-size: 11px; }
+    .bookshelf-del {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 13px;
+      line-height: 1;
+    }
+    .bookshelf-del:hover { color: #dc2626; }
+
+    /* Dual Column Reader Deck */
+    .reader-view { display: none; position: relative; }
+    .reader-view.visible { display: block; }
+    .split-resizer {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--split-left, 50%);
+      width: 12px;
+      margin-left: -6px;
+      z-index: 18;
+      cursor: col-resize;
+      display: flex;
+      justify-content: center;
+    }
+    .split-resizer::after {
+      content: "";
+      width: 2px;
+      height: 100%;
+      background: transparent;
+      transition: background 140ms ease;
+    }
+    .split-resizer:hover::after,
+    .split-resizer.dragging::after {
+      background: var(--accent);
+    }
+    .col-headers {
+      display: grid;
+      grid-template-columns: var(--split-left, 50%) 1fr;
+      border-bottom: 1px solid var(--border);
+      background: var(--well);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .col-header {
+      padding: 10px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .col-header:first-child { border-right: 1px solid var(--border); }
+
+    .deck { display: flex; flex-direction: column; padding: 6px 0 18px; }
+    .page-divider {
+      padding: 6px 26px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--hover);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin: 8px 0 4px;
+    }
+    .para-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: var(--split-left, 50%) 1fr;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 120px;
+      contain: layout style;
+      transition: background 140ms ease;
+    }
+    .para-row:hover {
+      background: var(--row-hover);
+    }
+    @media (max-width: 860px) {
+      .col-headers, .split-resizer { display: none; }
+      .para-row { grid-template-columns: 1fr; }
+      .pane-source { border-right: none; border-bottom: 1px dashed var(--border); }
+    }
+    .pane-source, .pane-target {
+      padding: 13px 26px;
+    }
+    .pane-source { border-right: 1px solid var(--border); }
+    .pane-target { background: var(--target-bg); }
+    .pane-source .para-text { font-family: var(--reader-source-font); }
+
+    /* Interleaved & Single-Column Reading Layouts */
+    .reader-view[data-layout="interleaved"] .col-headers,
+    .reader-view[data-layout="interleaved"] .split-resizer,
+    .reader-view[data-layout="target-only"] .col-headers,
+    .reader-view[data-layout="target-only"] .split-resizer,
+    .reader-view[data-layout="source-only"] .col-headers,
+    .reader-view[data-layout="source-only"] .split-resizer {
+      display: none;
+    }
+    .reader-view[data-layout="interleaved"] .para-row {
+      grid-template-columns: 1fr;
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 6px 24px;
+      border-radius: 14px;
+    }
+    .reader-view[data-layout="interleaved"] .pane-source {
+      border-right: none;
+      border-bottom: none;
+      padding: 8px 4px 5px;
+    }
+    .reader-view[data-layout="interleaved"] .pane-target {
+      background: var(--interleaved-bg);
+      border-left: 2.5px solid var(--accent-soft);
+      border-radius: 10px;
+      padding: 8px 14px;
+      margin-bottom: 4px;
+    }
+    .reader-view[data-layout="target-only"] .para-row,
+    .reader-view[data-layout="source-only"] .para-row {
+      grid-template-columns: 1fr;
+      max-width: 780px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .reader-view[data-layout="target-only"] .pane-source { display: none; }
+    .reader-view[data-layout="target-only"] .pane-target { background: transparent; padding: 11px 24px; }
+    .reader-view[data-layout="source-only"] .pane-target { display: none; }
+    .reader-view[data-layout="source-only"] .pane-source { border-right: none; padding: 11px 24px; }
+    .reader-view[data-layout="source-only"] .para-act-btn[data-para-action="retranslate"],
+    .reader-view[data-layout="source-only"] .para-act-btn[data-para-action="edit"] {
+      display: none;
+    }
+
+    /* Paragraph Hover Quick Action Bar */
+    .para-actions {
+      position: absolute;
+      top: 6px;
+      right: 12px;
+      z-index: 6;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px 4px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--glass-bar);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.16);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 140ms ease;
+    }
+    .para-row:hover > .para-actions,
+    .para-row:focus-within > .para-actions,
+    .pdf-tr-para-card:hover > .para-actions,
+    .pdf-tr-para-card:focus-within > .para-actions {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .para-act-btn {
+      width: 24px;
+      height: 24px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: background 120ms ease, color 120ms ease;
+    }
+    .para-act-btn:hover { background: var(--hover); color: var(--accent); }
+    .para-act-btn.is-done { color: #10b981; }
+
+    .para-text {
+      margin: 0;
+      font-size: var(--reader-font-size, 15px);
+      line-height: var(--reader-line-height, 1.84);
+      color: var(--text-body);
+      word-break: break-word;
+    }
+    .para-text.is-heading {
+      font-size: 17.5px;
+      font-weight: 650;
+      line-height: 1.45;
+      color: var(--text);
+      letter-spacing: -0.015em;
+    }
+    .sent {
+      border-radius: 6px;
+      padding: 1px 2px;
+      transition: background 140ms ease, box-shadow 140ms ease;
+      cursor: text;
+    }
+    .sent.is-hovered { background: var(--hl-hover); }
+    .sent.is-active {
+      background: var(--hl-active-bg);
+      box-shadow: 0 0 0 1px var(--hl-active-ring);
+      color: var(--text);
+    }
+    .sent-skeleton {
+      display: inline-block;
+      width: 120px;
+      height: 14px;
+      vertical-align: middle;
+      border-radius: 6px;
+      margin: 2px 6px 2px 0;
+      background: var(--hover);
+      animation: luminaPulse 1.4s ease-in-out infinite;
+    }
+    .sent-skeleton[data-prioritize-pid] {
+      cursor: pointer;
+    }
+    .sent-skeleton[data-prioritize-pid]:hover {
+      background: var(--accent-soft);
+    }
+    @keyframes luminaPulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.95; }
+    }
+    mark.lumina-spot {
+      background: var(--mark-bg);
+      color: inherit;
+      border-radius: 4px;
+      padding: 0 3px;
+      text-decoration: underline;
+      text-decoration-color: var(--mark-line);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+      font-weight: 600;
+    }
+
+    /* Full-Window Drag Overlay */
+    .drag-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 113, 227, 0.14);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      pointer-events: none;
+    }
+    .drag-overlay.visible { display: flex; }
+    .drag-box {
+      padding: 28px 40px;
+      border-radius: 24px;
+      background: var(--glass);
+      border: 2px dashed var(--accent);
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    /* Floating Deep-Explain & TTS Popover (Movable & Resizable) */
+    .explain-card {
+      position: fixed;
+      z-index: 50;
+      width: 386px;
+      min-width: 300px;
+      max-width: calc(100vw - 24px);
+      max-height: calc(100vh - 24px);
+      display: none;
+      flex-direction: column;
+      border-radius: 22px;
+      background: var(--glass);
+      backdrop-filter: blur(42px) saturate(225%);
+      -webkit-backdrop-filter: blur(42px) saturate(225%);
+      border: 1px solid var(--glass-border);
+      outline: 0.5px solid var(--border);
+      box-shadow: inset 0 1.5px 0 var(--rim-top), var(--shadow);
+      overflow: hidden;
+      opacity: 0;
+      transform: translate3d(0, 6px, 0) scale(0.94);
+      transition: opacity 190ms cubic-bezier(0.22, 1, 0.36, 1), transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .explain-card.is-open { display: flex; }
+    .explain-card.visible {
+      display: flex;
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    .explain-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      cursor: grab;
+      user-select: none;
+    }
+    .explain-head:active { cursor: grabbing; }
+    .explain-word-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .explain-word {
+      font-size: 13px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .explain-pos {
+      display: none;
+    }
+    .explain-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .mini-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 120ms ease, color 120ms ease;
+    }
+    .mini-btn:hover { background: var(--hover); color: var(--text); }
+    .mini-btn.youdao { background: rgba(225, 29, 72, 0.12); color: #e11d48; }
+    .mini-btn.youdao:hover { background: rgba(225, 29, 72, 0.22); }
+    @media (prefers-color-scheme: dark) {
+      .mini-btn.youdao { background: rgba(251, 113, 133, 0.18); color: #fb7185; }
+    }
+    .explain-body {
+      padding: 14px;
+      flex: 1 1 auto;
+      min-height: 90px;
+      max-height: 360px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      font-size: 13px;
+      line-height: 1.62;
+    }
+    .explain-card.is-sized .explain-body {
+      max-height: none;
+    }
+    .explain-body::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .explain-body::-webkit-scrollbar-button {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+    .explain-body::-webkit-scrollbar-track,
+    .explain-body::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+    .explain-body::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.28);
+      border-radius: 999px;
+    }
+    .explain-body::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.45);
+    }
+    .card-resize-e { position: absolute; top: 14px; bottom: 14px; right: 0; width: 6px; cursor: ew-resize; z-index: 6; }
+    .card-resize-w { position: absolute; top: 14px; bottom: 14px; left: 0; width: 6px; cursor: ew-resize; z-index: 6; }
+    .card-resize-s { position: absolute; left: 14px; right: 14px; bottom: 0; height: 6px; cursor: ns-resize; z-index: 6; }
+    .card-resize-sw { position: absolute; left: 0; bottom: 0; width: 14px; height: 14px; cursor: nesw-resize; z-index: 7; }
+    .card-resize-se {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 14px;
+      height: 14px;
+      cursor: nwse-resize;
+      z-index: 7;
+    }
+    .explain-source-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .explain-source-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .explain-source-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .explain-source-pos {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      text-align: right;
+      word-break: break-word;
+    }
+    .explain-source-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .explain-source-text {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.55;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      user-select: text;
+    }
+    .explain-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      flex-shrink: 0;
+    }
+    .explain-status-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      padding: 4px 0;
+    }
+    .explain-status-note.is-error {
+      color: #e11d48;
+    }
+    @media (prefers-color-scheme: dark) {
+      .explain-status-note.is-error { color: #fda4af; }
+    }
+    .explain-footer-note {
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .aligned-box {
+      padding: 9px 12px;
+      border-radius: 13px;
+      background: var(--well);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .aligned-label { font-size: 10.5px; color: var(--muted); display: block; }
+    .aligned-val { font-size: 14px; font-weight: 650; color: var(--text); word-break: break-word; }
+    .aligned-ipa { font-size: 11.5px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, monospace; margin-left: 6px; }
+    .explain-back-btn {
+      display: none;
+      align-items: center;
+      gap: 3px;
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 2px 6px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .explain-back-btn.visible { display: inline-flex; }
+    .explain-back-btn:hover { background: var(--hover); }
+    .phonetic-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .phonetic-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      line-height: 1.3;
+      padding: 1px 4px;
+      margin-left: -4px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 120ms ease, color 120ms ease;
+    }
+    .phonetic-btn:hover { background: var(--hover); color: var(--accent); }
+    .phonetic-tag { font-weight: 600; font-size: 10.5px; }
+    .phonetic-ipa { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; }
+    .etym-box {
+      padding: 8px 0 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .etym-toggle {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: color 120ms ease;
+    }
+    .etym-toggle:hover { color: var(--text); }
+    .etym-toggle-left {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .etym-caret {
+      font-size: 10px;
+      opacity: 0.72;
+      transition: transform 140ms ease;
+      flex-shrink: 0;
+    }
+    .etym-toggle.expanded .etym-caret { transform: rotate(180deg); }
+    .etym-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .etym-collapse.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .etym-collapse-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+    .etym-body { display: flex; flex-direction: column; gap: 5px; padding-top: 4px; }
+    .etym-formula {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--text-body);
+    }
+    .etym-part-root {
+      color: var(--text);
+      font-weight: 650;
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1.5px;
+    }
+    .etym-gloss { font-size: 11px; color: var(--muted); }
+    .etym-plus { color: var(--muted); opacity: 0.55; padding: 0 2px; }
+    .etym-mnemonic { font-size: 12px; line-height: 1.55; color: var(--text-body); }
+    .cognate-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--muted);
+      padding-top: 2px;
+    }
+    .cognate-btn {
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 1px 4px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 120ms ease;
+    }
+    .cognate-btn:hover { background: var(--accent-soft); text-decoration: underline; text-underline-offset: 2px; }
+    .cognate-gloss { color: var(--muted); font-weight: 400; margin-left: 2px; }
+    .sec-title { font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 3px; }
+    .ex-item {
+      padding: 8px 11px;
+      border-radius: 11px;
+      background: var(--well);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.2px;
+    }
+    .ex-zh { color: var(--muted); margin-top: 2px; }
+
+    /* State-driven Orbiting Border Beam (active ONLY on drag/parsing/loading; paused at idle) */
+    .gm-beam-wrap {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 25;
+      opacity: 0;
+      transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .crystal-panel.is-drag > .gm-beam-wrap,
+    .crystal-panel.is-parsing > .gm-beam-wrap,
+    .explain-card.is-loading > .gm-beam-wrap {
+      opacity: 1;
+    }
+    .gm-beam-ring {
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: conic-gradient(
+        from var(--beam-angle),
+        transparent 0deg,
+        transparent 252deg,
+        rgba(56, 189, 248, 0.3) 290deg,
+        rgba(0, 113, 227, 0.92) 326deg,
+        rgba(129, 140, 248, 0.85) 346deg,
+        transparent 360deg
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      animation: gmBeamOrbit 2.4s linear infinite;
+      animation-play-state: paused;
+    }
+    .gm-beam-halo {
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 2px;
+      background: conic-gradient(
+        from var(--beam-angle),
+        transparent 0deg,
+        transparent 268deg,
+        rgba(56, 189, 248, 0.36) 320deg,
+        rgba(129, 140, 248, 0.32) 346deg,
+        transparent 360deg
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      filter: blur(5px);
+      opacity: 0.72;
+      animation: gmBeamOrbit 2.4s linear infinite;
+      animation-play-state: paused;
+    }
+    .crystal-panel.is-drag > .gm-beam-wrap .gm-beam-ring,
+    .crystal-panel.is-drag > .gm-beam-wrap .gm-beam-halo,
+    .crystal-panel.is-parsing > .gm-beam-wrap .gm-beam-ring,
+    .crystal-panel.is-parsing > .gm-beam-wrap .gm-beam-halo,
+    .explain-card.is-loading > .gm-beam-wrap .gm-beam-ring,
+    .explain-card.is-loading > .gm-beam-wrap .gm-beam-halo {
+      animation-play-state: running;
+    }
+    @keyframes gmBeamOrbit {
+      from { --beam-angle: 0deg; }
+      to { --beam-angle: 360deg; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .dropzone,
+      .explain-card,
+      .etym-collapse {
+        transition-duration: 0.01ms !important;
+      }
+      .dropzone { transform: none !important; }
+      .gm-beam-ring,
+      .gm-beam-halo {
+        animation: none !important;
+      }
+    }
+
+    /* Markdown & KaTeX Formula Styling */
+    .para-text.is-h1 { font-size: 20px; font-weight: 700; line-height: 1.4; color: var(--text); letter-spacing: -0.02em; }
+    .para-text.is-h2 { font-size: 17.5px; font-weight: 600; line-height: 1.45; color: var(--text); letter-spacing: -0.015em; }
+    .para-text.is-h3 { font-size: 15.5px; font-weight: 600; line-height: 1.5; color: var(--text); }
+    .para-row.is-list .pane-source,
+    .para-row.is-list .pane-target { padding-top: 10px; padding-bottom: 10px; }
+    .para-row.is-heading-row .pane-source,
+    .para-row.is-heading-row .pane-target { padding-top: 20px; padding-bottom: 12px; }
+    .md-full-row { grid-column: 1 / -1; padding: 14px 24px; }
+    .md-hr-row { grid-column: 1 / -1; padding: 10px 24px; }
+    .md-hr { border: none; border-top: 1px solid var(--border); margin: 0; }
+    .md-math-box {
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--well);
+      padding: 14px 16px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      color: var(--text);
+    }
+    .md-math-box .katex-display { margin: 2px 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+    .md-math-box .katex { font-size: 1.06em; color: inherit; }
+    .md-katex-inline { display: inline-block; vertical-align: baseline; margin: 0 2px; }
+    .md-katex-inline .katex { font-size: 1em; color: inherit; }
+    .katex .mord.text,
+    .katex .text { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif; }
+    .md-code-card {
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--well);
+      overflow: hidden;
+    }
+    .md-code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 14px;
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+    .md-code-pre {
+      margin: 0;
+      padding: 14px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.65;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--text-body);
+    }
+    .md-inline-code {
+      margin: 0 2px;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      background: var(--well);
+      border: 1px solid var(--border);
+      color: var(--accent);
+    }
+    .md-blockquote {
+      margin: 0;
+      padding: 6px 14px;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      background: var(--well);
+      font-size: 14px;
+      line-height: 1.82;
+      color: var(--text-body);
+    }
+    .md-list-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 14.5px;
+      line-height: 1.82;
+      color: var(--text-body);
+    }
+    .md-list-marker {
+      flex-shrink: 0;
+      min-width: 14px;
+      color: var(--accent);
+      font-weight: 600;
+      user-select: none;
+    }
+    .md-list-content { flex: 1; min-width: 0; margin: 0; }
+    .md-table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--well);
+    }
+    .md-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--text-body);
+      font-variant-numeric: tabular-nums;
+    }
+    .md-table th,
+    .md-table td {
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .md-table th { font-weight: 600; background: rgba(15, 23, 42, 0.035); color: var(--text); }
+    @media (prefers-color-scheme: dark) {
+      .md-table th { background: rgba(255, 255, 255, 0.055); }
+    }
+    .md-link {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* Rich-media Figure / Image Block (Left original image + caption, Right translated caption) */
+    .doc-figure {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .doc-figure-frame {
+      position: relative;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.028);
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    @media (prefers-color-scheme: dark) {
+      .doc-figure-frame { background: rgba(255, 255, 255, 0.03); }
+    }
+    .doc-figure-img {
+      max-height: 460px;
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      cursor: zoom-in;
+      display: block;
+    }
+    .doc-figure-zoom-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: none;
+      background: rgba(15, 23, 42, 0.72);
+      color: #fff;
+      font-size: 11px;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+    .doc-figure-frame:hover .doc-figure-zoom-btn,
+    .doc-figure-zoom-btn:focus { opacity: 1; }
+    .doc-gallery {
+      display: grid;
+      gap: 10px;
+      width: 100%;
+    }
+    .doc-gallery.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .doc-gallery.is-multi { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .doc-gallery-item { min-width: 0; }
+    .doc-gallery-frame { padding: 6px; min-height: 120px; }
+    .doc-gallery-img { max-height: 240px; }
+    .doc-figure-fallback {
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+      background: rgba(15, 23, 42, 0.025);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .doc-figure-caption {
+      font-size: 13px;
+      line-height: 1.68;
+      color: var(--muted);
+      border-left: 2px solid var(--border);
+      padding-left: 10px;
+    }
+    .doc-caption-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .doc-caption-empty {
+      font-size: 12px;
+      font-style: italic;
+      color: var(--muted);
+      user-select: none;
+    }
+
+    /* Image Lightbox */
+    .img-lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(8px);
+    }
+    .img-lightbox-overlay.visible { display: flex; }
+    .img-lightbox-inner {
+      max-width: 92vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .img-lightbox-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: #f8fafc;
+      font-size: 12.5px;
+    }
+    .img-lightbox-title {
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .img-lightbox-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .img-lightbox-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 12px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .img-lightbox-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .img-lightbox-img {
+      max-width: 90vw;
+      max-height: 72vh;
+      object-fit: contain;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    }
+    .img-lightbox-caption {
+      display: none;
+      max-width: min(86vw, 760px);
+      max-height: 14vh;
+      overflow-y: auto;
+      padding: 0 8px;
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.55;
+      color: rgba(248, 250, 252, 0.92);
+      word-break: break-word;
+      user-select: text;
+    }
+    .img-lightbox-caption.visible { display: block; }
+
+    /* PDF Original Page View Switch & Split Deck with Floating Bottom Dock */
+    .pdf-view-switch {
+      display: none;
+      align-items: center;
+      padding: 2px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--well);
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .pdf-view-switch.visible { display: inline-flex; }
+    .pdf-view-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 4px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+    .pdf-view-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .pdf-view-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .pdf-orig-wrap {
+      display: none;
+      flex-direction: column;
+    }
+    .pdf-orig-wrap.visible { display: flex; }
+    .pdf-orig-grid {
+      display: grid;
+      grid-template-columns: var(--split-left, 50%) minmax(0, 1fr);
+      height: calc(100vh - 134px);
+      min-height: 520px;
+    }
+    .pdf-orig-left-wrap {
+      position: relative;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-right: 1px solid var(--border);
+    }
+    .pdf-orig-left {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: auto;
+      padding: 18px 16px 76px;
+      background: rgba(15, 23, 42, 0.045);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-reader-theme="paper"]):not([data-reader-theme="sepia"]) .pdf-orig-left {
+        background: rgba(2, 6, 23, 0.55);
+      }
+    }
+    body[data-reader-theme="dark"] .pdf-orig-left { background: #0a0e17; }
+    body[data-reader-theme="sepia"] .pdf-orig-left { background: #e6dac3; }
+    /* PDF Eye-Care Canvas Filters */
+    .pdf-orig-left.pdf-filter-warm .pdf-page-canvas {
+      filter: sepia(0.24) contrast(0.96) brightness(0.98);
+    }
+    .pdf-orig-left.pdf-filter-dark .pdf-page-canvas {
+      filter: invert(0.88) hue-rotate(180deg) contrast(0.92);
+    }
+    .pdf-orig-left.pdf-filter-dark .pdf-page-frame {
+      background: #141923;
+    }
+    /* Floating Bottom PDF Dock */
+    .pdf-float-dock {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 16;
+      max-width: calc(100% - 20px);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--glass-bar);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.35);
+      font-size: 11.5px;
+    }
+    .pdf-dock-sep {
+      width: 1px;
+      height: 14px;
+      background: var(--border);
+      margin: 0 2px;
+      flex-shrink: 0;
+    }
+    .pdf-dock-btn {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      padding: 4px 7px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 120ms ease, color 120ms ease;
+    }
+    .pdf-dock-btn:hover { background: var(--hover); color: var(--accent); }
+    .pdf-dock-btn.is-active { background: var(--accent-soft); color: var(--accent); }
+    .pdf-page-input {
+      width: 40px;
+      padding: 2px 4px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 11.5px;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+    .pdf-orig-right {
+      overflow-y: auto;
+      padding: 14px 20px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pdf-page-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .pdf-page-frame {
+      position: relative;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 6px 24px -8px rgba(15, 23, 42, 0.25);
+      overflow: hidden;
+    }
+    .pdf-page-canvas { display: block; width: 100%; height: 100%; }
+    .pdf-page-label {
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .pdf-box-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .pdf-box-hit {
+      position: absolute;
+      border: none;
+      padding: 0;
+      margin: 0;
+      background: transparent;
+      border-radius: 3px;
+      pointer-events: none;
+      transition: background 0.14s, box-shadow 0.14s;
+    }
+    .pdf-box-hit.is-hover {
+      background: rgba(56, 189, 248, 0.2);
+      box-shadow: inset 0 0 0 1px rgba(14, 165, 233, 0.55);
+    }
+    .pdf-box-hit.is-active {
+      background: rgba(0, 113, 227, 0.22);
+      box-shadow: inset 0 0 0 1.5px rgba(0, 113, 227, 0.78);
+    }
+    .pdf-text-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      overflow: hidden;
+      line-height: 1;
+      user-select: text;
+      -webkit-user-select: text;
+      cursor: text;
+    }
+    .pdf-text-layer span {
+      position: absolute;
+      color: transparent;
+      white-space: pre;
+      transform-origin: 0% 0%;
+      line-height: 1;
+    }
+    .pdf-text-layer ::selection {
+      background: rgba(0, 113, 227, 0.28);
+      color: transparent;
+    }
+    .pdf-tr-page-head {
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .pdf-tr-para-card {
+      position: relative;
+      padding: 10px 12px;
+      border-radius: 10px;
+      transition: background 0.14s, box-shadow 0.14s;
+    }
+    .pdf-tr-para-card.is-hover {
+      background: var(--row-hover);
+    }
+    .pdf-tr-para-card.is-active {
+      background: rgba(0, 113, 227, 0.09);
+      box-shadow: inset 0 0 0 1px rgba(0, 113, 227, 0.35);
+    }
+
+    /* Offline Save-As Export Modal & Privacy Toggle */
+    .glass-btn.is-privacy {
+      color: #047857;
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.12);
+    }
+    @media (prefers-color-scheme: dark) {
+      .glass-btn.is-privacy { color: #6ee7b7; border-color: rgba(52, 211, 153, 0.45); background: rgba(16, 185, 129, 0.18); }
+    }
+    .export-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(6px);
+      padding: 16px;
+    }
+    .export-overlay.visible { display: flex; }
+    .export-modal {
+      width: 100%;
+      max-width: 560px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      max-height: 86vh;
+    }
+    .export-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .export-title { font-size: 15px; font-weight: 650; color: var(--text); }
+    .export-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .export-body { padding: 16px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+    .export-sec-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      background: rgba(16, 185, 129, 0.08);
+      font-size: 12px;
+      color: var(--text-body);
+      line-height: 1.5;
+    }
+    .export-warn {
+      display: none;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: rgba(245, 158, 11, 0.1);
+      font-size: 11.5px;
+      color: var(--text-body);
+      line-height: 1.5;
+    }
+    .export-warn.visible { display: block; }
+    .export-sec-label { font-size: 12px; font-weight: 650; color: var(--muted); margin-bottom: 6px; }
+    .export-mode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .export-opt-btn {
+      text-align: left;
+      padding: 9px 11px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--well);
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .export-opt-btn:hover { border-color: var(--accent); }
+    .export-opt-btn.active {
+      border-color: var(--accent);
+      background: rgba(0, 113, 227, 0.1);
+      box-shadow: inset 0 0 0 1px rgba(0, 113, 227, 0.25);
+    }
+    .export-opt-title { font-size: 12.5px; font-weight: 600; color: var(--text); }
+    .export-opt-desc { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+    .export-fmt-list { display: flex; flex-direction: column; gap: 6px; }
+    .export-status {
+      display: none;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(0, 113, 227, 0.1);
+      border: 1px solid rgba(0, 113, 227, 0.25);
+      font-size: 12px;
+      color: var(--accent);
+    }
+    .export-status.visible { display: block; }
+    .export-status.is-error {
+      background: rgba(225, 29, 72, 0.1);
+      border-color: rgba(225, 29, 72, 0.3);
+      color: #e11d48;
+    }
+    .export-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--well);
+    }
+    .export-foot-note { font-size: 11.5px; color: var(--muted); }
+    .export-foot-actions { display: flex; align-items: center; gap: 8px; }
+
+    /* Compact Toolbar Search Bar */
+    .reader-search-wrap {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--well);
+      min-width: 150px;
+      max-width: 210px;
+    }
+    .reader-search-wrap.visible { display: inline-flex; }
+    .reader-search-wrap:focus-within {
+      border-color: var(--accent);
+    }
+    .reader-search-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 12px;
+      outline: none;
+    }
+    .reader-search-clear {
+      display: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1;
+      padding: 0 2px;
+      cursor: pointer;
+    }
+    .reader-search-clear.visible { display: inline-flex; }
+    .para-row.is-search-hidden,
+    .page-divider.is-search-hidden { display: none; }
+    .search-empty-state {
+      padding: 48px 20px;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* PDF Search Highlights & Right Page Header Actions */
+    .pdf-text-layer mark.pdf-search-hit {
+      background: rgba(250, 204, 21, 0.45);
+      color: transparent;
+      border-radius: 2px;
+      box-shadow: 0 0 0 1px rgba(234, 179, 8, 0.45);
+    }
+    .pdf-text-layer mark.pdf-search-hit.is-active {
+      background: rgba(249, 115, 22, 0.55);
+      box-shadow: 0 0 0 1.5px rgba(234, 88, 12, 0.78);
+    }
+    .pdf-search-nav {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .pdf-tr-head-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .pdf-tr-ocr-note {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--accent);
+    }
+    .pdf-tr-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .pdf-tr-count {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .pdf-head-action-btn {
+      border: 1px solid var(--border);
+      background: var(--well);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: border-color 0.14s, color 0.14s;
+    }
+    .pdf-head-action-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .pdf-head-action-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Inline Sentence Translation Micro-Editing */
+    .sent-edited-tag {
+      font-size: 10.5px;
+      color: var(--accent);
+      margin-left: 3px;
+      user-select: none;
+      vertical-align: baseline;
+      opacity: 0.85;
+    }
+    .sent-edit-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      margin-left: 2px;
+      padding: 0;
+      border: none;
+      border-radius: 5px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      vertical-align: middle;
+      opacity: 0;
+      transition: opacity 0.14s, color 0.14s, background 0.14s;
+    }
+    span.sent:hover > .sent-edit-btn,
+    span.sent:focus-within > .sent-edit-btn,
+    .sent-edit-btn:focus {
+      opacity: 0.85;
+    }
+    .sent-edit-btn:hover {
+      opacity: 1;
+      color: var(--accent);
+      background: rgba(0, 113, 227, 0.1);
+    }
+    .sent-inline-editor {
+      display: block;
+      margin: 6px 0;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--accent);
+      background: var(--surface);
+      box-shadow: 0 6px 20px -8px rgba(0, 113, 227, 0.28);
+    }
+    .sent-inline-textarea {
+      width: 100%;
+      box-sizing: border-box;
+      resize: vertical;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--well);
+      color: var(--text);
+      font: inherit;
+      font-size: 13.5px;
+      line-height: 1.6;
+      padding: 6px 8px;
+      outline: none;
+    }
+    .sent-inline-textarea:focus {
+      border-color: var(--accent);
+    }
+    .sent-inline-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .sent-inline-btn {
+      padding: 3px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--well);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .sent-inline-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .sent-inline-btn.is-primary {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+    .sent-inline-btn.is-primary:hover { filter: brightness(1.06); color: #fff; }
+    .sent-inline-btn.is-restore {
+      color: #b45309;
+      border-color: rgba(245, 158, 11, 0.4);
+      background: rgba(245, 158, 11, 0.08);
+    }
+    @media (prefers-color-scheme: dark) {
+      .sent-inline-btn.is-restore { color: #fbbf24; }
+    }
+    .sent-inline-hint {
+      margin-left: auto;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Collapsible Left TOC Outline Drawer (Default Collapsed, 272px, 180ms compositor-only) */
+    .toc-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      background: rgba(15, 23, 42, 0.24);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+    .toc-backdrop.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .toc-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 272px;
+      max-width: 84vw;
+      z-index: 960;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      transform: translateX(-100%);
+      transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+      will-change: transform;
+    }
+    .toc-drawer.visible {
+      transform: translateX(0);
+    }
+    .toc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .toc-head-title {
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .toc-head-count {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .toc-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 8px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .toc-item {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      color: var(--text-body);
+      font-size: 12.5px;
+      line-height: 1.45;
+      padding: 6px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s;
+    }
+    .toc-item:hover {
+      background: var(--well);
+      color: var(--text);
+    }
+    .toc-item.is-active {
+      background: rgba(0, 113, 227, 0.11);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .toc-item-label {
+      flex: 1;
+      min-width: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      white-space: normal;
+      word-break: break-word;
+      line-height: 1.4;
+    }
+    .toc-item-sub {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--muted);
+      line-height: 1.35;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .toc-item-page {
+      flex-shrink: 0;
+      font-size: 11px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .toc-filter-wrap {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .toc-filter-input {
+      width: 100%;
+      padding: 6px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--well);
+      color: var(--text);
+      font-size: 12px;
+      outline: none;
+    }
+    .toc-filter-input:focus { border-color: var(--accent); }
+    .toc-item-col {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .toc-item-bar {
+      height: 2px;
+      width: 100%;
+      border-radius: 99px;
+      background: var(--hover);
+      overflow: hidden;
+    }
+    .toc-item-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      opacity: 0.72;
+      transition: width 220ms ease;
+    }
+    .toc-item-pct {
+      font-size: 10px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+    .toc-empty {
+      padding: 20px 12px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    /* Popover Panels (Aa Appearance & More ⋯ Overflow Menu) */
+    .pop-anchor { position: relative; display: inline-flex; align-items: center; }
+    .pop-panel {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      z-index: 80;
+      min-width: 224px;
+      padding: 8px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: 0 18px 46px -14px rgba(15, 23, 42, 0.32);
+    }
+    .pop-panel.visible { display: block; }
+    .aa-panel { width: 296px; padding: 14px; display: none; flex-direction: column; gap: 12px; }
+    .aa-panel.visible { display: flex; }
+    .aa-sec-label { font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    .aa-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .aa-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .aa-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .aa-opt-btn {
+      border: 1px solid var(--border);
+      background: var(--well);
+      color: var(--text-body);
+      border-radius: 10px;
+      padding: 6px 6px;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: border-color 120ms ease, background 120ms ease, color 120ms ease;
+    }
+    .aa-opt-btn.row { flex-direction: row; justify-content: center; padding: 6px 8px; }
+    .aa-opt-btn:hover { border-color: var(--accent); }
+    .aa-opt-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .aa-swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .aa-check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-body);
+      cursor: pointer;
+      padding: 2px 0;
+    }
+    .more-menu-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      transition: background 120ms ease;
+    }
+    .more-menu-item:hover { background: var(--hover); }
+    .more-menu-item.is-privacy { color: #059669; }
+    .more-menu-kbd {
+      font-size: 10.5px;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      color: var(--muted);
+    }
+    .more-menu-sep {
+      height: 1px;
+      background: var(--border);
+      margin: 5px 4px;
+    }
+    .privacy-dot {
+      display: none;
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #10b981;
+    }
+    .privacy-dot.visible { display: block; }
+
+    /* Shortcuts Modal */
+    .shortcuts-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 14px 18px 18px;
+    }
+    .shortcut-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--well);
+      font-size: 12.5px;
+      color: var(--text-body);
+    }
+    .shortcut-keys {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .shortcut-kbd {
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      color: var(--text);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .toc-backdrop,
+      .toc-drawer {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <!-- ZONE 1 (Left): TOC + Brand/Doc Title + View Switcher -->
+      <div class="topbar-zone topbar-zone-left">
+        <input id="fileInput" type="file" accept=".pdf,.docx,.txt,.md,.markdown,.mdx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown" style="display:none" />
+        <button id="tocToggleBtn" class="glass-btn" type="button" style="display:none;padding:6px 10px;" aria-expanded="false" aria-controls="tocDrawer" title="展开/收起文档目录大纲 ([)">目录</button>
+        <span class="brand">Lumina</span>
+        <span id="docMetaChip" class="doc-meta-chip">双语对照精读工作台</span>
+        <div id="pdfViewSwitch" class="pdf-view-switch" role="group" aria-label="切换阅读视图">
+          <button id="pdfViewOrigBtn" type="button" class="pdf-view-btn active" title="左侧原版 PDF 页面 + 右侧同步译文">原版页</button>
+          <button id="pdfViewBilingualBtn" type="button" class="pdf-view-btn" title="左右双栏逐句对照">双栏</button>
+          <button id="viewInterleavedBtn" type="button" class="pdf-view-btn" title="上下交错段落精读">交错</button>
+        </div>
+      </div>
+
+      <!-- ZONE 2 (Center): Language Pair + Engine + Primary Translate CTA -->
+      <div class="topbar-zone topbar-zone-center">
+        <div class="lang-pair-control" role="group" aria-label="文档源语言与目标语言切换">
+          <select id="sourceLangSelect" class="lang-pair-select" title="选择源语言（默认自动检测）" aria-label="选择文档源语言">
+            <option value="auto">自动</option>
+            <option value="zh-CN">中文</option>
+            <option value="en-US">英语</option>
+            <option value="ja-JP">日语</option>
+            <option value="ko-KR">韩语</option>
+            <option value="fr-FR">法语</option>
+            <option value="de-DE">德语</option>
+            <option value="es-ES">西语</option>
+          </select>
+          <button id="swapLangBtn" type="button" class="lang-pair-swap" title="互换源语言与目标语言" aria-label="互换源语言与目标语言">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 3L4 7l4 4"></path>
+              <path d="M4 7h16"></path>
+              <path d="M16 21l4-4-4-4"></path>
+              <path d="M20 17H4"></path>
+            </svg>
+          </button>
+          <select id="targetLangSelect" class="lang-pair-select" title="选择目标翻译语言" aria-label="选择目标翻译语言">
+            <option value="zh-CN">中文</option>
+            <option value="en-US">英语</option>
+            <option value="ja-JP">日语</option>
+            <option value="ko-KR">韩语</option>
+            <option value="fr-FR">法语</option>
+            <option value="de-DE">德语</option>
+            <option value="es-ES">西语</option>
+          </select>
+        </div>
+        <select id="providerSelect" class="select-glass" style="padding:6px 8px;max-width:128px;" title="选择翻译引擎">
+          <optgroup label="免配置免费（免 Key）">
+            <option value="bing">必应翻译</option>
+            <option value="google">Google 翻译</option>
+          </optgroup>
+          <optgroup label="AI 大模型与词典">
+            <option value="deepseek">DeepSeek</option>
+            <option value="youdao">有道翻译</option>
+            <option value="gemini">Gemini</option>
+            <option value="qwen">通义千问</option>
+            <option value="custom-openai">自定义聚合</option>
+          </optgroup>
+        </select>
+        <button id="translateAllBtn" class="primary-btn" type="button" style="display:none;padding:6px 12px;">翻译全文 0%</button>
+      </div>
+
+      <!-- ZONE 3 (Right): Search + Aa Appearance + Export + More Overflow Menu -->
+      <div class="topbar-zone topbar-zone-right">
+        <div id="readerSearchWrap" class="reader-search-wrap" role="search">
+          <input id="readerSearchInput" class="reader-search-input" type="search" placeholder="检索 (/)" aria-label="搜索文档内容" />
+          <button id="readerSearchClearBtn" class="reader-search-clear" type="button" title="清除搜索">×</button>
+        </div>
+
+        <div class="pop-anchor">
+          <button id="appearanceBtn" class="glass-btn" type="button" style="padding:6px 10px;font-weight:600;" aria-expanded="false" title="阅读外观：纸张主题、字号、行距与排布">Aa</button>
+          <div id="appearancePanel" class="pop-panel aa-panel" role="dialog" aria-label="阅读外观与排版设置">
+            <div>
+              <div class="aa-sec-label">纸张与护眼主题</div>
+              <div class="aa-grid-4">
+                <button type="button" class="aa-opt-btn" data-aa-theme="auto">
+                  <span class="aa-swatch" style="background:linear-gradient(135deg,#f1f5f9 50%,#1e293b 50%);"></span>
+                  <span>跟随</span>
+                </button>
+                <button type="button" class="aa-opt-btn" data-aa-theme="paper">
+                  <span class="aa-swatch" style="background:#ffffff;"></span>
+                  <span>纯白</span>
+                </button>
+                <button type="button" class="aa-opt-btn" data-aa-theme="sepia">
+                  <span class="aa-swatch" style="background:#f5ecd9;"></span>
+                  <span>暖纸</span>
+                </button>
+                <button type="button" class="aa-opt-btn" data-aa-theme="dark">
+                  <span class="aa-swatch" style="background:#121826;"></span>
+                  <span>夜读</span>
+                </button>
+              </div>
+            </div>
+            <div>
+              <div class="aa-sec-label">对照排布</div>
+              <div class="aa-grid-2">
+                <button type="button" class="aa-opt-btn row" data-aa-layout="split">左右双栏</button>
+                <button type="button" class="aa-opt-btn row" data-aa-layout="interleaved">上下交错</button>
+                <button type="button" class="aa-opt-btn row" data-aa-layout="target-only">仅看译文</button>
+                <button type="button" class="aa-opt-btn row" data-aa-layout="source-only">仅看原文</button>
+              </div>
+            </div>
+            <div>
+              <div class="aa-sec-label">正文大小</div>
+              <div class="aa-grid-3">
+                <button type="button" class="aa-opt-btn row" data-aa-size="sm">小</button>
+                <button type="button" class="aa-opt-btn row" data-aa-size="md">标准</button>
+                <button type="button" class="aa-opt-btn row" data-aa-size="lg">大</button>
+              </div>
+            </div>
+            <div>
+              <div class="aa-sec-label">段落行距</div>
+              <div class="aa-grid-3">
+                <button type="button" class="aa-opt-btn row" data-aa-line="compact">紧凑</button>
+                <button type="button" class="aa-opt-btn row" data-aa-line="comfortable">舒适</button>
+                <button type="button" class="aa-opt-btn row" data-aa-line="relaxed">宽松</button>
+              </div>
+            </div>
+            <div>
+              <div class="aa-sec-label">PDF 原版页护眼滤镜</div>
+              <div class="aa-grid-3">
+                <button type="button" class="aa-opt-btn row" data-aa-pdf-filter="none">原色</button>
+                <button type="button" class="aa-opt-btn row" data-aa-pdf-filter="warm">暖纸</button>
+                <button type="button" class="aa-opt-btn row" data-aa-pdf-filter="dark">暗色反转</button>
+              </div>
+            </div>
+            <div style="border-top:1px solid var(--border);padding-top:8px;display:flex;flex-direction:column;gap:4px;">
+              <label class="aa-check-row">
+                <span>原文衬线书刊字体 (Serif)</span>
+                <input id="aaSerifCheckbox" type="checkbox" />
+              </label>
+              <label class="aa-check-row" title="默认关闭，避免双击查词时误触译文编辑框">
+                <span>允许双击译文进入编辑</span>
+                <input id="aaDblEditCheckbox" type="checkbox" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <button id="exportMdBtn" class="glass-btn" type="button" style="display:none;padding:6px 10px;" title="离线导出原格式保排版文档或 HTML / Markdown">导出</button>
+
+        <div class="pop-anchor">
+          <button id="moreMenuBtn" class="glass-btn" type="button" style="padding:6px 9px;position:relative;" aria-expanded="false" aria-label="更多阅读工具" title="更多工具：导入、书架、沉浸精读、隐私与快捷键">
+            ⋯
+            <span id="privacyDot" class="privacy-dot" aria-hidden="true"></span>
+          </button>
+          <div id="moreMenuPanel" class="pop-panel" role="menu">
+            <button id="openFileBtn" class="more-menu-item" type="button"><span>导入本地文档</span></button>
+            <button id="bookshelfBtn" class="more-menu-item" type="button"><span>历史书架</span></button>
+            <div class="more-menu-sep"></div>
+            <button id="zenModeBtn" class="more-menu-item" type="button"><span>沉浸精读模式</span><span class="more-menu-kbd">F</span></button>
+            <button id="popoutWinBtn" class="more-menu-item" type="button"><span>独立浮窗</span></button>
+            <button id="privacyModeBtn" class="more-menu-item" type="button"><span>隐私不落盘</span><span id="privacyModeState" class="more-menu-kbd">关闭</span></button>
+            <button id="shortcutsBtn" class="more-menu-item" type="button"><span>快捷键速览</span><span class="more-menu-kbd">?</span></button>
+            <div class="more-menu-sep"></div>
+            <button id="openVocabBtn" class="more-menu-item" type="button"><span>水晶单词本</span></button>
+            <button id="openOptionsBtn" class="more-menu-item" type="button"><span>模型与语音设置</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="progress-track" title="阅读滚动进度"><div id="progressFill" class="progress-fill"></div></div>
+  </header>
+
+  <!-- Minimal Floating Zen Mode Controls -->
+  <div id="zenExitBar" class="zen-bar">
+    <button id="zenTocBtn" type="button" class="pdf-dock-btn" title="文档目录 ([)">目录</button>
+    <button id="zenExitBtn" type="button" class="pdf-dock-btn is-active" title="退出沉浸模式 (F / Esc)">退出沉浸</button>
+  </div>
+
+  <main id="workspace" class="workspace">
+    <div id="crystalPanel" class="crystal-panel">
+      <div class="gm-beam-wrap" aria-hidden="true"><div class="gm-beam-halo"></div><div class="gm-beam-ring"></div></div>
+      <div id="wsResizeLeft" class="ws-resize-edge left" title="拖动调整对照区宽度（双击还原）"></div>
+      <div id="wsResizeRight" class="ws-resize-edge right" title="拖动调整对照区宽度（双击还原）"></div>
+      <div id="statusBanner" class="status-banner"></div>
+      <div id="bookshelfDrawer" class="bookshelf-drawer">
+        <div class="bookshelf-head">
+          <span>本地历史书架（自动保存阅读进度与双语译文）</span>
+          <button id="closeBookshelfBtn" class="mini-btn" type="button" title="收起书架">✕</button>
+        </div>
+        <div id="bookshelfList" class="bookshelf-list"></div>
+      </div>
+
+      <div id="scannedOcrBar" style="display:none;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 18px;border-bottom:1px solid var(--border);background:rgba(0,113,227,0.06);font-size:12.5px;">
+        <span id="scannedOcrInfo" style="color:var(--text);"></span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button id="ocrAllScannedBtn" class="primary-btn" type="button" style="padding:5px 12px;font-size:12px;">一键视觉 AI OCR 识别扫描页</button>
+        </div>
+      </div>
+
+      <div id="dropzone" class="dropzone">
+        <div class="drop-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="12" y1="18" x2="12" y2="12"></line>
+            <polyline points="9 15 12 12 15 15"></polyline>
+          </svg>
+        </div>
+        <h1 id="dropTitle">将 PDF、Word (.docx)、Markdown (.md) 或 TXT 拖拽至此</h1>
+        <p id="dropSubtitle">纯本地离线解析，支持 PDF 原版页对照译文、Word/网页插图与表格富媒体保留、7 语种双栏对齐与多语种神经语音朗读。</p>
+        <div id="urlImportWrap" style="display:flex;align-items:center;gap:8px;width:100%;max-width:520px;margin:14px auto 4px;padding:6px;border-radius:12px;border:1px solid var(--border);background:var(--surface);">
+          <input id="urlImportInput" type="url" placeholder="或粘贴公开网页文章链接 (https://…) 直接抓取图文精读" style="flex:1;min-width:0;border:none;background:transparent;color:inherit;font-size:13px;padding:4px 8px;outline:none;" />
+          <button id="urlImportBtn" type="button" class="primary-btn" style="padding:6px 12px;font-size:12px;white-space:nowrap;">抓取网页</button>
+        </div>
+        <div class="chip-row">
+          <span>PDF 原版页对照</span>
+          <span class="chip-sep" aria-hidden="true">·</span>
+          <span>网页与 Word 图文表格</span>
+          <span class="chip-sep" aria-hidden="true">·</span>
+          <span>Markdown &amp; LaTeX</span>
+          <span class="chip-sep" aria-hidden="true">·</span>
+          <span>离线 HTML 嵌图导出</span>
+          <span class="chip-sep" aria-hidden="true">·</span>
+          <span>7 语种对照</span>
+        </div>
+      </div>
+
+      <div id="readerView" class="reader-view" data-layout="split">
+        <div id="splitResizer" class="split-resizer" title="左右拖动调整原文/译文栏宽比例（双击还原 50/50）"></div>
+        <div class="col-headers">
+          <div class="col-header">
+            <span id="leftColHeaderLabel">原文</span>
+            <span id="sourceLangBadge">English</span>
+          </div>
+          <div class="col-header">
+            <span>译文</span>
+            <span id="targetLangBadge">简体中文</span>
+          </div>
+        </div>
+        <div id="pdfOriginalView" class="pdf-orig-wrap">
+          <div class="pdf-orig-grid">
+            <div class="pdf-orig-left-wrap">
+              <div id="pdfOrigLeftPane" class="pdf-orig-left"></div>
+              <!-- Centered Translucent Floating Bottom PDF Dock -->
+              <div id="pdfFloatDock" class="pdf-float-dock" role="toolbar" aria-label="PDF 页面控制栏">
+                <button id="pdfPrevPageBtn" type="button" class="pdf-dock-btn" title="上一页">‹</button>
+                <input id="pdfPageInput" type="text" inputmode="numeric" value="1" class="pdf-page-input" aria-label="跳转页码" />
+                <span id="pdfPageTotalLabel" style="color:var(--muted);font-family:ui-monospace,monospace;">/ 1</span>
+                <button id="pdfNextPageBtn" type="button" class="pdf-dock-btn" title="下一页">›</button>
+                <div id="pdfSearchNav" class="pdf-search-nav">
+                  <span class="pdf-dock-sep" aria-hidden="true"></span>
+                  <span id="pdfSearchCount">0 处</span>
+                  <button id="pdfSearchPrevBtn" type="button" class="pdf-dock-btn" title="上一处命中">↑</button>
+                  <button id="pdfSearchNextBtn" type="button" class="pdf-dock-btn" title="下一处命中">↓</button>
+                </div>
+                <span class="pdf-dock-sep" aria-hidden="true"></span>
+                <button id="pdfZoomOutBtn" type="button" class="pdf-dock-btn" title="缩小">−</button>
+                <span id="pdfZoomLabel" style="min-width:38px;text-align:center;font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums;">100%</span>
+                <button id="pdfZoomInBtn" type="button" class="pdf-dock-btn" title="放大">+</button>
+                <button id="pdfZoomFitBtn" type="button" class="pdf-dock-btn" title="适配宽度">适配</button>
+                <span class="pdf-dock-sep" aria-hidden="true"></span>
+                <button id="pdfSyncScrollBtn" type="button" class="pdf-dock-btn is-active" title="同步左右翻页">同步</button>
+                <button id="pdfEyeFilterBtn" type="button" class="pdf-dock-btn" title="切换 PDF 护眼滤镜：原色 / 暖纸 / 暗色反转">原色</button>
+              </div>
+            </div>
+            <div id="pdfOrigRightPane" class="pdf-orig-right"></div>
+          </div>
+        </div>
+        <div id="deck" class="deck"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Collapsible Left TOC Outline Drawer -->
+  <div id="tocBackdrop" class="toc-backdrop" aria-hidden="true"></div>
+  <aside id="tocDrawer" class="toc-drawer" role="dialog" aria-label="文档目录大纲" aria-hidden="true">
+    <div class="toc-head">
+      <div class="toc-head-title">
+        <span>文档目录</span>
+        <span id="tocCount" class="toc-head-count"></span>
+      </div>
+      <button id="tocCloseBtn" class="mini-btn" type="button" title="收起目录">✕</button>
+    </div>
+    <div id="tocFilterWrap" class="toc-filter-wrap" style="display:none;">
+      <input id="tocFilterInput" class="toc-filter-input" type="search" placeholder="筛选章节关键词…" aria-label="筛选目录章节" />
+    </div>
+    <nav id="tocList" class="toc-list" aria-label="章节跳转"></nav>
+  </aside>
+
+  <!-- Keyboard Shortcuts Quick Reference Modal -->
+  <div id="shortcutsModalOverlay" class="export-overlay" role="dialog" aria-modal="true" aria-label="阅读器快捷键速览">
+    <div class="export-modal" style="max-width:420px;">
+      <div class="export-head">
+        <div class="export-title">快捷键速览</div>
+        <button id="shortcutsCloseBtn" class="mini-btn" type="button" title="关闭">✕</button>
+      </div>
+      <div class="shortcuts-grid">
+        <div class="shortcut-row"><span>开启 / 退出沉浸精读全屏</span><span class="shortcut-keys"><kbd class="shortcut-kbd">F</kbd></span></div>
+        <div class="shortcut-row"><span>展开 / 收起文档目录抽屉</span><span class="shortcut-keys"><kbd class="shortcut-kbd">[</kbd></span></div>
+        <div class="shortcut-row"><span>快速聚焦文档全文检索</span><span class="shortcut-keys"><kbd class="shortcut-kbd">/</kbd></span></div>
+        <div class="shortcut-row"><span>下一句 / 上一句逐句推进</span><span class="shortcut-keys"><kbd class="shortcut-kbd">J</kbd><kbd class="shortcut-kbd">K</kbd></span></div>
+        <div class="shortcut-row"><span>语音朗读当前聚焦句</span><span class="shortcut-keys"><kbd class="shortcut-kbd">Space</kbd></span></div>
+        <div class="shortcut-row"><span>手动微调当前聚焦句译文</span><span class="shortcut-keys"><kbd class="shortcut-kbd">E</kbd></span></div>
+        <div class="shortcut-row"><span>释义卡打开时收藏单词</span><span class="shortcut-keys"><kbd class="shortcut-kbd">S</kbd></span></div>
+        <div class="shortcut-row"><span>词根同源释义链返回</span><span class="shortcut-keys"><kbd class="shortcut-kbd">Alt</kbd><kbd class="shortcut-kbd">←</kbd></span></div>
+        <div class="shortcut-row"><span>关闭当前弹窗 / 退出沉浸</span><span class="shortcut-keys"><kbd class="shortcut-kbd">Esc</kbd></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="dragOverlay" class="drag-overlay">
+    <div class="drag-box">
+      <div style="font-size:17px;font-weight:650;">松开鼠标，立即双语对照解析</div>
+      <div style="font-size:12.5px;color:var(--muted);margin-top:6px;">支持 .pdf · .docx · .txt · .md（纯本地解析）</div>
+    </div>
+  </div>
+
+  <!-- Contextual Deep-Explain & Speech Card (Movable & Resizable) -->
+  <div id="explainCard" class="explain-card">
+    <div class="gm-beam-wrap" aria-hidden="true"><div class="gm-beam-halo"></div><div class="gm-beam-ring"></div></div>
+    <div id="explainHead" class="explain-head" title="按住拖动窗口位置">
+      <div class="explain-word-wrap">
+        <button id="explainBackBtn" class="explain-back-btn" type="button" title="返回上一条释义"></button>
+        <span id="explainWord" class="explain-word">语境精讲</span>
+        <span id="explainPos" class="explain-pos" style="display:none"></span>
+      </div>
+      <div class="explain-actions">
+        <button id="explainVocabBtn" class="mini-btn" type="button" title="收藏到单词本（快捷键 S）" aria-label="收藏到单词本" aria-pressed="false" style="display:none;"></button>
+        <a id="explainYoudaoLink" class="mini-btn youdao" href="https://dict.youdao.com/" target="_blank" rel="noopener noreferrer" title="前往网页版有道词典查询">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+        </a>
+        <button id="explainCloseBtn" class="mini-btn" type="button" title="关闭">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="explainBody" class="explain-body"></div>
+    <div class="card-resize-e" data-dir="e" title="拖动调整宽度"></div>
+    <div class="card-resize-w" data-dir="w" title="拖动调整宽度"></div>
+    <div class="card-resize-s" data-dir="s" title="拖动调整高度"></div>
+    <div class="card-resize-sw" data-dir="sw" title="拖动调整大小"></div>
+    <div class="card-resize-se" data-dir="se" title="拖动调整大小（双击还原默认尺寸）"></div>
+  </div>
+
+  <!-- Offline Save-As Export Modal -->
+  <div id="exportModalOverlay" class="export-overlay" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+    <div class="export-modal">
+      <div class="export-head">
+        <div>
+          <div id="exportModalTitle" class="export-title">离线另存为（本地保排版导出）</div>
+          <div id="exportModalSub" class="export-sub"></div>
+        </div>
+        <button id="exportCloseBtn" class="mini-btn" type="button" title="关闭">✕</button>
+      </div>
+      <div class="export-body">
+        <div class="export-sec-banner">
+          <span><strong>100% 本地离线处理</strong>：原文件、插图与排版结构绝不上传服务器。</span>
+          <button id="exportPrivacyToggle" class="glass-btn" type="button" style="padding:4px 9px;font-size:11px;">开启隐私不落盘</button>
+        </div>
+        <div id="exportNoBufferWarn" class="export-warn">
+          当前文档来自本地历史书架（未保留原始二进制文件）。如需保原图与双栏绝对坐标，重新拖入原文件一次即可秒级恢复（已有译文会自动命中）。
+        </div>
+        <div>
+          <div class="export-sec-label">1. 选择导出内容模式</div>
+          <div class="export-mode-grid">
+            <button type="button" class="export-opt-btn active" data-export-mode="translated">
+              <div class="export-opt-title">纯译文（保排版）</div>
+              <div class="export-opt-desc">直接替换为译文，输出可交付译稿</div>
+            </button>
+            <button type="button" class="export-opt-btn" data-export-mode="bilingual-stacked">
+              <div class="export-opt-title">上下双语对照</div>
+              <div class="export-opt-desc">逐段/逐页原文配译文，便于审校</div>
+            </button>
+            <button type="button" class="export-opt-btn" data-export-mode="bilingual-side">
+              <div class="export-opt-title">左右双栏对照</div>
+              <div class="export-opt-desc">左原文右译文并排（PDF 双页跨页）</div>
+            </button>
+          </div>
+        </div>
+        <div>
+          <div class="export-sec-label">2. 选择保存格式</div>
+          <div id="exportFormatList" class="export-fmt-list">
+            <button type="button" class="export-opt-btn active" data-export-fmt="original">
+              <div class="export-opt-title">按原格式保排版保存（推荐）</div>
+              <div id="exportOrigFmtDesc" class="export-opt-desc">按源文件格式本地无损保排版输出</div>
+            </button>
+            <button type="button" class="export-opt-btn" data-export-fmt="docx">
+              <div class="export-opt-title">Word 文档 (.docx)</div>
+              <div id="exportDocxFmtDesc" class="export-opt-desc">原地回写原 DOCX（含页眉页脚、文本框、脚注）或离线结构化构建</div>
+            </button>
+            <button type="button" class="export-opt-btn" data-export-fmt="pdf">
+              <div class="export-opt-title">PDF 原版面直出 (.pdf)</div>
+              <div id="exportPdfFmtDesc" class="export-opt-desc">保留每页原插图与双栏绝对坐标版面，一键离线下载 .pdf</div>
+            </button>
+            <button type="button" class="export-opt-btn" data-export-fmt="pdf-print">
+              <div class="export-opt-title">可复制文字 PDF（本地打印）</div>
+              <div class="export-opt-desc">保留原插图与双栏坐标并叠加矢量可搜索/可复制中文译文</div>
+            </button>
+            <button type="button" class="export-opt-btn" data-export-fmt="md">
+              <div class="export-opt-title">Markdown (.md)</div>
+              <div class="export-opt-desc">保留图片链接、双语图注、表格对齐、代码块与 LaTeX 公式</div>
+            </button>
+            <button type="button" class="export-opt-btn" data-export-fmt="html">
+              <div class="export-opt-title">离线单文件网页 (.html)</div>
+              <div class="export-opt-desc">离线内嵌原图、KaTeX 公式与排版样式，断网双击即读</div>
+            </button>
+            <button type="button" class="export-opt-btn" data-export-fmt="txt">
+              <div class="export-opt-title">纯文本 (.txt)</div>
+              <div class="export-opt-desc">轻量 UTF-8 纯文本，保留段落与列表结构</div>
+            </button>
+          </div>
+        </div>
+        <div id="exportStatusBox" class="export-status"></div>
+      </div>
+      <div class="export-foot">
+        <span class="export-foot-note">未翻译句段将自动保留原文，随时可离线导出</span>
+        <div class="export-foot-actions">
+          <button id="exportCancelBtn" class="glass-btn" type="button">取消</button>
+          <button id="exportRunBtn" class="primary-btn" type="button">立即离线保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rich-Media Image Lightbox Modal -->
+  <div id="imageLightboxOverlay" class="img-lightbox-overlay" role="dialog" aria-modal="true" aria-label="原图预览">
+    <div id="imageLightboxInner" class="img-lightbox-inner">
+      <div class="img-lightbox-bar">
+        <span id="imageLightboxTitle" class="img-lightbox-title">原图预览</span>
+        <div class="img-lightbox-actions">
+          <a id="imageLightboxOpenOrig" class="img-lightbox-btn" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">打开原图</a>
+          <button id="imageLightboxCloseBtn" class="img-lightbox-btn" type="button">关闭</button>
+        </div>
+      </div>
+      <img id="imageLightboxImg" class="img-lightbox-img" alt="" />
+      <p id="imageLightboxCaption" class="img-lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="config-defaults.js"></script>
+  <script src="lumina-core.js"></script>
+  <script src="vendor/jszip.min.js"></script>
+  <script src="vendor/katex/katex.min.js"></script>
+  <script src="doc-parser.js"></script>
+  <script src="reader-rich-render.js"></script>
+  <script src="reader-pdf-view.js"></script>
+  <script src="reader-export.js"></script>
+  <script src="reader-explain.js"></script>
+  <script src="reader.js"></script>
+</body>
+</html>

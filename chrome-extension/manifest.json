@@ -1,0 +1,74 @@
+{
+  "manifest_version": 3,
+  "name": "Lumina Translate — 划词与双语文档翻译",
+  "short_name": "Lumina",
+  "version": "3.1.9",
+  "description": "轻量清晰的划词、整页沉浸式双语对照与文档精读插件，支持中英日韩法德西 7 语种互译与微软神经语音、按域名站点规则、PDF 原版页/DOCX/MD/网页图文精读、FSRS 背词与离线 ECDICT 词典。",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "activeTab",
+    "contextMenus",
+    "scripting",
+    "offscreen",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "edge_tts_headers",
+        "enabled": true,
+        "path": "edge-tts-rules.json"
+      }
+    ]
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Lumina 划词与整页双语翻译",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "lumina-core.js",
+        "content.js"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "commands": {
+    "translate-selection": {
+      "suggested_key": {
+        "default": "Alt+T",
+        "mac": "Alt+T"
+      },
+      "description": "立即翻译当前选中文本"
+    },
+    "toggle-fullpage-translate": {
+      "suggested_key": {
+        "default": "Alt+P",
+        "mac": "Alt+P"
+      },
+      "description": "开启或关闭当前网页整页双语对照翻译"
+    }
+  }
+}
