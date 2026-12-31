@@ -729,9 +729,6 @@ export const DocumentReader = React.memo(function DocumentReader({
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        if (hasForegroundModal() && !exportModalOpen) {
-          return;
-        }
         if (lightboxImage) {
           setLightboxImage(null);
           return;
@@ -742,6 +739,9 @@ export const DocumentReader = React.memo(function DocumentReader({
         }
         if (shortcutsOpen) {
           setShortcutsOpen(false);
+          return;
+        }
+        if (hasForegroundModal()) {
           return;
         }
         if (appearanceOpen || moreMenuOpen || bookshelfOpen) {
@@ -2562,6 +2562,7 @@ export const DocumentReader = React.memo(function DocumentReader({
                     <div className="relative">
                       <button
                         type="button"
+                        data-appearance-trigger="true"
                         onClick={() => setAppearanceOpen((v) => !v)}
                         title="排版与护眼主题 (Aa)"
                         className="px-2 py-1 rounded-lg text-xs font-semibold reader-muted-ink hover:bg-slate-900/[0.06] dark:hover:bg-white/[0.08] cursor-pointer"
@@ -2819,6 +2820,7 @@ export const DocumentReader = React.memo(function DocumentReader({
                     <div className="relative">
                       <button
                         type="button"
+                        data-appearance-trigger="true"
                         onClick={() => {
                           setMoreMenuOpen(false);
                           setBookshelfOpen(false);
@@ -3424,6 +3426,7 @@ export const DocumentReader = React.memo(function DocumentReader({
             role="dialog"
             aria-modal="true"
             aria-label="原图预览"
+            data-lumina-modal="1"
             onClick={() => setLightboxImage(null)}
             className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-6"
           >

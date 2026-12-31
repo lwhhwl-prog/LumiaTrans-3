@@ -495,20 +495,51 @@ function resolveEffectiveEnglishAccent(payload, settings) {
   return requestedAccent === 'en-GB' ? 'en-GB' : 'en-US';
 }
 
+const SUPPORTED_NON_EN_TTS_LANGS = new Set(['zh-CN', 'ja-JP', 'ko-KR', 'fr-FR', 'de-DE', 'es-ES']);
+const TTS_LANG_DISPLAY_NAMES = {
+  'zh-CN': '中文',
+  'en-US': '美音',
+  'en-GB': '英音',
+  'ja-JP': '日语',
+  'ko-KR': '韩语',
+  'fr-FR': '法语',
+  'de-DE': '德语',
+  'es-ES': '西语'
+};
+const GEMINI_NATIVE_LANG_PROMPT = {
+  'ja-JP': 'Pronounce clearly in natural native Japanese.',
+  'ko-KR': 'Pronounce clearly in natural native Korean.',
+  'fr-FR': 'Pronounce clearly in natural native French.',
+  'de-DE': 'Pronounce clearly in natural native German.',
+  'es-ES': 'Pronounce clearly in natural native Spanish.'
+};
+
+function resolveEffectiveTtsLang(text, payload, settings) {
+  const effectiveEnglishAccent = resolveEffectiveEnglishAccent(payload, settings);
+  const hint = String(payload?.lang || '').trim();
+  if (hint === 'en-GB' || hint === 'en-US') return hint;
+  if (SUPPORTED_NON_EN_TTS_LANGS.has(hint)) return hint;
+  const detected = getLuminaLangApi()?.detectTextLanguage?.(text) || detectLanguageCode(text);
+  if (SUPPORTED_NON_EN_TTS_LANGS.has(detected)) return detected;
+  return effectiveEnglishAccent;
+}
+
 function buildSystemTtsFallback(rawText, settings, reason, payload = {}) {
   const normalizedText = normalizeTextForSpeech(String(rawText || '').trim().slice(0, 1500));
   const speakingRate = Math.min(2.0, Math.max(0.5, Number(payload?.speakingRate ?? settings?.tts?.speakingRate ?? 1.0) || 1.0));
   const effectiveEnglishAccent = resolveEffectiveEnglishAccent(payload, settings);
-  const dominantRaw = detectLanguageCode(normalizedText);
-  const dominantLang = dominantRaw === 'zh-CN' ? 'zh-CN' : effectiveEnglishAccent;
-  const rawSegments = segmentMixedBilingualText(normalizedText, {
-    zhVoiceIsChirp3: false,
-    bilingualMix: true
-  });
+  const dominantLang = resolveEffectiveTtsLang(normalizedText, payload, settings);
+  const isNonZhEn = dominantLang !== 'zh-CN' && dominantLang !== 'en-US' && dominantLang !== 'en-GB';
+  const rawSegments = isNonZhEn
+    ? [{ lang: dominantLang, text: normalizedText, pauseAfterMs: 0 }]
+    : segmentMixedBilingualText(normalizedText, {
+        zhVoiceIsChirp3: false,
+        bilingualMix: true
+      });
   const segments = (rawSegments.length > 0 ? rawSegments : [{ lang: dominantLang, text: normalizedText, pauseAfterMs: 0 }]).map(
     (seg) => ({
       ...seg,
-      lang: seg.lang === 'zh-CN' ? 'zh-CN' : effectiveEnglishAccent
+      lang: isNonZhEn ? dominantLang : seg.lang === 'zh-CN' ? 'zh-CN' : effectiveEnglishAccent
     })
   );
   return {
@@ -534,8 +565,9 @@ async function handleGeminiTts(settings, payload) {
   }
 
   const normalizedText = normalizeTextForSpeech(rawText);
-  const mixedText = isMixedZhEnText(normalizedText);
-  const dominantLang = detectLanguageCode(normalizedText);
+  const effectiveLang = resolveEffectiveTtsLang(normalizedText, payload, settings);
+  const isNonZhEn = effectiveLang !== 'zh-CN' && effectiveLang !== 'en-US' && effectiveLang !== 'en-GB';
+  const mixedText = !isNonZhEn && isMixedZhEnText(normalizedText);
   const effectiveEnglishAccent = resolveEffectiveEnglishAccent(payload, settings);
   const accentLabel = effectiveEnglishAccent === 'en-GB' ? 'British English (Received Pronunciation)' : 'American English';
   const speakingRate = Math.min(2.0, Math.max(0.5, Number(payload?.speakingRate ?? settings.tts.speakingRate ?? 1.0) || 1.0));
@@ -549,7 +581,7 @@ async function handleGeminiTts(settings, payload) {
     .trim()
     .slice(0, 200);
 
-  const cacheKey = `gemini-tts|${model}|${voicePair.persona}|${effectiveEnglishAccent}|${speakingRate}|${stylePrompt}|${normalizedText}`;
+  const cacheKey = `gemini-tts|${model}|${voicePair.persona}|${effectiveLang}|${effectiveEnglishAccent}|${speakingRate}|${stylePrompt}|${normalizedText}`;
   const cachedAudio = await getPersistentTtsCache(cacheKey);
   if (cachedAudio) {
     return { ...cachedAudio, cached: true };
@@ -575,9 +607,9 @@ async function handleGeminiTts(settings, payload) {
           : 'Natural, refined, articulate studio voice';
     const accentCue = mixedText
       ? `Fluent bilingual Mandarin Chinese and native ${accentLabel} speaker: pronounce Chinese smoothly in standard Mandarin and English words with authentic ${accentLabel} accent, transitioning seamlessly between languages without awkward pauses.`
-      : dominantLang !== 'zh-CN'
+      : effectiveLang === 'en-US' || effectiveLang === 'en-GB'
         ? `Pronounce clearly in authentic native ${accentLabel}.`
-        : '';
+        : GEMINI_NATIVE_LANG_PROMPT[effectiveLang] || '';
     const paceCue = [stylePrompt || basePaceCue, accentCue].filter(Boolean).join('. ');
 
     const partPayload = isGemini38
@@ -637,7 +669,13 @@ async function handleGeminiTts(settings, payload) {
       mimeType: 'audio/wav',
       engine: 'gemini-tts',
       model,
-      voiceName: `${model} · ${voicePair.persona}${dominantLang !== 'zh-CN' || mixedText ? ` (${effectiveEnglishAccent === 'en-GB' ? '英音' : '美音'})` : ''}`,
+      voiceName: `${model} · ${voicePair.persona}${
+        mixedText
+          ? ` (中/${effectiveEnglishAccent === 'en-GB' ? '英' : '美'})`
+          : effectiveLang !== 'zh-CN' && TTS_LANG_DISPLAY_NAMES[effectiveLang]
+            ? ` (${TTS_LANG_DISPLAY_NAMES[effectiveLang]})`
+            : ''
+      }`,
       bilingualStitched: false,
       segmentCount: 1
     };
@@ -667,8 +705,9 @@ async function handleGoogleCloudTts(settings, payload) {
   }
 
   const normalizedText = normalizeTextForSpeech(rawText);
-  const mixedText = isMixedZhEnText(normalizedText);
-  const dominantLang = detectLanguageCode(normalizedText);
+  const effectiveLang = resolveEffectiveTtsLang(normalizedText, payload, settings);
+  const isNonZhEn = effectiveLang !== 'zh-CN' && effectiveLang !== 'en-US' && effectiveLang !== 'en-GB';
+  const mixedText = !isNonZhEn && isMixedZhEnText(normalizedText);
   const effectiveEnglishAccent = resolveEffectiveEnglishAccent(payload, settings);
   const speakingRate = Math.min(2.0, Math.max(0.5, Number(payload?.speakingRate ?? settings.tts.speakingRate ?? 1.0) || 1.0));
 
@@ -680,14 +719,16 @@ async function handleGoogleCloudTts(settings, payload) {
       'Kore'
   );
   const activeEnVoice = effectiveEnglishAccent === 'en-GB' ? voicePair.enGbVoice : voicePair.enUsVoice;
-  const segments = segmentMixedBilingualText(normalizedText, {
-    // Keep British English words routed to en-GB-Chirp3-HD instead of folding into cmn-CN
-    zhVoiceIsChirp3: effectiveEnglishAccent !== 'en-GB',
-    bilingualMix: true
-  });
+  const segments = isNonZhEn
+    ? [{ lang: effectiveLang, text: normalizedText, pauseAfterMs: 0 }]
+    : segmentMixedBilingualText(normalizedText, {
+        // Keep British English words routed to en-GB-Chirp3-HD instead of folding into cmn-CN
+        zhVoiceIsChirp3: effectiveEnglishAccent !== 'en-GB',
+        bilingualMix: true
+      });
 
-  const isMultiSegment = mixedText && segments.length > 1;
-  const cacheKey = `gcp-tts|${voicePair.persona}|${effectiveEnglishAccent}|${speakingRate}|${normalizedText}`;
+  const isMultiSegment = !isNonZhEn && mixedText && segments.length > 1;
+  const cacheKey = `gcp-tts|${voicePair.persona}|${effectiveLang}|${effectiveEnglishAccent}|${speakingRate}|${normalizedText}`;
 
   const cachedAudio = await getPersistentTtsCache(cacheKey);
   if (cachedAudio) {
@@ -759,9 +800,13 @@ async function handleGoogleCloudTts(settings, payload) {
         segmentCount: segments.length
       };
     } else {
-      const segLang = segments[0]?.lang || dominantLang;
-      const singleVoiceName = segLang === 'zh-CN' ? voicePair.zhVoice : activeEnVoice;
-      const resolvedLang = segLang === 'zh-CN' ? 'zh-CN' : effectiveEnglishAccent;
+      const segLang = isNonZhEn ? effectiveLang : segments[0]?.lang || effectiveLang;
+      const singleVoiceName = isNonZhEn
+        ? `${effectiveLang}-Chirp3-HD-${voicePair.persona}`
+        : segLang === 'zh-CN'
+          ? voicePair.zhVoice
+          : activeEnVoice;
+      const resolvedLang = isNonZhEn ? effectiveLang : segLang === 'zh-CN' ? 'zh-CN' : effectiveEnglishAccent;
       const b64 = await synthesizeSegment(normalizedText, singleVoiceName, resolvedLang, 'MP3');
       resultPayload = {
         audioContent: b64,
@@ -811,12 +856,13 @@ function normalizeEdgeVoiceId(raw) {
   return s && EDGE_VOICE_CATALOG[s] ? s : 'en-US-AvaMultilingualNeural';
 }
 
-function resolveEdgeVoiceForText(edgeVoice, text, explicitAccent, defaultEnglishAccent) {
+function resolveEdgeVoiceForText(edgeVoice, text, explicitAccent, defaultEnglishAccent, langHint = '') {
   const langApi = getLuminaLangApi();
   if (langApi?.resolveEdgeVoiceForLanguage) {
     const resolved = langApi.resolveEdgeVoiceForLanguage({
       edgeVoice,
       text,
+      langHint: langHint || undefined,
       explicitAccent,
       defaultEnglishAccent
     });
@@ -1433,10 +1479,32 @@ async function synthesizeYoudaoWordHttpsTts(text, accent) {
   return uint8ArrayToBase64(buf);
 }
 
+const GOOGLE_FREE_TTS_TL_MAP = {
+  'zh-CN': 'zh-CN',
+  'en-GB': 'en-GB',
+  'en-US': 'en-US',
+  'ja-JP': 'ja',
+  'ko-KR': 'ko',
+  'fr-FR': 'fr',
+  'de-DE': 'de',
+  'es-ES': 'es'
+};
+
+const BAIDU_FREE_TTS_LAN_MAP = {
+  'zh-CN': 'zh',
+  'en-GB': 'uk',
+  'en-US': 'en',
+  'ja-JP': 'jp',
+  'ko-KR': 'kor',
+  'fr-FR': 'fra',
+  'de-DE': 'de',
+  'es-ES': 'spa'
+};
+
 async function synthesizeGoogleHttpsTts(text, lang) {
   const chunks = splitTextForBingTts(text, 175);
   if (chunks.length === 0) throw new Error('朗读文本不能为空');
-  const tl = lang === 'zh-CN' ? 'zh-CN' : lang === 'en-GB' ? 'en-GB' : 'en-US';
+  const tl = GOOGLE_FREE_TTS_TL_MAP[lang] || 'en-US';
   const parts = [];
   for (const chunk of chunks) {
     const url = `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=${encodeURIComponent(tl)}&q=${encodeURIComponent(chunk)}`;
@@ -1452,7 +1520,7 @@ async function synthesizeGoogleHttpsTts(text, lang) {
 async function synthesizeBaiduHttpsTts(text, lang, speakingRate) {
   const chunks = splitTextForBingTts(text, 155);
   if (chunks.length === 0) throw new Error('朗读文本不能为空');
-  const lan = lang === 'zh-CN' ? 'zh' : lang === 'en-GB' ? 'uk' : 'en';
+  const lan = BAIDU_FREE_TTS_LAN_MAP[lang] || 'en';
   const spd = Math.min(7, Math.max(2, Math.round(3 + (speakingRate - 1.0) * 4)));
   const parts = [];
   for (const chunk of chunks) {
@@ -1466,12 +1534,17 @@ async function synthesizeBaiduHttpsTts(text, lang, speakingRate) {
   return mergeAudioByteParts(parts);
 }
 
-function resolveUnifiedTargetLang(text, requestedAccent, defaultEnglishAccent) {
-  if (requestedAccent === 'en-GB' || requestedAccent === 'en-US') {
-    return requestedAccent;
+function resolveUnifiedTargetLang(text, langHint, defaultEnglishAccent) {
+  const cleanHint = String(langHint || '').trim();
+  if (cleanHint === 'en-GB' || cleanHint === 'en-US') {
+    return cleanHint;
   }
-  if (/[\u4e00-\u9fff]/.test(String(text || ''))) {
-    return 'zh-CN';
+  if (SUPPORTED_NON_EN_TTS_LANGS.has(cleanHint)) {
+    return cleanHint;
+  }
+  const detected = getLuminaLangApi()?.detectTextLanguage?.(text) || detectLanguageCode(text);
+  if (SUPPORTED_NON_EN_TTS_LANGS.has(detected)) {
+    return detected;
   }
   return defaultEnglishAccent === 'en-GB' ? 'en-GB' : 'en-US';
 }
@@ -1483,9 +1556,9 @@ async function handleGoogleFreeTts(settings, payload = {}) {
   const normalizedText = normalizeTextForSpeech(text);
   const speakingRate = Math.min(1.5, Math.max(0.7, Number(payload.speakingRate ?? settings.tts.speakingRate) || 1.0));
   const defaultEnglishAccent = settings.tts.englishAccent === 'en-GB' ? 'en-GB' : 'en-US';
-  const requestedAccent =
-    payload.lang === 'en-GB' ? 'en-GB' : payload.lang === 'en-US' ? 'en-US' : '';
-  const targetLang = resolveUnifiedTargetLang(normalizedText, requestedAccent, defaultEnglishAccent);
+  const langHint = String(payload.lang || '').trim();
+  const targetLang = resolveUnifiedTargetLang(normalizedText, langHint, defaultEnglishAccent);
+  const targetLabel = TTS_LANG_DISPLAY_NAMES[targetLang] || '美音';
   const bypassCache = Boolean(payload.bypassCache);
   if (bypassCache) {
     googleTtsCooldownUntil = 0;
@@ -1505,12 +1578,7 @@ async function handleGoogleFreeTts(settings, payload = {}) {
 
   const task = (async () => {
     let audioBase64 = '';
-    let voiceName =
-      targetLang === 'zh-CN'
-        ? 'Google 免费云端语音（中文）'
-        : targetLang === 'en-GB'
-          ? 'Google 免费云端语音（英音）'
-          : 'Google 免费云端语音（美音）';
+    let voiceName = `Google 免费云端语音（${targetLabel}）`;
     let modelName = `google-free-${targetLang}`;
     let clientPlaybackRate = speakingRate;
     let usedPrimary = false;
@@ -1530,12 +1598,7 @@ async function handleGoogleFreeTts(settings, payload = {}) {
     if (!audioBase64) {
       try {
         audioBase64 = await synthesizeBaiduHttpsTts(normalizedText, targetLang, speakingRate);
-        voiceName =
-          targetLang === 'zh-CN'
-            ? '百度云端语音（中文 · 自动兜底）'
-            : targetLang === 'en-GB'
-              ? '百度云端语音（英音 · 自动兜底）'
-              : '百度云端语音（美音 · 自动兜底）';
+        voiceName = `百度云端语音（${targetLabel} · 自动兜底）`;
         modelName = `baidu-free-${targetLang}`;
         clientPlaybackRate = 1.0;
       } catch (err) {
@@ -1576,9 +1639,9 @@ async function handleBaiduFreeTts(settings, payload = {}) {
   const normalizedText = normalizeTextForSpeech(text);
   const speakingRate = Math.min(1.5, Math.max(0.7, Number(payload.speakingRate ?? settings.tts.speakingRate) || 1.0));
   const defaultEnglishAccent = settings.tts.englishAccent === 'en-GB' ? 'en-GB' : 'en-US';
-  const requestedAccent =
-    payload.lang === 'en-GB' ? 'en-GB' : payload.lang === 'en-US' ? 'en-US' : '';
-  const targetLang = resolveUnifiedTargetLang(normalizedText, requestedAccent, defaultEnglishAccent);
+  const langHint = String(payload.lang || '').trim();
+  const targetLang = resolveUnifiedTargetLang(normalizedText, langHint, defaultEnglishAccent);
+  const targetLabel = TTS_LANG_DISPLAY_NAMES[targetLang] || '美音';
   const bypassCache = Boolean(payload.bypassCache);
 
   const cacheKey = `baidu-free-tts|${targetLang}|${speakingRate}|${normalizedText}`;
@@ -1595,12 +1658,7 @@ async function handleBaiduFreeTts(settings, payload = {}) {
 
   const task = (async () => {
     const audioBase64 = await synthesizeBaiduHttpsTts(normalizedText, targetLang, speakingRate);
-    const voiceName =
-      targetLang === 'zh-CN'
-        ? '百度免费云端语音（中文）'
-        : targetLang === 'en-GB'
-          ? '百度免费云端语音（英音）'
-          : '百度免费云端语音（美音）';
+    const voiceName = `百度免费云端语音（${targetLabel}）`;
     const resultPayload = {
       audioContent: audioBase64,
       mimeType: 'audio/mpeg',
@@ -1628,8 +1686,9 @@ async function handleEdgeTts(settings, payload = {}) {
   const normalizedText = normalizeTextForSpeech(text);
   const speakingRate = Math.min(1.5, Math.max(0.7, Number(payload.speakingRate ?? settings.tts.speakingRate) || 1.0));
   const defaultEnglishAccent = settings.tts.englishAccent === 'en-GB' ? 'en-GB' : 'en-US';
+  const langHint = String(payload.lang || '').trim();
   const requestedAccent =
-    payload.lang === 'en-GB' ? 'en-GB' : payload.lang === 'en-US' ? 'en-US' : '';
+    langHint === 'en-GB' ? 'en-GB' : langHint === 'en-US' ? 'en-US' : '';
   const effectiveEnglishAccent = requestedAccent || defaultEnglishAccent;
   const edgeVoice = normalizeEdgeVoiceId(payload.edgeVoice || settings.tts.edgeVoice);
 
@@ -1640,7 +1699,7 @@ async function handleEdgeTts(settings, payload = {}) {
   }
 
   // v3 prefix isolates clean unified Edge neural audio from older builds
-  const cacheKey = `edge-tts-v3|${edgeVoice}|${requestedAccent}|${defaultEnglishAccent}|${speakingRate}|${normalizedText}`;
+  const cacheKey = `edge-tts-v3|${edgeVoice}|${langHint}|${defaultEnglishAccent}|${speakingRate}|${normalizedText}`;
   if (!bypassCache) {
     const cached = await getPersistentTtsCache(cacheKey);
     if (cached) {
@@ -1655,7 +1714,7 @@ async function handleEdgeTts(settings, payload = {}) {
   }
 
   const task = (async () => {
-    const resolved = resolveEdgeVoiceForText(edgeVoice, normalizedText, requestedAccent, defaultEnglishAccent);
+    const resolved = resolveEdgeVoiceForText(edgeVoice, normalizedText, requestedAccent, defaultEnglishAccent, langHint);
     const pct = Math.round((speakingRate - 1.0) * 100);
     const rateStr = pct >= 0 ? `+${pct}%` : `${pct}%`;
 
@@ -1738,20 +1797,16 @@ async function handleEdgeTts(settings, payload = {}) {
       }
     }
 
-    // Channel 3 (UNIFIED Fallback — ONE single engine across zh-CN, en-US, en-GB, and mix; NEVER split words vs sentences)
+    // Channel 3 (UNIFIED Fallback — ONE single engine across all 7 languages; NEVER split words vs sentences)
     if (!audioBase64) {
-      const targetLang = resolveUnifiedTargetLang(normalizedText, requestedAccent, defaultEnglishAccent);
+      const targetLang = resolveUnifiedTargetLang(normalizedText, langHint, defaultEnglishAccent);
+      const targetLabel = TTS_LANG_DISPLAY_NAMES[targetLang] || '美音';
 
       if (Date.now() >= googleTtsCooldownUntil) {
         try {
           audioBase64 = await synthesizeGoogleHttpsTts(normalizedText, targetLang);
           googleTtsCooldownUntil = 0;
-          voiceName =
-            targetLang === 'zh-CN'
-              ? 'Google 云端语音（中文 · 微软受限自动兜底）'
-              : targetLang === 'en-GB'
-                ? 'Google 云端语音（英音 · 微软受限自动兜底）'
-                : 'Google 云端语音（美音 · 微软受限自动兜底）';
+          voiceName = `Google 云端语音（${targetLabel} · 微软受限自动兜底）`;
           modelName = `google-https-${targetLang}`;
           clientPlaybackRate = speakingRate;
         } catch (err) {
@@ -1763,12 +1818,7 @@ async function handleEdgeTts(settings, payload = {}) {
       if (!audioBase64) {
         try {
           audioBase64 = await synthesizeBaiduHttpsTts(normalizedText, targetLang, speakingRate);
-          voiceName =
-            targetLang === 'zh-CN'
-              ? '百度云端语音（中文 · 自动兜底）'
-              : targetLang === 'en-GB'
-                ? '百度云端语音（英音 · 自动兜底）'
-                : '百度云端语音（美音 · 自动兜底）';
+          voiceName = `百度云端语音（${targetLabel} · 自动兜底）`;
           modelName = `baidu-https-${targetLang}`;
           clientPlaybackRate = 1.0;
         } catch (err) {
@@ -1801,18 +1851,23 @@ async function handleEdgeTts(settings, payload = {}) {
   } catch (err) {
     console.warn('[Lumina EdgeTTS] 合成失败，降级为系统语音:', err);
     const shortReason = String(err?.message || '').replace(/\s+/g, ' ').trim().slice(0, 48);
-    const fallbackSegments = segmentMixedBilingualText(normalizedText, {
-      zhVoiceIsChirp3: false,
-      bilingualMix: true
-    }).map((seg) => ({
-      ...seg,
-      lang: seg.lang === 'zh-CN' ? 'zh-CN' : effectiveEnglishAccent
-    }));
+    const fallbackLang = resolveEffectiveTtsLang(normalizedText, payload, settings);
+    const isNonZhEnFallback = fallbackLang !== 'zh-CN' && fallbackLang !== 'en-US' && fallbackLang !== 'en-GB';
+    const fallbackSegments = isNonZhEnFallback
+      ? [{ lang: fallbackLang, text: normalizedText, pauseAfterMs: 0 }]
+      : segmentMixedBilingualText(normalizedText, {
+          zhVoiceIsChirp3: false,
+          bilingualMix: true
+        }).map((seg) => ({
+          ...seg,
+          lang: seg.lang === 'zh-CN' ? 'zh-CN' : effectiveEnglishAccent
+        }));
     return {
       fallbackToSystemTts: true,
       engine: 'system-tts',
       voiceName: '系统自带语音',
       speakingRate,
+      lang: fallbackLang,
       englishAccent: effectiveEnglishAccent,
       segments: fallbackSegments,
       reason: shortReason
@@ -1843,7 +1898,11 @@ async function getPersistentTtsCache(rawKey) {
       audioContent: uint8ArrayToBase64(bytes),
       mimeType: rec.mimeType || 'audio/mpeg',
       engine: rec.engine || 'edge-tts',
-      voiceName: rec.voice || 'Lumina Voice'
+      voiceName: rec.voice || 'Lumina Voice',
+      ...(rec.model ? { model: rec.model } : {}),
+      ...(typeof rec.playbackRate === 'number' && Number.isFinite(rec.playbackRate) && rec.playbackRate > 0
+        ? { playbackRate: rec.playbackRate }
+        : {})
     };
     ttsCache.set(rawKey, payload);
     return payload;
@@ -1865,6 +1924,11 @@ async function setPersistentTtsCache(rawKey, resultPayload) {
       mimeType: resultPayload.mimeType || 'audio/mpeg',
       engine: resultPayload.engine || 'edge-tts',
       voice: resultPayload.voiceName || resultPayload.model || '',
+      model: resultPayload.model || '',
+      playbackRate:
+        typeof resultPayload.playbackRate === 'number' && Number.isFinite(resultPayload.playbackRate)
+          ? resultPayload.playbackRate
+          : undefined,
       byteSize: buffer.byteLength
     });
   } catch {
@@ -1891,10 +1955,30 @@ async function handleTts(payload = {}) {
     }
   }
   if (engine === 'google-free-tts') {
-    return handleGoogleFreeTts(settings, payload);
+    const startedAt = Date.now();
+    try {
+      const result = await handleGoogleFreeTts(settings, payload);
+      if (result?.audioContent) {
+        bgCircuitBreaker?.recordSuccess('google-free-tts', Date.now() - startedAt);
+      }
+      return result;
+    } catch (err) {
+      bgCircuitBreaker?.recordFailure('google-free-tts', err);
+      throw err;
+    }
   }
   if (engine === 'baidu-free-tts') {
-    return handleBaiduFreeTts(settings, payload);
+    const startedAt = Date.now();
+    try {
+      const result = await handleBaiduFreeTts(settings, payload);
+      if (result?.audioContent) {
+        bgCircuitBreaker?.recordSuccess('baidu-free-tts', Date.now() - startedAt);
+      }
+      return result;
+    } catch (err) {
+      bgCircuitBreaker?.recordFailure('baidu-free-tts', err);
+      throw err;
+    }
   }
   if (engine === 'gemini-tts') {
     return handleGeminiTts(settings, payload);

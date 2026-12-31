@@ -43,7 +43,7 @@ export const PERSONAL_BOOK_ID = 'my-favorites';
 export const PERSONAL_BOOK_NAME = '我的生词本';
 
 /**
- * Canonical catalog of the 11 bundled offline exam wordbooks so background SW,
+ * Canonical catalog of the 16 bundled offline English wordbooks so background SW,
  * content script, and reader always know preset book names even before
  * `data/wordbooks.json` is fetched.
  */
@@ -59,6 +59,15 @@ export const PRESET_WORDBOOK_CATALOG: readonly PresetWordbookMeta[] = Object.fre
   { id: 'preset-ielts', name: '雅思核心词汇 (IELTS)', category: 'abroad' },
   { id: 'preset-gre', name: 'GRE 红宝书精选', category: 'abroad' },
   { id: 'preset-toeic', name: '托业商务全量词 (TOEIC)', category: 'career' },
+  { id: 'preset-oxford5000', name: 'Oxford 5000 牛津核心词', category: 'university' },
+  { id: 'preset-awl', name: 'AWL 学术核心 570 词族', category: 'abroad' },
+  { id: 'preset-ai-tech', name: 'AI 与计算机技术文档核心词', category: 'career' },
+  { id: 'preset-journalism', name: '外刊精读高频词（经济学人/FT/NYT）', category: 'abroad' },
+  { id: 'preset-phrasal-exam', name: '高频短语动词与熟词僻义专项', category: 'university' },
+  { id: 'preset-gre-3000', name: 'GRE 3000 镇考核心与逻辑高频词', category: 'abroad' },
+  { id: 'preset-spoken-idioms', name: '地道口语与美剧高频习语 (Idioms)', category: 'career' },
+  { id: 'preset-finance-law', name: '金融、商业与法律精读核心词', category: 'career' },
+  { id: 'preset-biomed-sci', name: '生物医学与前沿自然科学核心词', category: 'abroad' },
 ]);
 
 export function normalizeFavoriteWordKey(text: unknown): string {

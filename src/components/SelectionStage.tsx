@@ -541,7 +541,7 @@ export const SelectionStage: React.FC<SelectionStageProps> = React.memo(({
               <span aria-hidden="true">·</span>
               <span>
                 TTS：{config.ttsEngine === 'edge-tts'
-                  ? `微软神经语音 · ${config.edgeVoice.replace(/^(en-US|zh-CN|en-GB)-|MultilingualNeural$|Neural$/g, '')}（免 Key）`
+                  ? `微软神经语音 · ${config.edgeVoice.replace(/^(en-US|zh-CN|en-GB|ja-JP|ko-KR|fr-FR|de-DE|es-ES)-|MultilingualNeural$|Neural$/g, '')}（免 Key）`
                   : config.ttsEngine === 'gemini-tts'
                     ? `Gemini-TTS · ${config.geminiTtsModel} (${config.voicePersona})`
                     : `Chirp 3: HD · ${config.voicePersona}（中英双语）`}

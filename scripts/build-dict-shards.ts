@@ -23,6 +23,9 @@ import {
   expandWordbookWords,
   getShardKeyForWord,
   normalizeCompactCognates,
+  normalizeCompactCollocations,
+  normalizeCompactConfusables,
+  normalizeCompactExamSenses,
   normalizeCompactExamples,
   type WordbooksPayload,
 } from '../src/shared/db/luminaDb';
@@ -61,7 +64,36 @@ function compactDictRow(entry: unknown): unknown {
     row[13] = norm.map((e) => (e.zh ? [e.en, e.zh] : [e.en]));
   }
 
-  // Trim trailing empty optional slots above index 9 (etymology / cognates / examples)
+  // Deduplicate UK/US phonetic slots (row[14], row[15]) against base phonetic (row[0])
+  const basePh = typeof row[0] === 'string' ? row[0] : '';
+  if (row.length > 14 && typeof row[14] === 'string' && row[14] === basePh) {
+    row[14] = '';
+  }
+  if (row.length > 15 && typeof row[15] === 'string' && row[15] === basePh) {
+    row[15] = '';
+  }
+
+  // Compact collocations (row[17]) -> [[phrase, zh]]
+  if (row.length > 17 && Array.isArray(row[17])) {
+    const norm = normalizeCompactCollocations(row[17]);
+    row[17] = norm.map((c) => (c.zh ? [c.phrase, c.zh] : [c.phrase]));
+  }
+
+  // Compact examSenses (row[18]) -> [[pos, meaning, en, zh]]
+  if (row.length > 18 && Array.isArray(row[18])) {
+    const norm = normalizeCompactExamSenses(row[18]);
+    row[18] = norm.map((s) =>
+      s.en || s.zh ? [s.pos, s.meaning, s.en, s.zh] : s.pos ? [s.pos, s.meaning] : ['', s.meaning],
+    );
+  }
+
+  // Compact confusables (row[19]) -> [[word, diff]]
+  if (row.length > 19 && Array.isArray(row[19])) {
+    const norm = normalizeCompactConfusables(row[19]);
+    row[19] = norm.map((c) => (c.diff ? [c.word, c.diff] : [c.word]));
+  }
+
+  // Trim trailing empty optional slots above index 9 (v3/v4 extended lexical fields)
   while (row.length > 10) {
     const tail = row[row.length - 1];
     const isEmpty =
@@ -207,7 +239,7 @@ function main() {
   // Include schema tag in content hash so upgraded extensions re-hydrate IDB cleanly
   const contentHash = crypto
     .createHash('sha256')
-    .update(`lumina-shards-v3:${rawText}`, 'utf-8')
+    .update(`lumina-shards-v4:${rawText}`, 'utf-8')
     .digest('hex')
     .slice(0, 16);
 
@@ -251,7 +283,7 @@ function main() {
   }
 
   const manifest = {
-    schemaVersion: 'lumina-shards-v3',
+    schemaVersion: 'lumina-shards-v4',
     version,
     encoding: 'gzip',
     dictHash: contentHash,

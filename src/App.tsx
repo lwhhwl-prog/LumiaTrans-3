@@ -38,7 +38,7 @@ class LazySectionErrorBoundary extends Component<
       return (
         <section
           id={this.props.sectionId}
-          className="py-16 border-t border-slate-900/[0.06] dark:border-white/[0.08]"
+          className="scroll-mt-20 py-16 border-t border-slate-900/[0.06] dark:border-white/[0.08]"
         >
           <div className="mx-auto max-w-[1160px] px-6 lg:px-8">
             <div className="crystal-panel rounded-[24px] p-6 flex flex-wrap items-center justify-between gap-4">
@@ -98,8 +98,9 @@ import {
 } from './shared/languages/index';
 import { LUMINA_VERSION } from './shared/version';
 import {
-  extractLookupEnglishWord,
+  extractLookupEnglishPhrase,
   extractTranslatedEnglishWord,
+  isWordEtymologyEligible,
   loadEtymologyExpandedPref,
   saveEtymologyExpandedPref,
   subscribeEtymologyExpandedPref,
@@ -260,6 +261,8 @@ export default function App() {
     defaultFavoriteBookId,
     activeBookEntries,
     activeBookChapters,
+    activeBookCefrCounts,
+    activeBookFeatureCounts,
     activeBookPagination,
     loadingBook,
     vocabDemotedWord,
@@ -439,13 +442,13 @@ export default function App() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && popoverOpenRef.current) {
         setPopoverOpen(false);
-        if (speakingRoleRef.current !== null) stopAudio();
+        stopAudio();
       }
     };
     const handleMouseDown = () => {
       if (popoverOpenRef.current && !pinned) {
         setPopoverOpen(false);
-        if (speakingRoleRef.current !== null) stopAudio();
+        stopAudio();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -462,7 +465,7 @@ export default function App() {
     async (rawText: string, includeEtymology: boolean, chosenProvider: ProviderId) => {
       insightsAbortRef.current?.abort();
       const seq = ++insightsSeqRef.current;
-      const lookupWord = extractLookupEnglishWord(rawText);
+      const lookupWord = extractLookupEnglishPhrase(rawText);
       if (!lookupWord) {
         setWordInsights(null);
         setEtymologyLoading(false);
@@ -489,7 +492,7 @@ export default function App() {
           phoneticUk: '',
           phoneticUs: '',
           etymology: null,
-          etymologyEligible: lookupWord.length >= 3 && !/^[A-Z]{2,6}$/.test(lookupWord),
+          etymologyEligible: isWordEtymologyEligible(lookupWord),
         });
       }
 
@@ -644,8 +647,8 @@ export default function App() {
         });
       }
 
-      // Parallel single-word dual phonetics (+ etymology ONLY if user remembered expanded state; 0 AI tokens when folded)
-      const sourceLookupWord = extractLookupEnglishWord(text);
+      // Parallel single-word / phrasal-verb dual phonetics (+ etymology ONLY if user remembered expanded state; 0 AI tokens when folded)
+      const sourceLookupWord = extractLookupEnglishPhrase(text);
       void fetchWordInsightsForPopover(text, etymologyExpandedRef.current, chosenProvider);
 
       // O(1) true-LRU cache lookup for instant 0ms repeat translations & provider toggling
@@ -744,6 +747,37 @@ export default function App() {
                 }
               };
 
+              const processSseLine = (rawLine: string) => {
+                const line = rawLine.trim();
+                if (!line) {
+                  currentEvent = 'message';
+                  return;
+                }
+                if (line.startsWith('event:')) {
+                  currentEvent = line.slice(6).trim();
+                } else if (line.startsWith('data:')) {
+                  const rawJson = line.slice(5).trim();
+                  if (!rawJson) return;
+                  try {
+                    const evt = JSON.parse(rawJson) as Record<string, unknown>;
+                    if (currentEvent === 'delta' && typeof evt.delta === 'string') {
+                      streamedText += evt.delta;
+                      if (pendingRaf === null) {
+                        pendingRaf = window.requestAnimationFrame(flushStreamText);
+                      }
+                    } else if (currentEvent === 'done') {
+                      data = evt as TranslateResponsePayload;
+                      ok = true;
+                    } else if (currentEvent === 'error') {
+                      data = evt as TranslateResponsePayload;
+                      ok = false;
+                    }
+                  } catch {
+                    // ignore malformed frame
+                  }
+                }
+              };
+
               while (true) {
                 const { value, done } = await reader.read();
                 if (done) break;
@@ -751,39 +785,24 @@ export default function App() {
                 const lines = buffer.split(/\r?\n/);
                 buffer = lines.pop() ?? '';
                 for (const rawLine of lines) {
-                  const line = rawLine.trim();
-                  if (!line) {
-                    currentEvent = 'message';
-                    continue;
-                  }
-                  if (line.startsWith('event:')) {
-                    currentEvent = line.slice(6).trim();
-                  } else if (line.startsWith('data:')) {
-                    const rawJson = line.slice(5).trim();
-                    if (!rawJson) continue;
-                    try {
-                      const evt = JSON.parse(rawJson) as Record<string, unknown>;
-                      if (currentEvent === 'delta' && typeof evt.delta === 'string') {
-                        streamedText += evt.delta;
-                        if (pendingRaf === null) {
-                          pendingRaf = window.requestAnimationFrame(flushStreamText);
-                        }
-                      } else if (currentEvent === 'done') {
-                        data = evt as TranslateResponsePayload;
-                        ok = true;
-                      } else if (currentEvent === 'error') {
-                        data = evt as TranslateResponsePayload;
-                        ok = false;
-                      }
-                    } catch {
-                      // ignore malformed frame
-                    }
-                  }
+                  processSseLine(rawLine);
+                }
+              }
+              const trailing = (buffer + decoder.decode()).trim();
+              if (trailing) {
+                for (const rawLine of trailing.split(/\r?\n/)) {
+                  processSseLine(rawLine);
                 }
               }
               if (pendingRaf !== null) window.cancelAnimationFrame(pendingRaf);
               if (!data && streamedText) {
-                data = { translatedText: streamedText, sourceLang: 'en-US', targetLang: desiredTarget, provider: chosenProvider, model };
+                data = {
+                  translatedText: streamedText,
+                  sourceLang: desiredSource !== 'auto' ? desiredSource : detectTextLanguage(text),
+                  targetLang: desiredTarget,
+                  provider: chosenProvider,
+                  model,
+                };
                 ok = true;
               }
             } else {
@@ -817,15 +836,16 @@ export default function App() {
           return;
         }
 
-        const finalTranslated = data.translatedText || '';
-        const resolvedSourceLang = data.sourceLang || 'en-US';
-        const resolvedTargetLang = data.targetLang || desiredTarget;
-        const resolvedModel = data.model || model;
-        const resolvedProvider = (data.provider || chosenProvider) as ProviderId;
-        const notice = typeof data.fallbackNotice === 'string' ? data.fallbackNotice : null;
+        const payload = data;
+        const finalTranslated = payload.translatedText || '';
+        const resolvedSourceLang = payload.sourceLang || 'en-US';
+        const resolvedTargetLang = payload.targetLang || desiredTarget;
+        const resolvedModel = payload.model || model;
+        const resolvedProvider = (payload.provider || chosenProvider) as ProviderId;
+        const notice = typeof payload.fallbackNotice === 'string' ? payload.fallbackNotice : null;
 
         // Do not poison the source provider cache key if it silently fell back to Bing
-        if (!data.fallbackFrom && finalTranslated) {
+        if (!payload.fallbackFrom && finalTranslated) {
           clientTranslateCache.current.set(cacheKey, {
             translatedText: finalTranslated,
             sourceLang: resolvedSourceLang,
@@ -857,7 +877,7 @@ export default function App() {
         setTranslatedText(finalTranslated);
         setSourceLang(resolvedSourceLang);
         setTargetLang(resolvedTargetLang);
-        setElapsedMs(typeof data.elapsedMs === 'number' ? data.elapsedMs : null);
+        setElapsedMs(typeof payload.elapsedMs === 'number' ? payload.elapsedMs : null);
         setFallbackNotice(notice);
         patchActiveLookupHistory(text, (prev) => ({
           ...prev,
@@ -881,9 +901,9 @@ export default function App() {
             targetLang: resolvedTargetLang,
             provider: resolvedProvider,
             model: resolvedModel,
-            elapsedMs: data.elapsedMs || 0,
+            elapsedMs: payload.elapsedMs || 0,
             timestamp: Date.now(),
-            fallbackFrom: data.fallbackFrom,
+            fallbackFrom: payload.fallbackFrom,
             fallbackNotice: notice || undefined,
           },
           ...prev.filter((item) => item.sourceText !== text).slice(0, 7),
@@ -1086,7 +1106,7 @@ export default function App() {
     saveEtymologyExpandedPref(next);
     const targetWord =
       wordInsights?.word ||
-      extractLookupEnglishWord(sourceText) ||
+      extractLookupEnglishPhrase(sourceText) ||
       extractTranslatedEnglishWord(translatedText);
     if (next && targetWord && (!wordInsights || wordInsights.etymology === null)) {
       void fetchWordInsightsForPopover(targetWord, true, activePopoverProvider);
@@ -1230,7 +1250,7 @@ export default function App() {
               type="button"
               onClick={handleDownloadExtension}
               disabled={downloading}
-              title="下载完整 Chrome 插件包（内含 11 本离线考试词书与 38,626 词 ECDICT 离线核心词典）"
+              title="下载完整 Chrome 插件包（内含 16 本离线精选词书与 39,005 词 ECDICT 离线核心词典）"
               className="px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-950 text-white hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
             >
               {downloading ? '打包词库中…' : '下载插件 .zip（含离线词库）'}
@@ -1330,6 +1350,8 @@ export default function App() {
               defaultFavoriteBookId={defaultFavoriteBookId}
               entries={activeBookEntries}
               chapters={activeBookChapters}
+              cefrCounts={activeBookCefrCounts}
+              featureCounts={activeBookFeatureCounts}
               pagination={activeBookPagination}
               sqliteMeta={sqliteMeta}
               prefs={vocabPrefs}

@@ -69,6 +69,8 @@ function normalizeOpenAICompatEndpoint(url, provider) {
   if (!pathname.endsWith('/chat/completions')) {
     if (provider === 'qwen' && (!pathname || pathname === '/')) {
       pathname = '/compatible-mode/v1/chat/completions';
+    } else if (provider === 'custom-openai' && (!pathname || pathname === '/')) {
+      pathname = '/v1/chat/completions';
     } else {
       pathname = `${pathname}/chat/completions`;
     }
@@ -293,7 +295,12 @@ async function translateWithOpenAICompat(providerId, providerName, apiKey, endpo
       const compatBody = {
         model: body.model,
         messages: body.messages,
-        temperature: options.isProbe ? 0.1 : 0.2
+        temperature:
+          typeof body.temperature === 'number' && Number.isFinite(body.temperature)
+            ? body.temperature
+            : options.isProbe
+              ? 0.1
+              : 0.2
       };
       if (options.isProbe) compatBody.max_tokens = 64;
       res = await fetchWithTimeout(safeUrl, {
@@ -357,7 +364,10 @@ async function streamTranslateWithOpenAICompat(
       const compatBody = {
         model: body.model,
         messages: body.messages,
-        temperature: 0.2,
+        temperature:
+          typeof body.temperature === 'number' && Number.isFinite(body.temperature)
+            ? body.temperature
+            : 0.2,
         stream: true
       };
       res = await fetch(safeUrl, {
@@ -1601,12 +1611,12 @@ async function handleTestModel(payload) {
   }
 
   if (provider === 'custom-openai') {
-    const model = (payload.model || 'gpt-4o-mini').trim();
+    const model = (payload.model || 'openai/gpt-4o-mini').trim();
     const out = await translateWithOpenAICompat(
       'custom-openai',
       '自定义 OpenAI 兼容',
       (payload.apiKey || '').trim(),
-      payload.endpoint || 'https://api.openai.com/v1',
+      payload.endpoint || 'https://openrouter.ai/api/v1',
       model,
       testPrompt,
       {

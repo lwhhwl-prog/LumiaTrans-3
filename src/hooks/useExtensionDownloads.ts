@@ -235,7 +235,7 @@ export function useExtensionDownloads({ config, isDark }: UseExtensionDownloadsO
       }, 30_000);
 
       const sizeLabel = `${(verifiedBytes.byteLength / 1024).toFixed(1)} KB`;
-      showDownloadToast('ok', `Skill 沉淀包已下载（4 套工程 Skill + 首轮模板 · ${sizeLabel} · ${verifiedCrc32.toUpperCase()}）`);
+      showDownloadToast('ok', `Skill 沉淀包已下载（5 套工程 Skill + 首轮模板 · ${sizeLabel} · ${verifiedCrc32.toUpperCase()}）`);
     } catch {
       showDownloadToast('error', 'Skill 沉淀包下载中断，请点击重试。');
     } finally {

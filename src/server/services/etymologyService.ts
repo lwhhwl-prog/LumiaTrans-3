@@ -33,8 +33,20 @@ export function extractLookupEnglishWordServer(raw: string): string | null {
   return cleaned;
 }
 
+export function extractLookupEnglishPhraseServer(raw: string): string | null {
+  if (!raw) return null;
+  const cleaned = raw
+    .trim()
+    .replace(/^[\s"'“”‘’()[\]{}<>,.;:!?—–·]+|[\s"'“”‘’()[\]{}<>,.;:!?—–·]+$/g, '')
+    .replace(/\s+/g, ' ');
+  if (!cleaned || !/\s/.test(cleaned)) return null;
+  if (!/^[A-Za-z][A-Za-z'-]{0,24}(?: [A-Za-z][A-Za-z'-]{0,20}){1,3}$/.test(cleaned)) return null;
+  return cleaned;
+}
+
 export function isWordEtymologyEligibleServer(word: string | null | undefined): boolean {
   if (!word) return false;
+  if (/\s/.test(word)) return false;
   if (word.length < 3) return false;
   if (/^[A-Z]{2,6}$/.test(word)) return false;
   return true;

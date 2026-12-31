@@ -1,0 +1,102 @@
+{
+  "m1": {
+    "status": "done",
+    "startedAt": "2026-12-28T00:08:52.610Z",
+    "updatedAt": "2026-12-28T00:13:19.422Z",
+    "elapsedSec": 266.8,
+    "stats": {
+      "total": 39005,
+      "no_ipa": 33,
+      "diff_ipa": 13263,
+      "domain_residue": 0,
+      "person_residue": 632,
+      "empty_tr": 0
+    }
+  },
+  "m2": {
+    "status": "in_progress",
+    "startedAt": "2026-12-30T07:50:42.199Z",
+    "updatedAt": "2026-12-30T07:54:48.049Z",
+    "remainingCore": 0,
+    "elapsedSec": 245.8,
+    "stats": {
+      "total_core": 18775,
+      "has_def": 18752,
+      "ex_ge2": 18270,
+      "ex_ge1": 18735,
+      "col_ge3": 17836,
+      "has_exam_sense": 1461,
+      "has_usage_note": 18775,
+      "core_diff_ipa": 8544
+    }
+  },
+  "m4": {
+    "status": "taxonomy_seeded",
+    "startedAt": "2026-12-30T12:02:16.858Z",
+    "updatedAt": "2026-12-30T12:02:17.619Z",
+    "seeded": {
+      "roots": 644,
+      "affixes": 222,
+      "matchedMembers": 8579
+    },
+    "stats": {
+      "total": 39380,
+      "has_etym": 21431,
+      "has_cog": 17893,
+      "has_conf": 11532
+    }
+  },
+  "m6": {
+    "status": "done",
+    "startedAt": "2026-12-30T12:02:30.076Z",
+    "updatedAt": "2026-12-30T12:02:39.340Z",
+    "metrics": {
+      "total": 39380,
+      "no_ipa": 0,
+      "diff_ipa": 15320,
+      "has_def": 39380,
+      "has_col": 38909,
+      "has_ex": 35253,
+      "has_exam_sense": 2455,
+      "has_conf": 15232,
+      "has_etym": 21401,
+      "has_cog": 17893,
+      "domain_residue": 0,
+      "caret_ipa_residue": 0,
+      "preset_books": 21,
+      "root_families": 644,
+      "affix_catalog": 222,
+      "fixedIpa": 0,
+      "fixedExamples": 0,
+      "prunedDeadCognates": 0,
+      "prunedDeadConfusables": 0,
+      "fixedDomainTags": 0,
+      "prunedInvalidEtym": 0,
+      "fixedCefr": 0,
+      "dedupedCollocations": 0,
+      "llmRepaired": 0
+    },
+    "shardGzMb": 11.07
+  },
+  "m5": {
+    "status": "done",
+    "startedAt": "2026-12-28T13:24:12.861Z",
+    "updatedAt": "2026-12-28T13:24:13.228Z",
+    "booksInserted": 4,
+    "netNewPending": 0
+  },
+  "m3": {
+    "status": "in_progress",
+    "startedAt": "2026-12-30T09:08:49.774Z",
+    "updatedAt": "2026-12-30T09:09:15.830Z",
+    "remaining": 61,
+    "merged": 20544,
+    "stats": {
+      "total": 39380,
+      "has_def": 39193,
+      "has_col": 38909,
+      "has_ex": 35253,
+      "has_un": 39316
+    }
+  }
+}

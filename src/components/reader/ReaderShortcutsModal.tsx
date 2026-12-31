@@ -24,12 +24,13 @@ export const ReaderShortcutsModal: React.FC<ReaderShortcutsModalProps> = ({ open
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        e.stopPropagation();
+        e.preventDefault();
+        e.stopImmediatePropagation();
         onClose();
       }
     };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    window.addEventListener('keydown', onKeyDown, true);
+    return () => window.removeEventListener('keydown', onKeyDown, true);
   }, [open, onClose]);
 
   if (!open) return null;
@@ -39,6 +40,7 @@ export const ReaderShortcutsModal: React.FC<ReaderShortcutsModalProps> = ({ open
       role="dialog"
       aria-modal="true"
       aria-label="阅读器快捷键速览"
+      data-lumina-modal="1"
       onClick={onClose}
       className="fixed inset-0 z-50 bg-slate-950/35 backdrop-blur-sm flex items-center justify-center p-4"
     >

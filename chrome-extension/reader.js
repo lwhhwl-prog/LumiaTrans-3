@@ -349,7 +349,15 @@ function syncViewSwitcherState() {
 
 function applyReaderPrefs() {
   const rootStyle = document.documentElement.style;
-  document.body.dataset.readerTheme = readerPrefs.theme;
+  const resolvedTheme =
+    readerPrefs.theme === 'auto'
+      ? settings.theme === 'light'
+        ? 'paper'
+        : settings.theme === 'dark'
+          ? 'dark'
+          : 'auto'
+      : readerPrefs.theme;
+  document.body.dataset.readerTheme = resolvedTheme;
   document.body.dataset.serifSource = readerPrefs.serifSource ? '1' : '0';
 
   const sizeMap = { sm: '14px', md: '15px', lg: '17px' };
@@ -435,7 +443,7 @@ function updatePrivacyModeUI() {
   }
 }
 
-globalThis.LuminaReaderExport.createExportController({
+const exportCtrl = globalThis.LuminaReaderExport.createExportController({
   elements: {
     exportMdBtn,
     exportModalOverlay: $('exportModalOverlay'),
@@ -2441,8 +2449,16 @@ function stepActiveSentence(delta) {
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
+    if ($('exportModalOverlay')?.classList.contains('visible')) {
+      exportCtrl?.closeModal?.();
+      return;
+    }
     if (shortcutsModalOverlay?.classList.contains('visible')) {
       setShortcutsOpen(false);
+      return;
+    }
+    if (bookshelfDrawer?.classList.contains('visible')) {
+      bookshelfDrawer.classList.remove('visible');
       return;
     }
     if (appearancePanel?.classList.contains('visible') || moreMenuPanel?.classList.contains('visible')) {
@@ -2642,6 +2658,7 @@ async function boot() {
       tts: { ...settings.tts, ...(stored.luminaSettings.tts || {}) }
     };
   }
+  applyReaderPrefs();
   explainCtrl.syncInitialStorage(stored);
 
   try {
@@ -2654,6 +2671,7 @@ async function boot() {
           models: { ...settings.models, ...(changes.luminaSettings.newValue.models || {}) },
           tts: { ...settings.tts, ...(changes.luminaSettings.newValue.tts || {}) }
         };
+        applyReaderPrefs();
         updateToolbarState();
       }
       explainCtrl.handleStorageChanges(changes);

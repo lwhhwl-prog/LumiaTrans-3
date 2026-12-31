@@ -5,6 +5,7 @@ import { callBingTranslate, callGoogleFreeTranslate } from '../providers/freePro
 import {
   analyzeOfflineEtymology,
   buildEtymologyFromSqlite,
+  extractLookupEnglishPhraseServer,
   extractLookupEnglishWordServer,
   isWordEtymologyEligibleServer,
   sanitizeEtymologyPayload,
@@ -35,13 +36,25 @@ import {
 
 export function createInsightRouter(): express.Router {
   const router = express.Router();
-  const ecdictDb = getEcdictDb();
+  const ecdictDb = new Proxy({} as ReturnType<typeof getEcdictDb>, {
+    get(_target, prop) {
+      const inst = getEcdictDb();
+      const val = (inst as unknown as Record<PropertyKey, unknown>)[prop];
+      return typeof val === 'function' ? val.bind(inst) : val;
+    },
+  });
 
   // Word insights: dual phonetics, offline/AI etymology, dictionary badges, and bilingual example sentence
   router.post('/api/word-insights', async (req, res) => {
     try {
       const rawWord = typeof req.body?.word === 'string' ? req.body.word : '';
-      const lookupWord = extractLookupEnglishWordServer(rawWord);
+      let lookupWord = extractLookupEnglishWordServer(rawWord);
+      if (!lookupWord) {
+        const phraseCandidate = extractLookupEnglishPhraseServer(rawWord);
+        if (phraseCandidate && ecdictDb.getBaseWord(phraseCandidate)) {
+          lookupWord = phraseCandidate;
+        }
+      }
       if (!lookupWord) {
         return res.json({
           word: rawWord.trim(),
@@ -221,6 +234,7 @@ export function createInsightRouter(): express.Router {
               matchedViaLemma: false,
               pos: '',
               tag: '',
+              cefr: '',
               bnc: 0,
               frq: 0,
               collins: 0,
@@ -228,6 +242,10 @@ export function createInsightRouter(): express.Router {
               exchange: '',
               definition: '',
               translation: phonetics.quickTranslation.replace(/；/g, '\n'),
+              collocations: [],
+              examSenses: [],
+              confusables: [],
+              usageNote: '',
               inBooks: [],
               fromLocalSqlite: false,
             }
@@ -240,6 +258,11 @@ export function createInsightRouter(): express.Router {
         quickTranslation: phonetics.quickTranslation || localRec?.translation?.replace(/\n+/g, '；') || '',
         exampleSentence: finalExampleEn,
         exampleSentenceZh: finalExampleZh,
+        cefr: localRec?.cefr || dictInfo?.cefr || '',
+        collocations: localRec?.collocations || dictInfo?.collocations || [],
+        examSenses: localRec?.examSenses || dictInfo?.examSenses || [],
+        confusables: localRec?.confusables || dictInfo?.confusables || [],
+        usageNote: localRec?.usageNote || dictInfo?.usageNote || '',
         etymology: resolvedEtymology,
         etymologyEligible,
         cached: wasPhoneticCached,

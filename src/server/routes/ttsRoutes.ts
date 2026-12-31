@@ -213,11 +213,12 @@ export function createTtsRouter(deps: {
       const normalizedText = normalizeTextForSpeech(text);
       const mixedText = isMixedZhEnText(normalizedText);
       const detected7Lang = detectTextLanguage(normalizedText);
-      const dominantLang: 'zh-CN' | 'en-US' = detected7Lang === 'zh-CN' ? 'zh-CN' : 'en-US';
       const langHint =
         typeof req.body?.lang === 'string' && ALLOWED_TARGET_LANG_SET.has(req.body.lang)
           ? req.body.lang
           : undefined;
+      const effectiveLang = langHint || detected7Lang;
+      const isEnglishLang = effectiveLang === 'en-US' || effectiveLang === 'en-GB';
       const defaultEnglishAccent: 'en-US' | 'en-GB' = req.body?.englishAccent === 'en-GB' ? 'en-GB' : 'en-US';
       const requestedAccent: 'en-US' | 'en-GB' | '' =
         req.body?.lang === 'en-GB' ? 'en-GB' : req.body?.lang === 'en-US' ? 'en-US' : '';
@@ -239,7 +240,7 @@ export function createTtsRouter(deps: {
       const cacheKey =
         ttsEngine === 'edge-tts'
           ? `edge-tts|${edgeVoice}|${langHint || ''}|${requestedAccent}|${defaultEnglishAccent}|${speakingRate}|${normalizedText}`
-          : `${ttsEngine}|${ttsEngine === 'gemini-tts' ? geminiTtsModel : 'chirp3'}|${voicePair.persona}|${detected7Lang}|${effectiveEnglishAccent}|${speakingRate}|${ttsStylePrompt}|${normalizedText}`;
+          : `${ttsEngine}|${ttsEngine === 'gemini-tts' ? geminiTtsModel : 'chirp3'}|${voicePair.persona}|${effectiveLang}|${effectiveEnglishAccent}|${speakingRate}|${ttsStylePrompt}|${normalizedText}`;
       const cached = ttsCache.get(cacheKey);
       if (cached) {
         return res.json({ ...cached, cached: true });
@@ -320,15 +321,24 @@ export function createTtsRouter(deps: {
           }
 
           if (ready) {
-            const synthesizeOneGcp = async (segText: string, segLang: 'zh-CN' | 'en-US', encoding: 'MP3' | 'LINEAR16') => {
-              const useBritish = segLang !== 'zh-CN' && effectiveEnglishAccent === 'en-GB';
-              const segVoice =
-                segLang === 'zh-CN'
-                  ? voicePair.zhVoice
-                  : useBritish
+            const synthesizeOneGcp = async (segText: string, segLang: string, encoding: 'MP3' | 'LINEAR16') => {
+              const isZhSeg = segLang === 'zh-CN';
+              const isEnSeg = segLang === 'en-US' || segLang === 'en-GB';
+              const useBritish = isEnSeg && (segLang === 'en-GB' || effectiveEnglishAccent === 'en-GB');
+              const languageCode = isZhSeg
+                ? 'cmn-CN'
+                : isEnSeg
+                  ? useBritish
+                    ? 'en-GB'
+                    : 'en-US'
+                  : segLang;
+              const segVoice = isZhSeg
+                ? voicePair.zhVoice
+                : isEnSeg
+                  ? useBritish
                     ? voicePair.enGbVoice
-                    : voicePair.enUsVoice;
-              const languageCode = segLang === 'zh-CN' ? 'cmn-CN' : useBritish ? 'en-GB' : 'en-US';
+                    : voicePair.enUsVoice
+                  : `${languageCode}-Chirp3-HD-${voicePair.persona}`;
               const audioConfig =
                 encoding === 'LINEAR16'
                   ? { audioEncoding: 'LINEAR16', sampleRateHertz: 24000, speakingRate }
@@ -352,7 +362,7 @@ export function createTtsRouter(deps: {
               bilingualMix: true,
             });
 
-            if (mixedText && segments.length > 1) {
+            if (mixedText && (effectiveLang === 'zh-CN' || isEnglishLang) && segments.length > 1) {
               const audioParts = await Promise.all(
                 segments.map(async (seg) => {
                   const b64 = await synthesizeOneGcp(seg.text, seg.lang, 'LINEAR16');
@@ -376,13 +386,20 @@ export function createTtsRouter(deps: {
               }
             }
 
-            const singleAudio = await synthesizeOneGcp(normalizedText, dominantLang, 'MP3');
+            const singleAudio = await synthesizeOneGcp(normalizedText, effectiveLang, 'MP3');
             if (singleAudio) {
+              const langBadge = isEnglishLang
+                ? effectiveEnglishAccent === 'en-GB'
+                  ? ' (英音)'
+                  : ' (美音)'
+                : effectiveLang === 'zh-CN'
+                  ? ''
+                  : ` (${effectiveLang})`;
               const payload: CachedTtsPayload = {
                 audioContent: singleAudio,
                 mimeType: 'audio/mp3',
                 engine: 'google-cloud-tts',
-                voiceName: `Chirp 3: HD · ${voicePair.persona}${dominantLang !== 'zh-CN' ? (effectiveEnglishAccent === 'en-GB' ? ' (英音)' : ' (美音)') : ''}`,
+                voiceName: `Chirp 3: HD · ${voicePair.persona}${langBadge}`,
               };
               ttsCache.set(cacheKey, payload);
               return payload;
@@ -403,16 +420,24 @@ export function createTtsRouter(deps: {
             : speakingRate <= 0.9
               ? 'Calm, measured, crystal-clear studio pronunciation'
               : 'Natural, refined, articulate studio voice';
+        const NATIVE_LANG_CUE: Record<string, string> = {
+          'ja-JP': 'Authentic natural Tokyo Japanese pronunciation (ja-JP)',
+          'ko-KR': 'Authentic natural Seoul Korean pronunciation (ko-KR)',
+          'fr-FR': 'Authentic natural Parisian French pronunciation (fr-FR)',
+          'de-DE': 'Authentic natural Standard German pronunciation (de-DE)',
+          'es-ES': 'Authentic natural Spanish pronunciation (es-ES)',
+        };
+        const isMixedZhEnOnly = mixedText && (effectiveLang === 'zh-CN' || isEnglishLang);
         const accentCue =
-          dominantLang !== 'zh-CN' || mixedText
+          isEnglishLang || isMixedZhEnOnly
             ? effectiveEnglishAccent === 'en-GB'
               ? 'Authentic Received Pronunciation British English accent (en-GB)'
               : 'Authentic General American English accent (en-US)'
-            : '';
+            : NATIVE_LANG_CUE[effectiveLang] || '';
         const paceCue = [
           ttsStylePrompt || basePaceCue,
           accentCue,
-          mixedText
+          isMixedZhEnOnly
             ? `Fluent bilingual Mandarin Chinese and native ${effectiveEnglishAccent === 'en-GB' ? 'British' : 'American'} English speaker: pronounce Chinese smoothly in standard Mandarin and English words with authentic native ${effectiveEnglishAccent === 'en-GB' ? 'British' : 'American'} English accent, transitioning seamlessly between languages without awkward pauses.`
             : '',
         ]
@@ -428,13 +453,15 @@ export function createTtsRouter(deps: {
             }
           : {
               text:
-                effectiveEnglishAccent === 'en-GB' && (dominantLang !== 'zh-CN' || mixedText)
+                effectiveEnglishAccent === 'en-GB' && (isEnglishLang || isMixedZhEnOnly)
                   ? `Pronounce English words clearly with a British English accent: ${normalizedText}`
                   : requestedAccent === 'en-US'
                     ? `Pronounce clearly with an American English accent: ${normalizedText}`
-                    : ttsStylePrompt
-                      ? `Say in a ${ttsStylePrompt} tone: ${normalizedText}`
-                      : normalizedText,
+                    : NATIVE_LANG_CUE[effectiveLang]
+                      ? `Pronounce naturally in ${effectiveLang}: ${normalizedText}`
+                      : ttsStylePrompt
+                        ? `Say in a ${ttsStylePrompt} tone: ${normalizedText}`
+                        : normalizedText,
             };
 
         const response = await ttsAi.models.generateContent({

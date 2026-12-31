@@ -3,7 +3,7 @@
  * Web Studio, Express API server, Shared Core bundle, Chrome Extension manifest, and docs.
  * Subsequent modifications auto-increment the patch sub-version via `npm run version:bump`.
  */
-export const LUMINA_VERSION = '3.1.9';
+export const LUMINA_VERSION = '3.2.1';
 
 /**
  * Increments the semantic patch/sub-version (e.g. `3.1.1` -> `3.1.2`).

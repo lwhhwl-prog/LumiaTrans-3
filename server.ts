@@ -38,7 +38,9 @@ export function createApiApp(options?: { warmCaches?: boolean }): express.Expres
     '/api/explain',
     '/api/tts',
     '/api/test-model',
+    '/api/list-models',
     '/api/word-insights',
+    '/api/vocab-enrich',
     '/api/doc/fetch-url',
     '/api/doc/ocr-page',
   ]);
@@ -67,7 +69,10 @@ export function createApiApp(options?: { warmCaches?: boolean }): express.Expres
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
 
-    if (req.method === 'POST' && RATE_LIMITED_PATHS.has(req.path)) {
+    if (
+      (req.method === 'POST' && RATE_LIMITED_PATHS.has(req.path)) ||
+      (req.method === 'GET' && req.path === '/api/doc/image-proxy')
+    ) {
       const clientIp = req.ip || req.socket.remoteAddress || 'local';
       if (!checkRateLimit(clientIp)) {
         return res.status(429).json({ error: '请求过于频繁，请稍候几秒再试。' });

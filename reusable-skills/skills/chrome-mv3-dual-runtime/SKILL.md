@@ -3,7 +3,7 @@ name: chrome-mv3-dual-runtime
 description: Build and ship a Web Studio + Chrome Manifest V3 extension from a single shared TypeScript core, with zero-corruption PKWARE ZIP packaging, sharded IndexedDB offline data, unified version bumping, and MV3 DNR/Offscreen UX patterns.
 ---
 
-# Chrome MV3 + Web Studio 双端同源与零损坏打包 Skill（v3.1.9）
+# Chrome MV3 + Web Studio 双端同源与零损坏打包 Skill（v3.2.1）
 
 ## 适用场景
 - 在 AI Studio 中同时维护 **Web 在线演示/工作台** 与 **可一键下载到本地安装的 Chrome Manifest V3 扩展 `.zip`**。

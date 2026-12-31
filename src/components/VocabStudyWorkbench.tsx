@@ -82,6 +82,8 @@ export interface VocabStudyWorkbenchProps {
   initialBookId: string;
   initialChapter: string;
   initialChapters: string[];
+  initialCefr?: string;
+  initialFeature?: string;
   initialMode?: StudyMode;
   initialSelectedWords?: string[];
   onClose: () => void;
@@ -318,6 +320,8 @@ export const VocabStudyWorkbench: React.FC<VocabStudyWorkbenchProps> = ({
   initialBookId,
   initialChapter,
   initialChapters,
+  initialCefr = 'all',
+  initialFeature = 'all',
   initialMode,
   initialSelectedWords,
   onClose,
@@ -331,9 +335,11 @@ export const VocabStudyWorkbench: React.FC<VocabStudyWorkbenchProps> = ({
   const initialPrefs = useMemo(() => loadSetupPrefs(), []);
   const [phase, setPhase] = useState<'setup' | 'studying' | 'summary'>('setup');
 
-  // Setup state (Scope + Word Count + Mode)
+  // Setup state (Scope + Word Count + Mode + CEFR/Feature)
   const [selectedBookId, setSelectedBookId] = useState(initialBookId);
   const [selectedChapter, setSelectedChapter] = useState(initialChapter || 'all');
+  const [selectedCefr, setSelectedCefr] = useState(initialCefr || 'all');
+  const [selectedFeature, setSelectedFeature] = useState(initialFeature || 'all');
   const [bookChapters, setBookChapters] = useState<string[]>(initialChapters);
   const [scope, setScope] = useState<StudyScope>(initialPrefs.scope);
   const [batchSize, setBatchSize] = useState<number>(initialPrefs.batchSize);
@@ -401,6 +407,8 @@ export const VocabStudyWorkbench: React.FC<VocabStudyWorkbenchProps> = ({
     setPhase('setup');
     setSelectedBookId(initialBookId);
     setSelectedChapter(initialChapter || 'all');
+    setSelectedCefr(initialCefr || 'all');
+    setSelectedFeature(initialFeature || 'all');
     setBookChapters(initialChapters);
     setSetupError(null);
     setDailyStats(loadStudyDailyStats());
@@ -413,7 +421,7 @@ export const VocabStudyWorkbench: React.FC<VocabStudyWorkbenchProps> = ({
     } else {
       setEarSourceMode('scope');
     }
-  }, [open, initialBookId, initialChapter, initialChapters, initialMode, initialSelectedWords, onStopSpeech]);
+  }, [open, initialBookId, initialChapter, initialChapters, initialCefr, initialFeature, initialMode, initialSelectedWords, onStopSpeech]);
 
   // Lazily load full book word list when in Ear-Training custom word picker
   useEffect(() => {
@@ -459,6 +467,8 @@ export const VocabStudyWorkbench: React.FC<VocabStudyWorkbenchProps> = ({
       countOnly: '1',
       scope,
       chapter: selectedChapter,
+      cefr: selectedCefr,
+      feature: selectedFeature,
     });
     fetch(`/api/vocab/books/${encodeURIComponent(selectedBookId)}/review-queue?${params.toString()}`, {
       cache: 'no-store',
@@ -482,7 +492,7 @@ export const VocabStudyWorkbench: React.FC<VocabStudyWorkbenchProps> = ({
     return () => {
       cancelled = true;
     };
-  }, [open, phase, selectedBookId, selectedChapter, scope]);
+  }, [open, phase, selectedBookId, selectedChapter, selectedCefr, selectedFeature, scope]);
 
   const activeBook = useMemo(
     () => books.find((b) => b.id === selectedBookId) || books[0],
@@ -589,6 +599,8 @@ export const VocabStudyWorkbench: React.FC<VocabStudyWorkbenchProps> = ({
       const params = new URLSearchParams({
         limit: String(clampedBatch),
         chapter: selectedChapter,
+        cefr: selectedCefr,
+        feature: selectedFeature,
         scope: activeScope,
       });
       const res = await fetch(
@@ -605,7 +617,7 @@ export const VocabStudyWorkbench: React.FC<VocabStudyWorkbenchProps> = ({
         distractors: Array.isArray(data.distractors) ? data.distractors : [],
       };
     },
-    [mode, earSourceMode, allBookWords, loadedBookWordsId, selectedBookId, earCustomWords, selectedChapter],
+    [mode, earSourceMode, allBookWords, loadedBookWordsId, selectedBookId, earCustomWords, selectedChapter, selectedCefr, selectedFeature],
   );
 
   const launchStudySession = useCallback(
@@ -1074,6 +1086,72 @@ export const VocabStudyWorkbench: React.FC<VocabStudyWorkbenchProps> = ({
           </p>
         )}
 
+        {/* v4 Exam Secondary Senses (熟词僻义) */}
+        {entry.examSenses && entry.examSenses.length > 0 && (
+          <div className="rounded-xl bg-[#FBF6EC] border border-[#C2781E]/22 px-4 py-3 space-y-1.5">
+            <div className="text-[12px] font-semibold text-[#9A5B10]">熟词僻义</div>
+            {entry.examSenses.slice(0, 2).map((es, idx) => (
+              <div key={idx} className="space-y-0.5">
+                <p className="text-[13.5px] font-medium text-[#1F2421]">
+                  {es.pos && (
+                    <span className="font-mono text-[12px] font-semibold text-[#9A5B10] mr-1.5">
+                      {es.pos}
+                    </span>
+                  )}
+                  {es.meaning}
+                </p>
+                {es.en && <p className="text-[13px] text-[#3E4742] leading-relaxed">{es.en}</p>}
+                {es.zh && <p className="text-[12.5px] text-[#6B5B45] leading-relaxed">{es.zh}</p>}
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* v4 High-Frequency Collocations */}
+        {entry.collocations && entry.collocations.length > 0 && (
+          <div className="space-y-1">
+            <div className="text-[12px] font-semibold text-[#535C56]">高频搭配</div>
+            <div className="flex flex-wrap gap-x-4 gap-y-1 text-[13px]">
+              {entry.collocations.slice(0, 4).map((col, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => onSpeakText(col.phrase, 'en-US', `study-col-${entry.word}-${idx}`)}
+                  className="inline-flex items-baseline gap-1.5 text-left hover:text-[#1E4D3B] cursor-pointer"
+                  title={`朗读搭配：${col.phrase}`}
+                >
+                  <span className="font-medium text-[#1F2421] underline decoration-[#1E342A]/20 underline-offset-2">
+                    {col.phrase}
+                  </span>
+                  {col.zh && <span className="text-[12px] text-[#7B847E]">{col.zh}</span>}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* v4 Confusables & Usage Note */}
+        {entry.confusables && entry.confusables.length > 0 && (
+          <div className="space-y-1">
+            <div className="text-[12px] font-semibold text-[#535C56]">易混辨析</div>
+            <div className="space-y-0.5 text-[12.5px] text-[#48524C]">
+              {entry.confusables.slice(0, 3).map((cf, idx) => (
+                <p key={idx}>
+                  <span className="font-semibold text-[#1E4D3B] mr-1.5">{cf.word}</span>
+                  <span>{cf.diff}</span>
+                </p>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {entry.usageNote && (
+          <p className="text-[12.5px] text-[#535C56] leading-relaxed">
+            <span className="font-semibold text-[#7B847E] mr-1.5">用法提示</span>
+            {entry.usageNote}
+          </p>
+        )}
+
         {/* Bilingual example */}
         {ex?.en && (
           <div className="rounded-xl bg-[#F5F1E8] px-4 py-3 space-y-1.5">
@@ -1241,7 +1319,10 @@ export const VocabStudyWorkbench: React.FC<VocabStudyWorkbenchProps> = ({
             {phase === 'studying' && (
               <button
                 type="button"
-                onClick={() => setPhase('setup')}
+                onClick={() => {
+                  onStopSpeech?.();
+                  setPhase('setup');
+                }}
                 className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[#3D4640] hover:text-[#1E4D3B] hover:bg-[#EAE3D5] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 title="调整词汇范围与数量"
               >
@@ -1278,6 +1359,7 @@ export const VocabStudyWorkbench: React.FC<VocabStudyWorkbenchProps> = ({
                   type="button"
                   onClick={() => {
                     setExitConfirmOpen(false);
+                    onStopSpeech?.();
                     onClose();
                   }}
                   className="px-3 py-1 rounded-lg bg-[#9E2B24] hover:bg-[#82211B] text-white font-medium cursor-pointer"
@@ -1395,6 +1477,8 @@ export const VocabStudyWorkbench: React.FC<VocabStudyWorkbenchProps> = ({
                     onChange={(e) => {
                       setSelectedBookId(e.target.value);
                       setSelectedChapter('all');
+                      setSelectedCefr('all');
+                      setSelectedFeature('all');
                     }}
                     className="w-full h-10 px-3 rounded-xl text-[13.5px] bg-[#FAF8F3] border border-[#1E342A]/14 text-[#1F2421] focus:outline-none focus:border-[#1E4D3B] cursor-pointer"
                   >
@@ -1421,6 +1505,34 @@ export const VocabStudyWorkbench: React.FC<VocabStudyWorkbenchProps> = ({
                         {ch}
                       </option>
                     ))}
+                  </select>
+                </label>
+
+                <label className="block space-y-1">
+                  <span className="text-[12px] font-medium text-[#535C56]">CEFR 难度筛选</span>
+                  <select
+                    value={selectedCefr}
+                    onChange={(e) => setSelectedCefr(e.target.value)}
+                    className="w-full h-10 px-3 rounded-xl text-[13.5px] bg-[#FAF8F3] border border-[#1E342A]/14 text-[#1F2421] focus:outline-none focus:border-[#1E4D3B] cursor-pointer"
+                  >
+                    <option value="all">全部难度等级</option>
+                    <option value="A1-A2">A1-A2 基础词</option>
+                    <option value="B1">B1 进阶词</option>
+                    <option value="B2">B2 高频核心</option>
+                    <option value="C1-C2">C1-C2 高阶词</option>
+                  </select>
+                </label>
+
+                <label className="block space-y-1">
+                  <span className="text-[12px] font-medium text-[#535C56]">内容专项聚焦</span>
+                  <select
+                    value={selectedFeature}
+                    onChange={(e) => setSelectedFeature(e.target.value)}
+                    className="w-full h-10 px-3 rounded-xl text-[13.5px] bg-[#FAF8F3] border border-[#1E342A]/14 text-[#1F2421] focus:outline-none focus:border-[#1E4D3B] cursor-pointer"
+                  >
+                    <option value="all">全部词条</option>
+                    <option value="examSense">仅背「熟词僻义」专项词</option>
+                    <option value="confusable">仅背「易混辨析」专项词</option>
                   </select>
                 </label>
               </div>
@@ -1644,7 +1756,10 @@ export const VocabStudyWorkbench: React.FC<VocabStudyWorkbenchProps> = ({
             onStopSpeech={onStopSpeech}
             onGradeWord={onGradeWord}
             onRecordDailyProgress={recordDailyProgress}
-            onBackToSetup={() => setPhase('setup')}
+            onBackToSetup={() => {
+              onStopSpeech?.();
+              setPhase('setup');
+            }}
           />
         )}
 
@@ -1655,6 +1770,12 @@ export const VocabStudyWorkbench: React.FC<VocabStudyWorkbenchProps> = ({
               <div className="flex flex-wrap items-center justify-between gap-2 pb-5 text-[12.5px] text-[#7B847E]">
                 <div className="flex flex-wrap items-center gap-2 min-w-0">
                   {currentCard.chapter && <span className="text-[#535C56]">{currentCard.chapter}</span>}
+                  {currentCard.cefr && (
+                    <>
+                      {currentCard.chapter && <span aria-hidden="true">·</span>}
+                      <span className="font-mono font-semibold text-[#1E4D3B]">CEFR {currentCard.cefr}</span>
+                    </>
+                  )}
                   {parseEcdictTags(currentCard.tag)
                     .slice(0, 3)
                     .map((t) => (
@@ -2176,7 +2297,10 @@ export const VocabStudyWorkbench: React.FC<VocabStudyWorkbenchProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
               <button
                 type="button"
-                onClick={onClose}
+                onClick={() => {
+                  onStopSpeech?.();
+                  onClose();
+                }}
                 className="h-11 px-5 rounded-xl border border-[#1E342A]/14 bg-[#FAF8F3] hover:bg-[#EFE9DC] text-[13.5px] font-medium text-[#3D4640] cursor-pointer"
               >
                 返回单词本
@@ -2184,7 +2308,10 @@ export const VocabStudyWorkbench: React.FC<VocabStudyWorkbenchProps> = ({
               <div className="flex flex-wrap items-center gap-2.5">
                 <button
                   type="button"
-                  onClick={() => setPhase('setup')}
+                  onClick={() => {
+                    onStopSpeech?.();
+                    setPhase('setup');
+                  }}
                   className="inline-flex items-center gap-1.5 h-11 px-4 rounded-xl border border-[#1E4D3B]/30 bg-white hover:bg-[#EAF3EE] text-[13.5px] font-medium text-[#1E4D3B] cursor-pointer"
                 >
                   <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />

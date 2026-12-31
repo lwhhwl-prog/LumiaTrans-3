@@ -1,4 +1,4 @@
-// Lumina Translate v3.1.9 — Compiled Shared Core (FSRS, Lemma, 2-Column PDF, SSE, IndexedDB v2, Markdown/LaTeX, Offline Export, Ear-Training, 7-Language Engine, Resilience, Site Rules, EPUB/Article Parser)
+// Lumina Translate v3.2.1 — Compiled Shared Core (FSRS, Lemma, 2-Column PDF, SSE, IndexedDB v2, Markdown/LaTeX, Offline Export, Ear-Training, 7-Language Engine, Resilience, Site Rules, EPUB/Article Parser)
 // Auto-generated from src/shared/* via `npm run build:core`
 (() => {
   var __defProp = Object.defineProperty;
@@ -8,7 +8,7 @@
   };
 
   // src/shared/version.ts
-  var LUMINA_VERSION = "3.1.9";
+  var LUMINA_VERSION = "3.2.1";
 
   // src/shared/fsrs/index.ts
   var fsrs_exports = {};
@@ -1434,6 +1434,9 @@
     lookupDictWord: () => lookupDictWord,
     migrateV1StorageToIdb: () => migrateV1StorageToIdb,
     normalizeCompactCognates: () => normalizeCompactCognates,
+    normalizeCompactCollocations: () => normalizeCompactCollocations,
+    normalizeCompactConfusables: () => normalizeCompactConfusables,
+    normalizeCompactExamSenses: () => normalizeCompactExamSenses,
     normalizeCompactExamples: () => normalizeCompactExamples,
     normalizeDictTupleOrObject: () => normalizeDictTupleOrObject,
     openLuminaDb: () => openLuminaDb,
@@ -1693,6 +1696,61 @@
     }
     return out;
   }
+  function normalizeCompactCollocations(raw) {
+    if (!Array.isArray(raw)) return [];
+    const out = [];
+    for (const item of raw) {
+      if (Array.isArray(item)) {
+        const phrase = String(item[0] || "").trim();
+        const zh = String(item[1] || "").trim();
+        if (phrase) out.push({ phrase, zh });
+      } else if (item && typeof item === "object") {
+        const obj = item;
+        const phrase = String(obj.phrase || "").trim();
+        const zh = String(obj.zh || "").trim();
+        if (phrase) out.push({ phrase, zh });
+      }
+    }
+    return out;
+  }
+  function normalizeCompactExamSenses(raw) {
+    if (!Array.isArray(raw)) return [];
+    const out = [];
+    for (const item of raw) {
+      if (Array.isArray(item)) {
+        const pos = String(item[0] || "").trim();
+        const meaning = String(item[1] || "").trim();
+        const en = String(item[2] || "").trim();
+        const zh = String(item[3] || "").trim();
+        if (meaning) out.push({ pos, meaning, en, zh });
+      } else if (item && typeof item === "object") {
+        const obj = item;
+        const pos = String(obj.pos || "").trim();
+        const meaning = String(obj.meaning || "").trim();
+        const en = String(obj.en || "").trim();
+        const zh = String(obj.zh || "").trim();
+        if (meaning) out.push({ pos, meaning, en, zh });
+      }
+    }
+    return out;
+  }
+  function normalizeCompactConfusables(raw) {
+    if (!Array.isArray(raw)) return [];
+    const out = [];
+    for (const item of raw) {
+      if (Array.isArray(item)) {
+        const word = String(item[0] || "").trim();
+        const diff = String(item[1] || "").trim();
+        if (word) out.push({ word, diff });
+      } else if (item && typeof item === "object") {
+        const obj = item;
+        const word = String(obj.word || "").trim();
+        const diff = String(obj.diff || "").trim();
+        if (word) out.push({ word, diff });
+      }
+    }
+    return out;
+  }
   function expandExchangeLemmas(wordsMap, residualLemmas) {
     const out = {};
     if (wordsMap && typeof wordsMap === "object") {
@@ -1761,11 +1819,20 @@
   function normalizeDictTupleOrObject(word, rawVal) {
     const sw = stripWordKey(word);
     if (Array.isArray(rawVal)) {
-      return {
+      const basePh = typeof rawVal[0] === "string" ? rawVal[0] : "";
+      const pUk = typeof rawVal[14] === "string" && rawVal[14] ? rawVal[14] : "";
+      const pUs = typeof rawVal[15] === "string" && rawVal[15] ? rawVal[15] : basePh;
+      const cefr = typeof rawVal[16] === "string" ? rawVal[16] : "";
+      const collocations = Array.isArray(rawVal[17]) ? normalizeCompactCollocations(rawVal[17]) : void 0;
+      const examSenses = Array.isArray(rawVal[18]) ? normalizeCompactExamSenses(rawVal[18]) : void 0;
+      const confusables = Array.isArray(rawVal[19]) ? normalizeCompactConfusables(rawVal[19]) : void 0;
+      const usageNote = typeof rawVal[20] === "string" ? rawVal[20] : "";
+      const rec = {
         word,
         sw,
         tuple: rawVal,
-        p_us: typeof rawVal[0] === "string" ? rawVal[0] : "",
+        ...pUk ? { p_uk: pUk } : {},
+        p_us: pUs,
         t: typeof rawVal[1] === "string" ? rawVal[1] : "",
         d: typeof rawVal[2] === "string" ? rawVal[2] : "",
         pos: typeof rawVal[3] === "string" ? rawVal[3] : "",
@@ -1776,6 +1843,12 @@
         frq: typeof rawVal[8] === "number" ? rawVal[8] : 0,
         ex: typeof rawVal[9] === "string" ? rawVal[9] : ""
       };
+      if (cefr) rec.cefr = cefr;
+      if (collocations && collocations.length > 0) rec.collocations = collocations;
+      if (examSenses && examSenses.length > 0) rec.examSenses = examSenses;
+      if (confusables && confusables.length > 0) rec.confusables = confusables;
+      if (usageNote) rec.usageNote = usageNote;
+      return rec;
     }
     if (rawVal && typeof rawVal === "object") {
       return {
@@ -7398,7 +7471,16 @@ ${xrefStart}
     { id: "preset-toefl-xdf", name: "新东方托福核心 · 词以类记", category: "abroad" },
     { id: "preset-ielts", name: "雅思核心词汇 (IELTS)", category: "abroad" },
     { id: "preset-gre", name: "GRE 红宝书精选", category: "abroad" },
-    { id: "preset-toeic", name: "托业商务全量词 (TOEIC)", category: "career" }
+    { id: "preset-toeic", name: "托业商务全量词 (TOEIC)", category: "career" },
+    { id: "preset-oxford5000", name: "Oxford 5000 牛津核心词", category: "university" },
+    { id: "preset-awl", name: "AWL 学术核心 570 词族", category: "abroad" },
+    { id: "preset-ai-tech", name: "AI 与计算机技术文档核心词", category: "career" },
+    { id: "preset-journalism", name: "外刊精读高频词（经济学人/FT/NYT）", category: "abroad" },
+    { id: "preset-phrasal-exam", name: "高频短语动词与熟词僻义专项", category: "university" },
+    { id: "preset-gre-3000", name: "GRE 3000 镇考核心与逻辑高频词", category: "abroad" },
+    { id: "preset-spoken-idioms", name: "地道口语与美剧高频习语 (Idioms)", category: "career" },
+    { id: "preset-finance-law", name: "金融、商业与法律精读核心词", category: "career" },
+    { id: "preset-biomed-sci", name: "生物医学与前沿自然科学核心词", category: "abroad" }
   ]);
   function normalizeFavoriteWordKey(text) {
     return String(text || "").trim().replace(/^[\s"'`“”‘’.,!?;:()[\]{}<>]+|[\s"'`“”‘’.,!?;:()[\]{}<>]+$/g, "").replace(/\s+/g, " ").toLowerCase();

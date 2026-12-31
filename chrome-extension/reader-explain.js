@@ -41,7 +41,16 @@
       'preset-toefl-xdf': '新东方托福核心 · 词以类记',
       'preset-ielts': '雅思核心词汇 (IELTS)',
       'preset-gre': 'GRE 红宝书精选',
-      'preset-toeic': '托业商务全量词 (TOEIC)'
+      'preset-toeic': '托业商务全量词 (TOEIC)',
+      'preset-oxford5000': 'Oxford 5000 牛津核心词',
+      'preset-awl': 'AWL 学术核心 570 词族',
+      'preset-ai-tech': 'AI 与计算机技术文档核心词',
+      'preset-journalism': '外刊精读高频词（经济学人/FT/NYT）',
+      'preset-phrasal-exam': '高频短语动词与熟词僻义专项',
+      'preset-gre-3000': 'GRE 3000 镇考核心与逻辑高频词',
+      'preset-spoken-idioms': '地道口语与美剧高频习语 (Idioms)',
+      'preset-finance-law': '金融、商业与法律精读核心词',
+      'preset-biomed-sci': '生物医学与前沿自然科学核心词'
     };
     return fallback[bookId] || '';
   }
@@ -230,28 +239,24 @@
       }
       const voices = window.speechSynthesis.getVoices();
       const pickVoice = (targetLang) => {
-        const lower = String(targetLang || 'en-US').toLowerCase();
-        const qualityRe = /natural|enhanced|google|daniel|serena|martha|samantha|alex|ting-ting|tingting|mei-jia|xiaoxiao|yunxi/i;
-        if (!lower.startsWith('zh')) {
-          const exactCode = lower === 'en-gb' ? 'en-gb' : 'en-us';
-          return (
-            voices.find((v) => v.lang.toLowerCase().replace('_', '-').startsWith(exactCode) && qualityRe.test(v.name)) ||
-            voices.find((v) => v.lang.toLowerCase().replace('_', '-').startsWith(exactCode)) ||
-            voices.find((v) => v.lang.toLowerCase().startsWith('en') && qualityRe.test(v.name)) ||
-            voices.find((v) => v.lang.toLowerCase().startsWith('en'))
-          );
-        }
+        const lower = String(targetLang || 'en-US').toLowerCase().replace('_', '-');
+        const prefix = lower.split('-')[0] || 'en';
+        const qualityRe = /natural|enhanced|google|daniel|serena|martha|samantha|alex|ting-ting|tingting|mei-jia|xiaoxiao|yunxi|kyoko|otoya|nanami|yuna|sunhi|thomas|denise|anna|katja|elena|monica/i;
         return (
-          voices.find((v) => v.lang.toLowerCase().startsWith('zh') && qualityRe.test(v.name)) ||
-          voices.find((v) => v.lang.toLowerCase().startsWith('zh'))
+          voices.find((v) => v.lang.toLowerCase().replace('_', '-') === lower && qualityRe.test(v.name)) ||
+          voices.find((v) => v.lang.toLowerCase().replace('_', '-') === lower) ||
+          voices.find((v) => v.lang.toLowerCase().replace('_', '-').startsWith(prefix) && qualityRe.test(v.name)) ||
+          voices.find((v) => v.lang.toLowerCase().replace('_', '-').startsWith(prefix))
         );
       };
 
       const settings = getSettings();
       const defaultEnAccent = settings.tts?.englishAccent === 'en-GB' ? 'en-GB' : 'en-US';
+      const detectedLang = globalThis.LuminaCore?.languages?.detectTextLanguage?.(text) || '';
       const fallbackLang =
         meta?.lang ||
         lang ||
+        (detectedLang === 'en-US' ? defaultEnAccent : detectedLang) ||
         (/[\u4e00-\u9fff]/.test(text) ? 'zh-CN' : defaultEnAccent);
       const queue =
         Array.isArray(meta?.segments) && meta.segments.length > 0
@@ -262,13 +267,15 @@
       activeUtterances = [];
       queue.forEach((seg) => {
         const utter = new SpeechSynthesisUtterance(seg.text);
-        const targetLang = seg.lang && seg.lang.startsWith('zh')
+        const rawSegLang = String(seg.lang || '').trim();
+        const lowerSegLang = rawSegLang.toLowerCase();
+        const targetLang = lowerSegLang.startsWith('zh')
           ? 'zh-CN'
-          : seg.lang === 'en-GB'
+          : lowerSegLang === 'en-gb'
             ? 'en-GB'
-            : seg.lang === 'en-US'
-              ? 'en-US'
-              : (fallbackLang === 'en-GB' ? 'en-GB' : defaultEnAccent);
+            : lowerSegLang === 'en-us' || lowerSegLang === 'en'
+              ? (lowerSegLang === 'en-us' ? 'en-US' : defaultEnAccent)
+              : rawSegLang || fallbackLang;
         utter.lang = targetLang;
         utter.rate = rate;
         const preferred = pickVoice(targetLang);
@@ -1033,6 +1040,138 @@
           }
           sec.appendChild(item);
         }
+        explainBody.appendChild(sec);
+      }
+
+      const cefrLevel = String(data.cefr || '').trim().toUpperCase();
+      const examSenses = Array.isArray(data.examSenses) ? data.examSenses.filter((s) => s && s.meaning) : [];
+      const collocations = Array.isArray(data.collocations) ? data.collocations.filter((c) => c && c.phrase) : [];
+      const confusables = Array.isArray(data.confusables) ? data.confusables.filter((c) => c && c.word) : [];
+      const usageNote = String(data.usageNote || '').trim();
+
+      if (cefrLevel) {
+        const metaRow = document.createElement('div');
+        metaRow.style.fontSize = '11.5px';
+        metaRow.style.color = 'var(--muted)';
+        metaRow.style.marginTop = '4px';
+        metaRow.textContent = `CEFR ${cefrLevel}`;
+        explainBody.appendChild(metaRow);
+      }
+
+      if (examSenses.length > 0) {
+        const sec = document.createElement('div');
+        sec.style.marginTop = '8px';
+        sec.style.padding = '8px 10px';
+        sec.style.borderRadius = '10px';
+        sec.style.background = 'rgba(217, 119, 6, 0.08)';
+        sec.style.border = '1px solid rgba(217, 119, 6, 0.2)';
+        const t = document.createElement('div');
+        t.className = 'sec-title';
+        t.style.color = '#b45309';
+        t.style.marginBottom = '4px';
+        t.textContent = '熟词僻义 · 考试高频';
+        sec.appendChild(t);
+        for (const sense of examSenses.slice(0, 2)) {
+          const line = document.createElement('div');
+          line.style.fontSize = '12.5px';
+          line.style.lineHeight = '1.5';
+          line.textContent = [sense.pos, sense.meaning].filter(Boolean).join(' ');
+          sec.appendChild(line);
+          if (sense.en) {
+            const exEn = document.createElement('div');
+            exEn.style.fontSize = '12px';
+            exEn.style.color = 'var(--muted)';
+            exEn.style.marginTop = '2px';
+            exEn.textContent = sense.en;
+            sec.appendChild(exEn);
+          }
+          if (sense.zh) {
+            const exZh = document.createElement('div');
+            exZh.style.fontSize = '11.5px';
+            exZh.style.color = 'var(--muted)';
+            exZh.textContent = sense.zh;
+            sec.appendChild(exZh);
+          }
+        }
+        explainBody.appendChild(sec);
+      }
+
+      if (collocations.length > 0) {
+        const sec = document.createElement('div');
+        sec.style.marginTop = '8px';
+        const t = document.createElement('div');
+        t.className = 'sec-title';
+        t.textContent = '高频搭配';
+        sec.appendChild(t);
+        const row = document.createElement('div');
+        row.className = 'cognate-row';
+        row.style.marginTop = '4px';
+        for (const col of collocations.slice(0, 4)) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cognate-btn';
+          btn.title = `点击朗读搭配 ${col.phrase}`;
+          btn.appendChild(document.createTextNode(col.phrase));
+          if (col.zh) {
+            const g = document.createElement('span');
+            g.className = 'cognate-gloss';
+            g.textContent = col.zh;
+            btn.appendChild(g);
+          }
+          btn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            void speakText(col.phrase, getSettings().tts?.englishAccent || 'en-US');
+          });
+          row.appendChild(btn);
+        }
+        sec.appendChild(row);
+        explainBody.appendChild(sec);
+      }
+
+      if (confusables.length > 0) {
+        const sec = document.createElement('div');
+        sec.style.marginTop = '8px';
+        const t = document.createElement('div');
+        t.className = 'sec-title';
+        t.textContent = '易混辨析';
+        sec.appendChild(t);
+        for (const item of confusables.slice(0, 3)) {
+          const row = document.createElement('div');
+          row.style.display = 'flex';
+          row.style.flexWrap = 'wrap';
+          row.style.alignItems = 'baseline';
+          row.style.gap = '6px';
+          row.style.marginTop = '3px';
+          row.style.fontSize = '12px';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cognate-btn';
+          btn.textContent = item.word;
+          btn.title = `点击跳转查看 ${item.word}`;
+          btn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            jumpExplainToCognate(item.word);
+          });
+          const diff = document.createElement('span');
+          diff.style.color = 'var(--muted)';
+          diff.textContent = item.diff || '';
+          row.append(btn, diff);
+          sec.appendChild(row);
+        }
+        explainBody.appendChild(sec);
+      }
+
+      if (usageNote) {
+        const sec = document.createElement('div');
+        sec.style.marginTop = '8px';
+        const t = document.createElement('div');
+        t.className = 'sec-title';
+        t.textContent = '用法提示';
+        const p = document.createElement('div');
+        p.style.fontSize = '12px';
+        p.style.color = 'var(--muted)';
+        p.textContent = usageNote;
+        sec.append(t, p);
         explainBody.appendChild(sec);
       }
 

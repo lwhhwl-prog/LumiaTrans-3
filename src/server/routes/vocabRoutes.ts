@@ -58,6 +58,12 @@ export function createVocabRouter(deps: {
           ? rawFilter
           : 'all';
       const chapter = String(req.query.chapter || 'all').slice(0, 80);
+      const cefr = String(req.query.cefr || 'all').slice(0, 12);
+      const rawFeature = String(req.query.feature || 'all');
+      const feature =
+        rawFeature === 'examSense' || rawFeature === 'confusable' || rawFeature === 'collocation'
+          ? rawFeature
+          : 'all';
       const search = String(req.query.search || '').slice(0, 80);
       const rawSort = String(req.query.sortBy || 'order');
       const sortBy =
@@ -70,6 +76,8 @@ export function createVocabRouter(deps: {
         pageSize,
         filter,
         chapter,
+        cefr,
+        feature,
         search,
         sortBy,
       });
@@ -88,6 +96,12 @@ export function createVocabRouter(deps: {
       const bookId = String(req.params.bookId || '').slice(0, 80);
       const limit = Number(req.query.limit) || 20;
       const chapter = String(req.query.chapter || 'all').slice(0, 80);
+      const cefr = String(req.query.cefr || 'all').slice(0, 12);
+      const rawFeature = String(req.query.feature || 'all');
+      const feature =
+        rawFeature === 'examSense' || rawFeature === 'confusable' || rawFeature === 'collocation'
+          ? rawFeature
+          : 'all';
       const rawScope = String(req.query.scope || 'due');
       const scope =
         rawScope === 'new' || rawScope === 'learning' || rawScope === 'random' ? rawScope : 'due';
@@ -95,6 +109,8 @@ export function createVocabRouter(deps: {
       const session = ecdictDb.getBookStudySession(bookId, {
         limit,
         chapter,
+        cefr,
+        feature,
         scope,
         countOnly,
       });

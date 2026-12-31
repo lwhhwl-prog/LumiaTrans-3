@@ -180,7 +180,10 @@ export function sanitizeExportHttpsUrl(raw: unknown, fallback: string, allowLoca
     const isLocalHttp =
       allowLocalHttp &&
       parsed.protocol === 'http:' &&
-      (parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1' || parsed.hostname === '::1');
+      (parsed.hostname === 'localhost' ||
+        parsed.hostname === '127.0.0.1' ||
+        parsed.hostname === '::1' ||
+        parsed.hostname === '[::1]');
     if (parsed.protocol !== 'https:' && !isLocalHttp) return fallback;
     return parsed.toString().replace(/\/$/, '');
   } catch {
@@ -260,7 +263,7 @@ export async function runLlmRawCompletion(params: {
         const config: { systemInstruction: string; thinkingConfig?: { thinkingLevel: ThinkingLevel } } = {
           systemInstruction: params.systemContent,
         };
-        if (candidate === 'gemini-3.1-flash-lite') {
+        if (candidate === 'gemini-3.1-flash-lite' || candidate === 'gemini-3.5-flash-lite') {
           config.thinkingConfig = { thinkingLevel: ThinkingLevel.MINIMAL };
         } else if (candidate === 'gemini-4-hydrogen') {
           config.thinkingConfig = { thinkingLevel: ThinkingLevel.LOW };
@@ -314,7 +317,9 @@ export async function runLlmRawCompletion(params: {
       throw Object.assign(new Error(`DeepSeek 接口返回状态 ${upstream.status}`), { statusCode: upstream.status });
     }
     const data = (await upstream.json()) as { choices?: Array<{ message?: { content?: string } }> };
-    const text = data?.choices?.[0]?.message?.content?.trim() ?? '';
+    const rawOut = data?.choices?.[0]?.message?.content?.trim() ?? '';
+    const stripper = new ThinkBlockStripper();
+    const text = (stripper.push(rawOut) + stripper.flush()).trim();
     return { text, usedModel: params.model };
   }
 
@@ -324,18 +329,17 @@ export async function runLlmRawCompletion(params: {
       throw Object.assign(new Error('当前网页预览未配置 CUSTOM_OPENAI_API_KEY。'), { statusCode: 424, missingEnv: 'CUSTOM_OPENAI_API_KEY' });
     }
     const headers: Record<string, string> = { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` };
-    const temperature = Math.min(2, Math.max(0, Number(params.customOpenAiTemperature ?? 0.2)));
+    const rawTemp = Number(params.customOpenAiTemperature ?? 0.2);
+    const temperature = Number.isFinite(rawTemp) ? Math.min(2, Math.max(0, rawTemp)) : 0.2;
     const payloadBody: Record<string, unknown> = {
       model: params.model,
-      temperature: Number.isFinite(temperature) ? temperature : 0.2,
+      temperature,
       messages: [
         { role: 'system', content: params.systemContent },
         { role: 'user', content: params.userContent },
       ],
     };
-    if (params.customOpenAiThinking === 'disabled') {
-      payloadBody.enable_thinking = false;
-    } else if (params.customOpenAiThinking === 'enabled') {
+    if (params.customOpenAiThinking === 'enabled') {
       payloadBody.enable_thinking = true;
     }
     const upstream = await fetchWithTimeout(params.endpointUrl, {
@@ -375,7 +379,9 @@ export async function runLlmRawCompletion(params: {
     throw Object.assign(new Error(`Qwen 接口返回状态 ${upstream.status}`), { statusCode: upstream.status });
   }
   const data = (await upstream.json()) as { choices?: Array<{ message?: { content?: string } }> };
-  const text = data?.choices?.[0]?.message?.content?.trim() ?? '';
+  const rawOut = data?.choices?.[0]?.message?.content?.trim() ?? '';
+  const stripper = new ThinkBlockStripper();
+  const text = (stripper.push(rawOut) + stripper.flush()).trim();
   return { text, usedModel: effectiveModel };
 }
 

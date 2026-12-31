@@ -70,7 +70,13 @@ const ALLOWED_PROVIDERS = new Set<ServerProvider>([
 const ALLOWED_STYLES = new Set(['natural', 'concise', 'academic', 'business']);
 const ALLOWED_TRIGGERS = new Set(['icon', 'instant', 'alt']);
 const ALLOWED_THEMES = new Set(['adaptive', 'light', 'dark']);
-const ALLOWED_TTS_ENGINES = new Set(['edge-tts', 'google-cloud-tts', 'gemini-tts']);
+const ALLOWED_TTS_ENGINES = new Set([
+  'edge-tts',
+  'google-free-tts',
+  'baidu-free-tts',
+  'google-cloud-tts',
+  'gemini-tts',
+]);
 
 function crc32(buf: Buffer): number {
   let c = 0xffffffff;
@@ -469,7 +475,7 @@ export function createExtensionRouter(helpers: ExtensionRouteHelpers, warmCaches
     const siteRules = sanitizeSiteRules(body.siteRules);
     const customOpenAiTemperature = Math.min(2, Math.max(0, Number(body.customOpenAiTemperature ?? 0.2)));
     const customOpenAiThinking = body.customOpenAiThinking === 'enabled' ? 'enabled' : 'disabled';
-    const speakingRate = Math.min(1.4, Math.max(0.75, Number(body.speakingRate) || 1.0));
+    const speakingRate = Math.min(1.5, Math.max(0.7, Number(body.speakingRate) || 1.0));
     const voicePersona = normalizeVoicePersona(body.voicePersona || body.voiceZh || body.voiceEn, 'Kore');
     const edgeVoice = normalizeEdgeVoice(body.edgeVoice || DEFAULT_EDGE_VOICE);
     const englishAccent: 'en-US' | 'en-GB' = body.englishAccent === 'en-GB' ? 'en-GB' : 'en-US';

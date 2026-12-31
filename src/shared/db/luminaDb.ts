@@ -62,9 +62,14 @@ export interface DictWordRecord {
   bnc?: number;
   frq?: number;
   ex?: string;
+  cefr?: string;
   etym?: unknown;
   eg?: string;
   eg_zh?: string;
+  collocations?: NormalizedCollocation[];
+  examSenses?: NormalizedExamSense[];
+  confusables?: NormalizedConfusable[];
+  usageNote?: string;
   [key: string]: unknown;
 }
 
@@ -319,6 +324,8 @@ export interface TtsAudioCacheRecord {
   mimeType: string;
   engine: string;
   voice: string;
+  model?: string;
+  playbackRate?: number;
   byteSize: number;
   createdAt: number;
   lastAccessedAt: number;
@@ -544,6 +551,23 @@ export interface NormalizedExample {
   zh: string;
 }
 
+export interface NormalizedCollocation {
+  phrase: string;
+  zh: string;
+}
+
+export interface NormalizedExamSense {
+  pos: string;
+  meaning: string;
+  en: string;
+  zh: string;
+}
+
+export interface NormalizedConfusable {
+  word: string;
+  diff: string;
+}
+
 const EXCHANGE_INFLECT_CODES = new Set(['p', 'd', 'i', '3', 'r', 't', 's']);
 
 /**
@@ -656,6 +680,73 @@ export function normalizeCompactExamples(raw: unknown): NormalizedExample[] {
 }
 
 /**
+ * Normalize collocations from either compact tuple `[[phrase, zh]]` or object `[{ phrase, zh }]`.
+ */
+export function normalizeCompactCollocations(raw: unknown): NormalizedCollocation[] {
+  if (!Array.isArray(raw)) return [];
+  const out: NormalizedCollocation[] = [];
+  for (const item of raw) {
+    if (Array.isArray(item)) {
+      const phrase = String(item[0] || '').trim();
+      const zh = String(item[1] || '').trim();
+      if (phrase) out.push({ phrase, zh });
+    } else if (item && typeof item === 'object') {
+      const obj = item as Record<string, unknown>;
+      const phrase = String(obj.phrase || '').trim();
+      const zh = String(obj.zh || '').trim();
+      if (phrase) out.push({ phrase, zh });
+    }
+  }
+  return out;
+}
+
+/**
+ * Normalize exam senses (熟词僻义) from either compact tuple `[[pos, meaning, en, zh]]` or object.
+ */
+export function normalizeCompactExamSenses(raw: unknown): NormalizedExamSense[] {
+  if (!Array.isArray(raw)) return [];
+  const out: NormalizedExamSense[] = [];
+  for (const item of raw) {
+    if (Array.isArray(item)) {
+      const pos = String(item[0] || '').trim();
+      const meaning = String(item[1] || '').trim();
+      const en = String(item[2] || '').trim();
+      const zh = String(item[3] || '').trim();
+      if (meaning) out.push({ pos, meaning, en, zh });
+    } else if (item && typeof item === 'object') {
+      const obj = item as Record<string, unknown>;
+      const pos = String(obj.pos || '').trim();
+      const meaning = String(obj.meaning || '').trim();
+      const en = String(obj.en || '').trim();
+      const zh = String(obj.zh || '').trim();
+      if (meaning) out.push({ pos, meaning, en, zh });
+    }
+  }
+  return out;
+}
+
+/**
+ * Normalize confusables (易混词辨析) from either compact tuple `[[word, diff]]` or object.
+ */
+export function normalizeCompactConfusables(raw: unknown): NormalizedConfusable[] {
+  if (!Array.isArray(raw)) return [];
+  const out: NormalizedConfusable[] = [];
+  for (const item of raw) {
+    if (Array.isArray(item)) {
+      const word = String(item[0] || '').trim();
+      const diff = String(item[1] || '').trim();
+      if (word) out.push({ word, diff });
+    } else if (item && typeof item === 'object') {
+      const obj = item as Record<string, unknown>;
+      const word = String(obj.word || '').trim();
+      const diff = String(obj.diff || '').trim();
+      if (word) out.push({ word, diff });
+    }
+  }
+  return out;
+}
+
+/**
  * Reconstruct 100% of inflection->canonical lemmas from `exchange` fields (`row[9]`)
  * overlaid with any residual/override lemmas stored in the shard.
  */
@@ -736,11 +827,20 @@ export async function decompressGzipJson<T = unknown>(response: Response): Promi
 export function normalizeDictTupleOrObject(word: string, rawVal: unknown): DictWordRecord {
   const sw = stripWordKey(word);
   if (Array.isArray(rawVal)) {
-    return {
+    const basePh = typeof rawVal[0] === 'string' ? rawVal[0] : '';
+    const pUk = typeof rawVal[14] === 'string' && rawVal[14] ? rawVal[14] : '';
+    const pUs = typeof rawVal[15] === 'string' && rawVal[15] ? rawVal[15] : basePh;
+    const cefr = typeof rawVal[16] === 'string' ? rawVal[16] : '';
+    const collocations = Array.isArray(rawVal[17]) ? normalizeCompactCollocations(rawVal[17]) : undefined;
+    const examSenses = Array.isArray(rawVal[18]) ? normalizeCompactExamSenses(rawVal[18]) : undefined;
+    const confusables = Array.isArray(rawVal[19]) ? normalizeCompactConfusables(rawVal[19]) : undefined;
+    const usageNote = typeof rawVal[20] === 'string' ? rawVal[20] : '';
+    const rec: DictWordRecord = {
       word,
       sw,
       tuple: rawVal,
-      p_us: typeof rawVal[0] === 'string' ? rawVal[0] : '',
+      ...(pUk ? { p_uk: pUk } : {}),
+      p_us: pUs,
       t: typeof rawVal[1] === 'string' ? rawVal[1] : '',
       d: typeof rawVal[2] === 'string' ? rawVal[2] : '',
       pos: typeof rawVal[3] === 'string' ? rawVal[3] : '',
@@ -751,6 +851,12 @@ export function normalizeDictTupleOrObject(word: string, rawVal: unknown): DictW
       frq: typeof rawVal[8] === 'number' ? rawVal[8] : 0,
       ex: typeof rawVal[9] === 'string' ? rawVal[9] : '',
     };
+    if (cefr) rec.cefr = cefr;
+    if (collocations && collocations.length > 0) rec.collocations = collocations;
+    if (examSenses && examSenses.length > 0) rec.examSenses = examSenses;
+    if (confusables && confusables.length > 0) rec.confusables = confusables;
+    if (usageNote) rec.usageNote = usageNote;
+    return rec;
   }
   if (rawVal && typeof rawVal === 'object') {
     return {

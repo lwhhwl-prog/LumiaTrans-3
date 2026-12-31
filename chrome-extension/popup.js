@@ -180,6 +180,7 @@ function navigatePopupHistory(delta) {
 
   if (snap.translatedText) {
     lastResult = {
+      sourceText: snap.sourceText || '',
       translatedText: snap.translatedText,
       sourceLang: snap.sourceLang || 'en-US',
       targetLang: snap.targetLang || currentSettings.targetLang || 'zh-CN',
@@ -356,10 +357,20 @@ function mergePopupSettings(incoming) {
   };
 }
 
+function applyPopupTheme(themeMode) {
+  const mode = themeMode === 'dark' || themeMode === 'light' ? themeMode : 'adaptive';
+  if (mode === 'adaptive') {
+    document.documentElement.removeAttribute('data-theme');
+  } else {
+    document.documentElement.setAttribute('data-theme', mode);
+  }
+}
+
 chrome.storage.local.get('luminaSettings', (res) => {
   if (res?.luminaSettings) {
     currentSettings = mergePopupSettings(res.luminaSettings);
   }
+  applyPopupTheme(currentSettings.theme);
   renderDirection();
   syncActiveTabPageStatus();
 });
@@ -367,6 +378,7 @@ chrome.storage.local.get('luminaSettings', (res) => {
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area === 'local' && changes.luminaSettings?.newValue) {
     currentSettings = mergePopupSettings(changes.luminaSettings.newValue);
+    applyPopupTheme(currentSettings.theme);
     renderDirection();
   }
 });
@@ -393,7 +405,7 @@ function runQuickTranslate(options = {}) {
   };
 
   const commitPopupResult = (data, notice) => {
-    lastResult = data;
+    lastResult = { ...data, sourceText: text };
     resultText.textContent = data.translatedText || '';
     resultBox.classList.add('visible');
     if (notice) {
@@ -468,7 +480,11 @@ function runQuickTranslate(options = {}) {
         return;
       }
       if (msg?.type === 'delta') {
-        pendingText = typeof msg.accumulated === 'string' ? msg.accumulated : pendingText + String(msg.chunk || '');
+        pendingText = typeof msg.text === 'string'
+          ? msg.text
+          : typeof msg.accumulated === 'string'
+            ? msg.accumulated
+            : pendingText + String(msg.delta || msg.chunk || '');
         if (rafId === null) rafId = requestAnimationFrame(flushStreamText);
       } else if (msg?.type === 'done') {
         settled = true;
@@ -496,7 +512,7 @@ function runQuickTranslate(options = {}) {
       dispatchBgFallback(providerToUse, '');
     });
     port.postMessage({
-      type: 'LUMINA_TRANSLATE_STREAM',
+      type: 'LUMINA_STREAM_TRANSLATE',
       payload: {
         text,
         provider: providerToUse,
@@ -728,7 +744,12 @@ function speakPopupWithSystemTts(text, lang, meta, reqId) {
   };
 
   const defaultEnAccent = currentSettings?.tts?.englishAccent === 'en-GB' ? 'en-GB' : 'en-US';
-  const fallbackLang = meta?.lang || lang || (/[\u4e00-\u9fff]/.test(text) ? 'zh-CN' : defaultEnAccent);
+  const detectedLang = globalThis.LuminaCore?.languages?.detectTextLanguage?.(text) || '';
+  const fallbackLang =
+    meta?.lang ||
+    lang ||
+    (detectedLang === 'en-US' ? defaultEnAccent : detectedLang) ||
+    (/[\u4e00-\u9fff]/.test(text) ? 'zh-CN' : defaultEnAccent);
   const queue =
     Array.isArray(meta?.segments) && meta.segments.length > 0
       ? meta.segments
@@ -786,6 +807,9 @@ function playTts(text, lang) {
       const blob = new Blob([bytes], { type: safeMime });
       audioBlobUrl = URL.createObjectURL(blob);
       audioPlayer = new Audio(audioBlobUrl);
+      if (typeof res.data.playbackRate === 'number' && Number.isFinite(res.data.playbackRate)) {
+        audioPlayer.playbackRate = Math.min(2.0, Math.max(0.6, res.data.playbackRate));
+      }
       audioPlayer.onended = () => {
         if (reqId === popupTtsSeq) stopPopupAudio();
       };
@@ -808,9 +832,13 @@ function playTts(text, lang) {
 }
 
 document.getElementById('speakSource').addEventListener('click', () => {
-  const isToZh = (currentSettings.targetLang || 'zh-CN').startsWith('zh');
+  const text = sourceInput.value.trim();
+  if (!text) return;
   const enAccent = currentSettings?.tts?.englishAccent === 'en-GB' ? 'en-GB' : 'en-US';
-  playTts(sourceInput.value.trim(), lastResult?.sourceLang || (isToZh ? enAccent : 'zh-CN'));
+  const detected = globalThis.LuminaCore?.languages?.detectTextLanguage?.(text) || '';
+  const matchedLastLang = lastResult && lastResult.sourceText === text ? lastResult.sourceLang : '';
+  const rawLang = matchedLastLang || detected || ((currentSettings.targetLang || 'zh-CN').startsWith('zh') ? enAccent : 'zh-CN');
+  playTts(text, rawLang === 'en-US' ? enAccent : rawLang);
 });
 
 document.getElementById('speakTarget').addEventListener('click', () => {

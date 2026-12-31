@@ -22,7 +22,7 @@ const LUMINA_DEFAULTS = {
     youdao: 'general',
     bing: 'bing-web-free',
     google: 'gtx-free',
-    'custom-openai': 'gpt-4o-mini'
+    'custom-openai': 'openai/gpt-4o-mini'
   },
   endpoints: {
     gemini: 'https://generativelanguage.googleapis.com/v1beta',
@@ -31,7 +31,7 @@ const LUMINA_DEFAULTS = {
     youdao: 'https://openapi.youdao.com/api',
     bing: 'https://www.bing.com/translator',
     google: 'https://translate.googleapis.com/translate_a/single',
-    'custom-openai': 'https://api.openai.com/v1',
+    'custom-openai': 'https://openrouter.ai/api/v1',
     geminiTts: 'https://generativelanguage.googleapis.com/v1beta'
   },
   apiKeys: {

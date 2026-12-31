@@ -22,7 +22,7 @@ function isVocabEligibleText(text) {
   if (!cleaned || cleaned.length > 64) return false;
   if (/[\r\n]/.test(cleaned)) return false;
   const words = cleaned.split(/\s+/).filter(Boolean);
-  return words.length >= 1 && words.length <= 5;
+  return words.length >= 1 && words.length <= 6;
 }
 
 function sanitizeHttpUrl(url) {
@@ -152,6 +152,25 @@ function sanitizeVocabEntry(raw) {
     lookupCount: Math.max(1, Math.min(999, Math.round(Number(raw.lookupCount) || 1))),
     intervalDays: Math.max(0, Math.min(365, Math.round(Number(raw.intervalDays) || 0))),
     repetitions: Math.max(0, Math.min(999, Math.round(Number(raw.repetitions) || 0))),
+    reviewCount: Math.max(0, Math.min(999, Math.round(Number(raw.reviewCount ?? raw.reps ?? raw.repetitions) || 0))),
+    ...(Number.isFinite(Number(raw.stability)) && Number(raw.stability) > 0
+      ? { stability: Number(raw.stability) }
+      : {}),
+    ...(Number.isFinite(Number(raw.difficulty)) && Number(raw.difficulty) > 0
+      ? { difficulty: Number(raw.difficulty) }
+      : {}),
+    ...(Number.isFinite(Number(raw.reps))
+      ? { reps: Math.max(0, Math.min(999, Math.round(Number(raw.reps)))) }
+      : {}),
+    ...(Number.isFinite(Number(raw.lapses))
+      ? { lapses: Math.max(0, Math.min(999, Math.round(Number(raw.lapses)))) }
+      : {}),
+    ...(raw.fsrsState === 'new' || raw.fsrsState === 'learning' || raw.fsrsState === 'review' || raw.fsrsState === 'relearning'
+      ? { fsrsState: raw.fsrsState }
+      : {}),
+    ...(Number.isFinite(Number(raw.lastReviewAt)) && Number(raw.lastReviewAt) > 0
+      ? { lastReviewAt: Number(raw.lastReviewAt) }
+      : {}),
     nextReviewAt: Number.isFinite(Number(raw.nextReviewAt)) ? Number(raw.nextReviewAt) : now,
     createdAt: Number.isFinite(Number(raw.createdAt)) ? Number(raw.createdAt) : now,
     updatedAt: Number.isFinite(Number(raw.updatedAt)) ? Number(raw.updatedAt) : now
@@ -207,12 +226,47 @@ async function getVocabState() {
 
 async function syncWordMemoryAndHighlightSet(entries) {
   try {
+    const activeKeys = new Set();
     const highlightWords = [];
+    const entryMap = new Map();
     for (const e of entries) {
       const key = normalizeVocabKey(e.word);
       if (!key) continue;
+      activeKeys.add(key);
+      entryMap.set(key, e);
       if (e.status !== 'mastered') highlightWords.push(key);
-      const existing = await globalThis.LuminaCore.db.getWordMemory(key);
+    }
+
+    const db = await globalThis.LuminaCore.db.openLuminaDb();
+    const existingList = await new Promise((resolve) => {
+      try {
+        const tx = db.transaction('word_memory', 'readonly');
+        const req = tx.objectStore('word_memory').getAll();
+        req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+        req.onerror = () => resolve([]);
+      } catch {
+        resolve([]);
+      }
+    });
+    const existingMap = new Map();
+    const toWrite = [];
+
+    for (const rec of existingList) {
+      if (!rec || !rec.word) continue;
+      const key = String(rec.word).trim().toLowerCase();
+      existingMap.set(key, rec);
+      if (rec.isFavorited && !activeKeys.has(key)) {
+        toWrite.push({
+          ...rec,
+          word: key,
+          isFavorited: 0,
+          updatedAt: Date.now()
+        });
+      }
+    }
+
+    for (const [key, e] of entryMap.entries()) {
+      const existing = existingMap.get(key);
       const card = globalThis.LuminaCore.fsrs.normalizeFsrsCard({
         stability: e.stability,
         difficulty: e.difficulty,
@@ -223,7 +277,7 @@ async function syncWordMemoryAndHighlightSet(entries) {
         lastReviewAt: e.lastReviewAt ?? e.updatedAt,
         nextReviewAt: e.nextReviewAt
       });
-      await globalThis.LuminaCore.db.upsertWordMemory({
+      toWrite.push({
         ...(existing || {}),
         word: key,
         displayWord: e.word,
@@ -253,6 +307,20 @@ async function syncWordMemoryAndHighlightSet(entries) {
         updatedAt: e.updatedAt || Date.now()
       });
     }
+
+    if (toWrite.length > 0) {
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction('word_memory', 'readwrite');
+        const store = tx.objectStore('word_memory');
+        for (const rec of toWrite) {
+          store.put(rec);
+        }
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error || new Error('word_memory sync failed'));
+        tx.onabort = () => reject(tx.error || new Error('word_memory sync aborted'));
+      });
+    }
+
     await chrome.storage.local.set({ luminaHighlightSet: highlightWords });
   } catch {
     // Non-fatal background sync
@@ -750,11 +818,26 @@ async function handleVocabUpdate(payload) {
     updated = applyVocabSrsGrade(updated, payload.grade);
   } else if (payload?.status === 'mastered' || payload?.status === 'learning' || payload?.status === 'new') {
     const now = Date.now();
+    const isMastered = payload.status === 'mastered';
+    const nextInterval = isMastered ? Math.max(updated.intervalDays || 0, 30) : 0;
+    const nextStability = isMastered
+      ? Math.max(Number(updated.stability) || 0, 30)
+      : payload.status === 'learning'
+        ? Math.min(Math.max(Number(updated.stability) || 1, 0.5), 3)
+        : 0;
+    const nextFsrsState = isMastered ? 'review' : payload.status === 'learning' ? 'learning' : 'new';
     updated = {
       ...updated,
       status: payload.status,
-      intervalDays: payload.status === 'mastered' ? Math.max(updated.intervalDays || 0, 30) : 0,
-      nextReviewAt: payload.status === 'mastered' ? now + 30 * DAY_MS : now,
+      fsrsState: nextFsrsState,
+      stability: nextStability,
+      reps: payload.status === 'new' ? 0 : Math.max(1, updated.reps ?? updated.repetitions ?? 0),
+      repetitions: payload.status === 'new' ? 0 : Math.max(1, updated.repetitions ?? 0),
+      reviewCount: payload.status === 'new' ? 0 : Math.max(1, updated.reviewCount ?? updated.reps ?? updated.repetitions ?? 0),
+      lapses: payload.status === 'new' ? 0 : (updated.lapses ?? 0),
+      lastReviewAt: payload.status === 'new' ? undefined : now,
+      intervalDays: nextInterval,
+      nextReviewAt: isMastered ? now + nextInterval * DAY_MS : now,
       updatedAt: now
     };
   } else if (payload?.patch && typeof payload.patch === 'object') {

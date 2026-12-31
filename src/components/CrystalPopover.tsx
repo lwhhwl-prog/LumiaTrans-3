@@ -12,7 +12,7 @@ import { PhoneticAccentStrip, WordEtymologyBlock } from './WordEtymologyBlock';
 import { BorderBeamOverlay, ElasticPillIndicator, useElasticPill } from './GlassMotionPrimitives';
 import { CrystalBookmarkIcon } from './CrystalBookmarkIcon';
 import { isVocabEligible } from '../lib/vocab';
-import { extractLookupEnglishWord, extractYoudaoDictQuery } from '../lib/wordLookup';
+import { extractLookupEnglishPhrase, extractYoudaoDictQuery } from '../lib/wordLookup';
 import { parseDefinitionLines, parseEcdictTags, type WordbookSummary } from '../lib/vocabPrefs';
 
 export interface PopoverAnchor {
@@ -936,7 +936,7 @@ export const CrystalPopover: React.FC<CrystalPopoverProps> = React.memo(({
               }`}
             >
               {(() => {
-                const insightsForTarget = Boolean(wordInsights && !extractLookupEnglishWord(sourceText));
+                const insightsForTarget = Boolean(wordInsights && !extractLookupEnglishPhrase(sourceText));
                 const renderInsightsHeaderStrip = () => (
                   <>
                     {wordInsights && (wordInsights.phoneticUs || wordInsights.phoneticUk) && onSpeakAccent && (
@@ -950,12 +950,14 @@ export const CrystalPopover: React.FC<CrystalPopoverProps> = React.memo(({
                         compact
                       />
                     )}
-                    {/* Quiet SQLite ECDICT metadata strip (lemma, POS summary, exam tags, wordbook membership) */}
+                    {/* Quiet SQLite ECDICT metadata strip (lemma, CEFR, POS summary, exam tags, wordbook membership) */}
                     {wordInsights?.dictInfo && (() => {
                       const di = wordInsights.dictInfo;
+                      const cefrVal = di.cefr || wordInsights.cefr || '';
                       const tags = parseEcdictTags(di.tag);
                       const metaParts: string[] = [];
                       if (di.matchedViaLemma) metaParts.push(`原形 ${di.canonicalWord}`);
+                      if (cefrVal) metaParts.push(`CEFR ${cefrVal}`);
                       if (di.pos) metaParts.push(di.pos);
                       if (tags.length > 0) metaParts.push(tags.slice(0, 4).map((t) => t.label).join(' / '));
                       if (di.collins && di.collins > 0) metaParts.push(`柯林斯 ${'★'.repeat(Math.min(5, di.collins))}`);
@@ -1143,7 +1145,7 @@ export const CrystalPopover: React.FC<CrystalPopoverProps> = React.memo(({
                 </div>
               )}
 
-              {/* Bilingual Example Sentence for Single Word */}
+              {/* Bilingual Example Sentence for Single Word / Phrasal Verb */}
               {wordInsights?.exampleSentence && (
                 <div
                   style={{ fontSize: `${Math.max(11, baseFs - 1.5)}px` }}
@@ -1186,6 +1188,122 @@ export const CrystalPopover: React.FC<CrystalPopoverProps> = React.memo(({
                   )}
                 </div>
               )}
+
+              {/* v4 Enriched Insights: Exam Secondary Senses, Collocations, Confusables, Usage Note */}
+              {wordInsights && (() => {
+                const examSenses = wordInsights.examSenses || wordInsights.dictInfo?.examSenses || [];
+                const collocations = wordInsights.collocations || wordInsights.dictInfo?.collocations || [];
+                const confusables = wordInsights.confusables || wordInsights.dictInfo?.confusables || [];
+                const usageNote = wordInsights.usageNote || wordInsights.dictInfo?.usageNote || '';
+                if (
+                  examSenses.length === 0 &&
+                  collocations.length === 0 &&
+                  confusables.length === 0 &&
+                  !usageNote
+                ) {
+                  return null;
+                }
+                return (
+                  <div
+                    style={{ fontSize: `${Math.max(11, baseFs - 1.5)}px` }}
+                    className="pt-2 border-t border-slate-900/[0.06] dark:border-white/[0.08] space-y-2.5 leading-relaxed"
+                  >
+                    {examSenses.length > 0 && (
+                      <div className="rounded-xl bg-amber-50/75 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-800/40 px-2.5 py-2 space-y-1.5">
+                        <div className="text-[11px] font-semibold text-amber-800 dark:text-amber-300">
+                          熟词僻义
+                        </div>
+                        {examSenses.slice(0, 2).map((es, idx) => (
+                          <div key={`es-${idx}`} className="space-y-0.5">
+                            <div className="flex items-baseline gap-1.5 text-slate-800 dark:text-slate-100 font-medium">
+                              {es.pos && (
+                                <span className="font-mono text-[0.85em] text-amber-700 dark:text-amber-400 shrink-0">
+                                  {es.pos}
+                                </span>
+                              )}
+                              <span>{es.meaning}</span>
+                            </div>
+                            {es.en && (
+                              <div className="flex items-start gap-1 text-[0.9em] text-slate-600 dark:text-slate-300">
+                                <p className="flex-1 min-w-0 break-words">{es.en}</p>
+                                {onSpeakSentence && (
+                                  <button
+                                    type="button"
+                                    onClick={() => onSpeakSentence(es.en, 'en-US')}
+                                    title="朗读熟词僻义例句"
+                                    aria-label="朗读熟词僻义例句"
+                                    className="shrink-0 w-5 h-5 mt-0.5 rounded inline-flex items-center justify-center text-amber-700/70 hover:text-amber-800 dark:text-amber-400/70 dark:hover:text-amber-300 cursor-pointer"
+                                  >
+                                    <Volume2 className="w-3 h-3" strokeWidth={1.9} />
+                                  </button>
+                                )}
+                              </div>
+                            )}
+                            {es.zh && (
+                              <p className="text-[0.86em] text-slate-500 dark:text-slate-400 break-words">
+                                {es.zh}
+                              </p>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {collocations.length > 0 && (
+                      <div className="space-y-1">
+                        <div className="text-[11px] font-medium text-slate-400 dark:text-slate-500">高频搭配</div>
+                        <div className="space-y-1">
+                          {collocations.slice(0, 4).map((col, idx) => (
+                            <div key={`col-${idx}`} className="flex items-baseline justify-between gap-2">
+                              <button
+                                type="button"
+                                onClick={() => onSpeakSentence?.(col.phrase, 'en-US')}
+                                title={`朗读搭配：${col.phrase}`}
+                                className="text-left text-slate-800 dark:text-slate-100 hover:text-[#0071e3] dark:hover:text-[#60aeff] font-medium transition-colors cursor-pointer"
+                              >
+                                {col.phrase}
+                              </button>
+                              {col.zh && (
+                                <span className="text-[0.9em] text-slate-500 dark:text-slate-400 text-right shrink-0 max-w-[52%] truncate">
+                                  {col.zh}
+                                </span>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {confusables.length > 0 && (
+                      <div className="space-y-1">
+                        <div className="text-[11px] font-medium text-slate-400 dark:text-slate-500">易混辨析</div>
+                        <div className="space-y-1">
+                          {confusables.slice(0, 3).map((cf, idx) => (
+                            <div key={`cf-${idx}`} className="flex items-baseline gap-1.5 text-[0.93em]">
+                              <button
+                                type="button"
+                                onClick={() => onSelectCognate?.(cf.word)}
+                                title={`点击查词：${cf.word}`}
+                                className="font-semibold text-[#0071e3] dark:text-[#60aeff] hover:underline shrink-0 cursor-pointer"
+                              >
+                                {cf.word}
+                              </button>
+                              <span className="text-slate-600 dark:text-slate-300 break-words">{cf.diff}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {usageNote && (
+                      <p className="text-[0.9em] text-slate-500 dark:text-slate-400 leading-relaxed">
+                        <span className="font-medium text-slate-600 dark:text-slate-300 mr-1.5">用法提示</span>
+                        {usageNote}
+                      </p>
+                    )}
+                  </div>
+                );
+              })()}
             </div>
 
             {/* Footer: Plan A Quick Switcher (3 Pinned + Smart Overflow Menu) & Corner Notice/TTS */}
@@ -1206,7 +1324,7 @@ export const CrystalPopover: React.FC<CrystalPopoverProps> = React.memo(({
                       setMoreMenuOpen(false);
                       onSwitchProvider(id);
                     }}
-                    title={`${PROVIDER_META[id].label}（快捷键 ${idx + 1} · 最近使用自动靠左）`}
+                    title={`${PROVIDER_META[id].label}（快捷键 ${idx + 1}）`}
                     className={`relative z-10 inline-flex items-center justify-center h-[26px] px-2 text-[11.5px] leading-none font-medium rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                       provider === id && !moreMenuOpen
                         ? 'text-[#0071e3] dark:text-[#60aeff]'

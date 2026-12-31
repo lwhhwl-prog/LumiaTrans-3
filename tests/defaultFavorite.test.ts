@@ -11,9 +11,10 @@ import {
 } from '../src/shared/defaultFavorite';
 
 describe('defaultFavorite shared helpers', () => {
-  it('resolves personal, custom, and all 11 built-in preset exam wordbooks as valid default favorites', () => {
+  it('resolves personal, custom, and all 20 built-in preset English wordbooks as valid default favorites', () => {
     const customBooks = [{ id: 'custom-ai', name: 'AI 论文词本', isCustom: true }];
 
+    expect(PRESET_WORDBOOK_CATALOG).toHaveLength(20);
     expect(resolveEffectiveDefaultBookId('my-favorites', customBooks)).toBe('my-favorites');
     expect(resolveEffectiveDefaultBookId('custom-ai', customBooks)).toBe('custom-ai');
     for (const preset of PRESET_WORDBOOK_CATALOG) {

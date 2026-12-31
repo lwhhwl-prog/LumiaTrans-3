@@ -3,7 +3,7 @@ name: local-doc-pdf-pipeline
 description: Implement 100% local, zero-upload PDF, DOCX, EPUB, Web Article, and Markdown+KaTeX parsing, scanned-PDF OCR, viewport-first priority translation acceleration, document-scoped bookshelf state, and lossless layout-preserved export.
 ---
 
-# 纯本地离线文档、PDF.js v6+ 与高速双语精读管线 Skill（v3.1.9）
+# 纯本地离线文档、PDF.js v6+ 与高速双语精读管线 Skill（v3.2.1）
 
 ## 适用场景
 - 浏览器端纯离线解析 **PDF、Word (`.docx`)、EPUB (`.epub`)、Markdown（含 LaTeX/KaTeX 公式与表格）、TXT**，以及通过后端安全代理抓取**网页长文**。

@@ -17,7 +17,7 @@
     { id: 'personal', label: '我的' },
     { id: 'k12', label: '中小学' },
     { id: 'academic', label: '大学·考研·出国' },
-    { id: 'career', label: '职场托业' },
+    { id: 'career', label: '职场·技术' },
     { id: 'custom', label: '自定义' },
   ];
 
@@ -31,6 +31,8 @@
     ielts: 'IELTS',
     gre: 'GRE',
     toeic: 'TOEIC',
+    oxford5000: 'Oxford 5000',
+    awl: 'AWL',
   };
 
   const EXCHANGE_LABELS = {
@@ -87,6 +89,8 @@
   // Exam book view filters
   let bookFilter = 'all';
   let bookChapter = 'all';
+  let bookCefr = 'all';
+  let bookFeature = 'all';
   let bookSearch = '';
   let bookPage = 1;
 
@@ -118,6 +122,8 @@
   const examBookToggleBtn = document.getElementById('examBookToggleBtn');
   const examBookBody = document.getElementById('examBookBody');
   const examFilterTabs = document.getElementById('examFilterTabs');
+  const examCefrTabs = document.getElementById('examCefrTabs');
+  const examFeatureTabs = document.getElementById('examFeatureTabs');
   const examChapterSelect = document.getElementById('examChapterSelect');
   const examSearchInput = document.getElementById('examSearchInput');
   const examWordListEl = document.getElementById('examWordList');
@@ -246,6 +252,10 @@
         bytes: base64ToUint8Array(audioContent),
         mimeType: mime,
         audioContent,
+        playbackRate:
+          typeof res.data.playbackRate === 'number' && Number.isFinite(res.data.playbackRate)
+            ? res.data.playbackRate
+            : 1.0,
       };
     }
     return null;
@@ -384,12 +394,136 @@
     container.appendChild(item);
   }
 
+  function matchesCefrFilter(cefr, filter) {
+    if (!filter || filter === 'all') return true;
+    const val = String(cefr || '').trim().toUpperCase();
+    if (!val) return false;
+    if (filter === 'A1-A2') return val === 'A1' || val === 'A2';
+    if (filter === 'C1-C2') return val === 'C1' || val === 'C2';
+    return val === filter;
+  }
+
+  function matchesFeatureFilter(rec, filter) {
+    if (!filter || filter === 'all') return true;
+    if (filter === 'examSense') return Array.isArray(rec.examSenses) && rec.examSenses.length > 0;
+    if (filter === 'confusable') return Array.isArray(rec.confusables) && rec.confusables.length > 0;
+    if (filter === 'collocation') return Array.isArray(rec.collocations) && rec.collocations.length > 0;
+    return true;
+  }
+
+  function appendV4EnrichmentBlocks(container, rec, opts = {}) {
+    if (!container || !rec) return;
+    const examSenses = Array.isArray(rec.examSenses) ? rec.examSenses.filter((s) => s && s.meaning) : [];
+    const collocations = Array.isArray(rec.collocations) ? rec.collocations.filter((c) => c && c.phrase) : [];
+    const confusables = Array.isArray(rec.confusables) ? rec.confusables.filter((c) => c && c.word) : [];
+    const usageNote = String(rec.usageNote || '').trim();
+
+    if (examSenses.length > 0) {
+      const box = document.createElement('div');
+      box.className = 'v4-exam-sense-box';
+      const head = document.createElement('div');
+      head.className = 'v4-exam-sense-head';
+      head.textContent = '熟词僻义 · 考试高频';
+      box.appendChild(head);
+      for (const sense of examSenses.slice(0, opts.maxExamSenses || 2)) {
+        const line = document.createElement('div');
+        line.className = 'v4-exam-sense-item';
+        line.textContent = [sense.pos, sense.meaning].filter(Boolean).join(' ');
+        box.appendChild(line);
+        if (sense.en) {
+          const exRow = document.createElement('div');
+          exRow.className = 'exam-ex-row';
+          const exTxt = document.createElement('div');
+          exTxt.className = 'exam-ex-text v4-exam-sense-ex';
+          exTxt.textContent = sense.zh ? `${sense.en} — ${sense.zh}` : sense.en;
+          exRow.append(exTxt, createTtsSpeakerButton(sense.en, 'en-US', '朗读熟词僻义例句'));
+          box.appendChild(exRow);
+        }
+      }
+      container.appendChild(box);
+    }
+
+    if (collocations.length > 0) {
+      const wrap = document.createElement('div');
+      wrap.className = 'v4-colloc-block';
+      const lbl = document.createElement('span');
+      lbl.className = 'v4-block-label';
+      lbl.textContent = '高频搭配';
+      wrap.appendChild(lbl);
+      for (const col of collocations.slice(0, opts.maxCollocations || 4)) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'v4-chip-btn';
+        btn.title = `点击朗读搭配 ${col.phrase}`;
+        btn.appendChild(document.createTextNode(col.phrase));
+        if (col.zh) {
+          const sub = document.createElement('span');
+          sub.className = 'v4-chip-sub';
+          sub.textContent = col.zh;
+          btn.appendChild(sub);
+        }
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          void speakWord(col.phrase, 'en-US');
+        });
+        wrap.appendChild(btn);
+      }
+      container.appendChild(wrap);
+    }
+
+    if (confusables.length > 0) {
+      const wrap = document.createElement('div');
+      wrap.className = 'v4-confusable-block';
+      const lbl = document.createElement('span');
+      lbl.className = 'v4-block-label';
+      lbl.textContent = '易混辨析';
+      wrap.appendChild(lbl);
+      for (const item of confusables.slice(0, opts.maxConfusables || 3)) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'v4-chip-btn';
+        btn.title = `点击在离线词典中查看 ${item.word}`;
+        btn.appendChild(document.createTextNode(item.word));
+        if (item.diff) {
+          const sub = document.createElement('span');
+          sub.className = 'v4-chip-sub';
+          sub.textContent = item.diff;
+          btn.appendChild(sub);
+        }
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (opts.allowJump !== false) {
+            jumpToWordInWordbook(item.word);
+          } else {
+            void speakWord(item.word, 'en-US');
+          }
+        });
+        wrap.appendChild(btn);
+      }
+      container.appendChild(wrap);
+    }
+
+    if (usageNote) {
+      const note = document.createElement('div');
+      note.className = 'v4-usage-note';
+      note.textContent = `用法提示：${usageNote}`;
+      container.appendChild(note);
+    }
+  }
+
   function decodeRow(word) {
     const row = offlineDict[word] || offlineDict[String(word || '').toLowerCase()];
     if (!Array.isArray(row)) {
       return {
         word,
         phonetic: '',
+        phoneticUs: '',
+        phoneticUk: '',
+        cefr: '',
+        collocations: [],
+        examSenses: [],
+        confusables: [],
+        usageNote: '',
         translation: '',
         definition: '',
         pos: '',
@@ -406,6 +540,11 @@
       };
     }
     const rawPh = String(row[0] || '').trim();
+    const phoneticFallback = rawPh ? `/${rawPh.replace(/^\/+|\/+$/g, '')}/` : '';
+    const rawUk = String(row[14] || '').trim();
+    const rawUs = String(row[15] || '').trim();
+    const phoneticUk = rawUk ? `/${rawUk.replace(/^\/+|\/+$/g, '')}/` : phoneticFallback;
+    const phoneticUs = rawUs ? `/${rawUs.replace(/^\/+|\/+$/g, '')}/` : phoneticFallback;
     const dbCore = globalThis.LuminaCore?.db;
     const cognates = dbCore?.normalizeCompactCognates
       ? dbCore.normalizeCompactCognates(row[12])
@@ -417,9 +556,43 @@
       : Array.isArray(row[13])
         ? row[13].map((e) => (Array.isArray(e) ? { en: String(e[0] || ''), zh: String(e[1] || '') } : e))
         : [];
+    const cefr = String(row[16] || '').trim().toUpperCase();
+    const collocations = dbCore?.normalizeCompactCollocations
+      ? dbCore.normalizeCompactCollocations(row[17])
+      : Array.isArray(row[17])
+        ? row[17]
+            .map((c) => (Array.isArray(c) ? { phrase: String(c[0] || '').trim(), zh: String(c[1] || '').trim() } : c))
+            .filter((c) => c && c.phrase)
+        : [];
+    const examSenses = dbCore?.normalizeCompactExamSenses
+      ? dbCore.normalizeCompactExamSenses(row[18])
+      : Array.isArray(row[18])
+        ? row[18]
+            .map((s) =>
+              Array.isArray(s)
+                ? { pos: String(s[0] || '').trim(), meaning: String(s[1] || '').trim(), en: String(s[2] || '').trim(), zh: String(s[3] || '').trim() }
+                : s
+            )
+            .filter((s) => s && s.meaning)
+        : [];
+    const confusables = dbCore?.normalizeCompactConfusables
+      ? dbCore.normalizeCompactConfusables(row[19])
+      : Array.isArray(row[19])
+        ? row[19]
+            .map((c) => (Array.isArray(c) ? { word: String(c[0] || '').trim(), diff: String(c[1] || '').trim() } : c))
+            .filter((c) => c && c.word)
+        : [];
+    const usageNote = String(row[20] || '').trim();
     return {
       word,
-      phonetic: rawPh ? `/${rawPh.replace(/^\/+|\/+$/g, '')}/` : '',
+      phonetic: phoneticUs || phoneticFallback,
+      phoneticUs,
+      phoneticUk,
+      cefr,
+      collocations,
+      examSenses,
+      confusables,
+      usageNote,
       translation: String(row[1] || ''),
       definition: String(row[2] || ''),
       pos: String(row[3] || ''),
@@ -878,7 +1051,11 @@
     const all = getAllBooks();
     const activeFavId = getEffectiveDefaultFavBookId();
     const visible =
-      prefs.activeCategory === 'all' ? all : all.filter((b) => b.category === prefs.activeCategory);
+      prefs.activeCategory === 'all'
+        ? all
+        : prefs.activeCategory === 'academic'
+          ? all.filter((b) => b.category === 'academic' || b.category === 'university' || b.category === 'abroad')
+          : all.filter((b) => b.category === prefs.activeCategory);
 
     for (const book of visible) {
       const isDefaultFav = book.id === activeFavId;
@@ -970,6 +1147,8 @@
         prefs.activeBookId = book.id;
         bookFilter = 'all';
         bookChapter = 'all';
+        bookCefr = 'all';
+        bookFeature = 'all';
         bookSearch = '';
         bookPage = 1;
         if (examSearchInput) examSearchInput.value = '';
@@ -1043,11 +1222,25 @@
     wEl.textContent = rec.word;
     left.appendChild(wEl);
 
-    if (rec.phonetic) {
-      const ph = document.createElement('span');
-      ph.className = 'dict-detail-ipa';
-      ph.textContent = rec.phonetic;
-      left.appendChild(ph);
+    if (rec.phoneticUs || rec.phonetic) {
+      const usBtn = document.createElement('button');
+      usBtn.type = 'button';
+      usBtn.className = 'ipa-btn';
+      usBtn.style.marginRight = '6px';
+      usBtn.title = '朗读美式发音';
+      usBtn.textContent = `美 ${rec.phoneticUs || rec.phonetic}`;
+      usBtn.addEventListener('click', () => speakWord(rec.word, 'en-US'));
+      left.appendChild(usBtn);
+    }
+    if (rec.phoneticUk && rec.phoneticUk !== (rec.phoneticUs || rec.phonetic)) {
+      const ukBtn = document.createElement('button');
+      ukBtn.type = 'button';
+      ukBtn.className = 'ipa-btn';
+      ukBtn.style.marginRight = '6px';
+      ukBtn.title = '朗读英式发音';
+      ukBtn.textContent = `英 ${rec.phoneticUk}`;
+      ukBtn.addEventListener('click', () => speakWord(rec.word, 'en-GB'));
+      left.appendChild(ukBtn);
     }
     if (matchedViaLemma && inflectedFrom) {
       const lm = document.createElement('span');
@@ -1111,6 +1304,7 @@
     const metaRow = document.createElement('div');
     metaRow.className = 'dict-meta-row';
     const metaParts = [];
+    if (rec.cefr) metaParts.push({ cls: 'dict-tag', txt: `CEFR ${rec.cefr}` });
     const tags = parseTags(rec.tag);
     if (tags.length > 0) metaParts.push({ cls: 'dict-tag', txt: tags.join(' / ') });
     if (rec.oxford) metaParts.push({ cls: 'dict-tag oxford', txt: 'Oxford 3000' });
@@ -1167,6 +1361,8 @@
       }
       if (exWrap.childNodes.length > 0) dictDetailEl.appendChild(exWrap);
     }
+
+    appendV4EnrichmentBlocks(dictDetailEl, rec, { allowJump: true });
 
     const belongs = wordToBooks.get(rec.word) || [];
     if (belongs.length > 0) {
@@ -1266,9 +1462,13 @@
       if (bookFilter === 'new' && prog.status !== 'new') continue;
       if (bookFilter === 'mastered' && prog.status !== 'mastered') continue;
       if (bookFilter === 'due' && !(prog.status !== 'mastered' && (prog.nextReviewAt || 0) <= now)) continue;
-      if (q) {
+      const needRec = Boolean(q) || bookCefr !== 'all' || bookFeature !== 'all';
+      if (needRec) {
         const rec = decodeRow(word);
+        if (!matchesCefrFilter(rec.cefr, bookCefr)) continue;
+        if (!matchesFeatureFilter(rec, bookFeature)) continue;
         if (
+          q &&
           !word.toLowerCase().includes(q) &&
           !rec.translation.toLowerCase().includes(q) &&
           !chapter.toLowerCase().includes(q)
@@ -1279,6 +1479,22 @@
       out.push({ word, chapter, prog });
     }
     return out;
+  }
+
+  function getBookV4Counts(book) {
+    const cefr = { 'A1-A2': 0, B1: 0, B2: 0, 'C1-C2': 0 };
+    const feature = { examSense: 0, confusable: 0 };
+    for (const item of book.words || []) {
+      const word = Array.isArray(item) ? item[0] : item;
+      const rec = decodeRow(word);
+      if (rec.cefr === 'A1' || rec.cefr === 'A2') cefr['A1-A2'] += 1;
+      else if (rec.cefr === 'B1') cefr.B1 += 1;
+      else if (rec.cefr === 'B2') cefr.B2 += 1;
+      else if (rec.cefr === 'C1' || rec.cefr === 'C2') cefr['C1-C2'] += 1;
+      if (rec.examSenses && rec.examSenses.length > 0) feature.examSense += 1;
+      if (rec.confusables && rec.confusables.length > 0) feature.confusable += 1;
+    }
+    return { cefr, feature };
   }
 
   function renderActiveBookView() {
@@ -1331,6 +1547,38 @@
       btn.setAttribute('aria-selected', String(active));
     }
 
+    const v4Counts = getBookV4Counts(book);
+    if (examCefrTabs) {
+      const cefrLabels = {
+        all: '全部',
+        'A1-A2': `A1-A2 (${v4Counts.cefr['A1-A2']})`,
+        B1: `B1 (${v4Counts.cefr.B1})`,
+        B2: `B2 (${v4Counts.cefr.B2})`,
+        'C1-C2': `C1-C2 (${v4Counts.cefr['C1-C2']})`,
+      };
+      for (const btn of examCefrTabs.querySelectorAll('.seg-btn')) {
+        const key = btn.dataset.cefr || 'all';
+        if (cefrLabels[key]) btn.textContent = cefrLabels[key];
+        const active = key === bookCefr;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', String(active));
+      }
+    }
+    if (examFeatureTabs) {
+      const featLabels = {
+        all: '全部',
+        examSense: `熟词僻义 (${v4Counts.feature.examSense})`,
+        confusable: `易混辨析 (${v4Counts.feature.confusable})`,
+      };
+      for (const btn of examFeatureTabs.querySelectorAll('.seg-btn')) {
+        const key = btn.dataset.feature || 'all';
+        if (featLabels[key]) btn.textContent = featLabels[key];
+        const active = key === bookFeature;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', String(active));
+      }
+    }
+
     if (lastExamSelectBookId !== book.id) {
       selectedExamWords.clear();
       lastExamSelectBookId = book.id;
@@ -1348,6 +1596,24 @@
       const empty = document.createElement('div');
       empty.className = 'dict-empty';
       empty.textContent = '当前筛选条件下暂无词汇';
+      if (bookFilter !== 'all' || bookChapter !== 'all' || bookCefr !== 'all' || bookFeature !== 'all' || bookSearch) {
+        const resetBtn = document.createElement('button');
+        resetBtn.type = 'button';
+        resetBtn.className = 'lg-btn-glass compact-btn';
+        resetBtn.style.marginLeft = '12px';
+        resetBtn.textContent = '重置筛选';
+        resetBtn.addEventListener('click', () => {
+          bookFilter = 'all';
+          bookChapter = 'all';
+          bookCefr = 'all';
+          bookFeature = 'all';
+          bookSearch = '';
+          bookPage = 1;
+          if (examSearchInput) examSearchInput.value = '';
+          renderActiveBookView();
+        });
+        empty.appendChild(resetBtn);
+      }
       examWordListEl.appendChild(empty);
     } else {
       pageItems.forEach((item, pageIdx) => {
@@ -1397,15 +1663,33 @@
         const audioBtn = document.createElement('button');
         audioBtn.type = 'button';
         audioBtn.className = 'ipa-btn';
-        audioBtn.textContent = rec.phonetic ? `美 ${rec.phonetic}` : '朗读';
+        audioBtn.textContent = rec.phoneticUs || rec.phonetic ? `美 ${rec.phoneticUs || rec.phonetic}` : '朗读';
         audioBtn.title = '点击朗读美式发音';
-        audioBtn.addEventListener('click', () => speakWord(rec.word));
+        audioBtn.addEventListener('click', () => speakWord(rec.word, 'en-US'));
         topLine.appendChild(audioBtn);
+
+        if (rec.phoneticUk && rec.phoneticUk !== (rec.phoneticUs || rec.phonetic)) {
+          const ukBtn = document.createElement('button');
+          ukBtn.type = 'button';
+          ukBtn.className = 'ipa-btn';
+          ukBtn.textContent = `英 ${rec.phoneticUk}`;
+          ukBtn.title = '点击朗读英式发音';
+          ukBtn.addEventListener('click', () => speakWord(rec.word, 'en-GB'));
+          topLine.appendChild(ukBtn);
+        }
 
         const right = document.createElement('div');
         right.className = 'exam-word-actions';
 
-        const hasExtra = Boolean(rec.etymologySummary || rec.etymologyMnemonic || (rec.examples && rec.examples.length > 0));
+        const hasExtra = Boolean(
+          rec.etymologySummary ||
+          rec.etymologyMnemonic ||
+          (rec.examples && rec.examples.length > 0) ||
+          (rec.examSenses && rec.examSenses.length > 0) ||
+          (rec.collocations && rec.collocations.length > 0) ||
+          (rec.confusables && rec.confusables.length > 0) ||
+          rec.usageNote
+        );
         const extraBox = document.createElement('div');
         extraBox.className = 'exam-word-extra';
         extraBox.hidden = true;
@@ -1414,10 +1698,10 @@
           const toggleExtraBtn = document.createElement('button');
           toggleExtraBtn.type = 'button';
           toggleExtraBtn.className = 'quiet-action';
-          toggleExtraBtn.textContent = '展开词根例句';
+          toggleExtraBtn.textContent = '展开详情';
           toggleExtraBtn.addEventListener('click', () => {
             extraBox.hidden = !extraBox.hidden;
-            toggleExtraBtn.textContent = extraBox.hidden ? '展开词根例句' : '收起详情';
+            toggleExtraBtn.textContent = extraBox.hidden ? '展开详情' : '收起详情';
           });
           right.appendChild(toggleExtraBtn);
         }
@@ -1452,7 +1736,9 @@
         if (item.prog.status === 'mastered') metaPieces.push('已掌握');
         else if (item.prog.status === 'learning') metaPieces.push('复习中');
         else metaPieces.push('新词');
+        if (rec.cefr) metaPieces.push(`CEFR ${rec.cefr}`);
         if (item.chapter) metaPieces.push(item.chapter);
+        if (rec.examSenses && rec.examSenses.length > 0) metaPieces.push('含熟词僻义');
         if (rec.collins > 0) metaPieces.push(`柯林斯 ${'★'.repeat(Math.min(5, rec.collins))}`);
         if (rec.bnc > 0) metaPieces.push(`BNC #${rec.bnc}`);
         if (metaPieces.length > 0) {
@@ -1491,6 +1777,7 @@
               extraBox.appendChild(exEl);
             }
           }
+          appendV4EnrichmentBlocks(extraBox, rec, { allowJump: true });
           card.appendChild(extraBox);
         }
 
@@ -1562,6 +1849,8 @@
     phase: 'setup', // 'setup' | 'studying' | 'summary'
     bookId: 'my-favorites',
     chapter: 'all',
+    cefr: 'all',
+    feature: 'all',
     scope: 'due', // 'due' | 'new' | 'learning' | 'random'
     batchCount: 20,
     mode: 'flashcard', // 'flashcard' | 'quiz' | 'spelling' | 'cloze'
@@ -1596,7 +1885,7 @@
     return list;
   }
 
-  function buildUnifiedPool(bookId, chapter, scope) {
+  function buildUnifiedPool(bookId, chapter, scope, cefrFilter = 'all', featureFilter = 'all') {
     const now = Date.now();
     const book = findBook(bookId);
     if (!book) return [];
@@ -1619,6 +1908,8 @@
             ...base,
             word: e.word,
             phonetic: e.phoneticUs || e.phoneticUk || base.phonetic,
+            phoneticUs: e.phoneticUs || base.phoneticUs,
+            phoneticUk: e.phoneticUk || base.phoneticUk,
             translation: e.translation || base.translation,
             etymologySummary: e.etymologySummary || base.etymologySummary,
             etymologyMnemonic: e.etymologyMnemonic || base.etymologyMnemonic,
@@ -1634,6 +1925,11 @@
         const w = Array.isArray(item) ? item[0] : item;
         const ch = Array.isArray(item) ? item[1] || '' : '';
         if (chapter !== 'all' && ch !== chapter) continue;
+        if (cefrFilter !== 'all' || featureFilter !== 'all') {
+          const rec = decodeRow(w);
+          if (!matchesCefrFilter(rec.cefr, cefrFilter)) continue;
+          if (!matchesFeatureFilter(rec, featureFilter)) continue;
+        }
         const prog = getProgress(book.id, w);
         rawItems.push({
           id: w,
@@ -1644,6 +1940,13 @@
           rec: null,
         });
       }
+    }
+
+    if (book.isPersonal && (cefrFilter !== 'all' || featureFilter !== 'all')) {
+      rawItems = rawItems.filter((x) => {
+        const rec = x.rec || decodeRow(x.word);
+        return matchesCefrFilter(rec.cefr, cefrFilter) && matchesFeatureFilter(rec, featureFilter);
+      });
     }
 
     let filtered = rawItems;
@@ -2099,6 +2402,9 @@
       const url = URL.createObjectURL(blob);
       earState.activeObjUrl = url;
       const audio = new Audio(url);
+      if (typeof fetched.playbackRate === 'number' && Number.isFinite(fetched.playbackRate)) {
+        audio.playbackRate = Math.min(2.0, Math.max(0.6, fetched.playbackRate));
+      }
       earState.activeAudio = audio;
       const ok = await new Promise((resolve) => {
         let settled = false;
@@ -2527,7 +2833,13 @@
     if (studyState.mode === 'ear') {
       slice = resolveEarSetupItems();
     } else {
-      const pool = buildUnifiedPool(studyState.bookId, studyState.chapter, studyState.scope);
+      const pool = buildUnifiedPool(
+        studyState.bookId,
+        studyState.chapter,
+        studyState.scope,
+        studyState.cefr,
+        studyState.feature,
+      );
       const limit = Math.max(5, Math.min(200, Number(studyState.batchCount) || 20));
       slice = pool.slice(0, limit).map((x) => ({
         ...x,
@@ -2587,6 +2899,8 @@
     bookSelect.addEventListener('change', () => {
       studyState.bookId = bookSelect.value;
       studyState.chapter = 'all';
+      studyState.cefr = 'all';
+      studyState.feature = 'all';
       renderStudyWorkbench();
     });
     bookField.append(bookLabel, bookSelect);
@@ -2621,8 +2935,72 @@
       card.appendChild(chField);
     }
 
+    // 2b. CEFR & Content Feature filter row
+    const v4FilterRow = document.createElement('div');
+    v4FilterRow.className = 'study-field';
+    v4FilterRow.style.display = 'grid';
+    v4FilterRow.style.gridTemplateColumns = '1fr 1fr';
+    v4FilterRow.style.gap = '10px';
+
+    const cefrWrap = document.createElement('div');
+    const cefrLabel = document.createElement('div');
+    cefrLabel.className = 'study-field-label';
+    cefrLabel.textContent = 'CEFR 难度等级';
+    const cefrSelect = document.createElement('select');
+    cefrSelect.className = 'study-select';
+    for (const [val, lbl] of [
+      ['all', '全部难度'],
+      ['A1-A2', 'A1-A2 基础'],
+      ['B1', 'B1 进阶'],
+      ['B2', 'B2 高频'],
+      ['C1-C2', 'C1-C2 高阶'],
+    ]) {
+      const opt = document.createElement('option');
+      opt.value = val;
+      opt.textContent = lbl;
+      cefrSelect.appendChild(opt);
+    }
+    cefrSelect.value = studyState.cefr;
+    cefrSelect.addEventListener('change', () => {
+      studyState.cefr = cefrSelect.value;
+      renderStudyWorkbench();
+    });
+    cefrWrap.append(cefrLabel, cefrSelect);
+
+    const featWrap = document.createElement('div');
+    const featLabel = document.createElement('div');
+    featLabel.className = 'study-field-label';
+    featLabel.textContent = '内容专项聚焦';
+    const featSelect = document.createElement('select');
+    featSelect.className = 'study-select';
+    for (const [val, lbl] of [
+      ['all', '全部词条'],
+      ['examSense', '仅练熟词僻义'],
+      ['confusable', '仅练易混辨析'],
+    ]) {
+      const opt = document.createElement('option');
+      opt.value = val;
+      opt.textContent = lbl;
+      featSelect.appendChild(opt);
+    }
+    featSelect.value = studyState.feature;
+    featSelect.addEventListener('change', () => {
+      studyState.feature = featSelect.value;
+      renderStudyWorkbench();
+    });
+    featWrap.append(featLabel, featSelect);
+
+    v4FilterRow.append(cefrWrap, featWrap);
+    card.appendChild(v4FilterRow);
+
     // 3. Scope selector with live available count
-    const pool = buildUnifiedPool(studyState.bookId, studyState.chapter, studyState.scope);
+    const pool = buildUnifiedPool(
+      studyState.bookId,
+      studyState.chapter,
+      studyState.scope,
+      studyState.cefr,
+      studyState.feature,
+    );
     const scopeField = document.createElement('div');
     scopeField.className = 'study-field';
     const scopeLabel = document.createElement('div');
@@ -3667,6 +4045,16 @@
       appendExampleSentenceItem(exBox, rec.examples[0], 'exam-ex-item', 'study-example-zh');
       card.appendChild(exBox);
     }
+
+    const v4Wrap = document.createElement('div');
+    v4Wrap.style.display = 'flex';
+    v4Wrap.style.flexDirection = 'column';
+    v4Wrap.style.gap = '8px';
+    v4Wrap.style.marginTop = '10px';
+    appendV4EnrichmentBlocks(v4Wrap, rec, { allowJump: false, maxCollocations: 3, maxConfusables: 2 });
+    if (v4Wrap.childNodes.length > 0) {
+      card.appendChild(v4Wrap);
+    }
   }
 
   function appendSrsDeck(card, item) {
@@ -3711,7 +4099,7 @@
     const meta = document.createElement('div');
     meta.className = 'study-card-meta';
     const leftMeta = document.createElement('span');
-    leftMeta.textContent = `第 ${studyState.index + 1} / ${studyState.queue.length} 词${item.chapter ? ` · ${item.chapter}` : ''}`;
+    leftMeta.textContent = `第 ${studyState.index + 1} / ${studyState.queue.length} 词${rec.cefr ? ` · CEFR ${rec.cefr}` : ''}${item.chapter ? ` · ${item.chapter}` : ''}`;
     meta.appendChild(leftMeta);
     if (item.isRetry) {
       const retrySpan = document.createElement('span');
@@ -4235,7 +4623,10 @@
   function openStudyWorkbench(bookIdOverride, modeOverride, selectedWordsOverride) {
     stopEarPlayback(true);
     studyState.bookId = bookIdOverride || prefs.activeBookId || 'my-favorites';
-    studyState.chapter = studyState.bookId === prefs.activeBookId ? bookChapter : 'all';
+    const isSameActive = studyState.bookId === prefs.activeBookId;
+    studyState.chapter = isSameActive ? bookChapter : 'all';
+    studyState.cefr = isSameActive ? bookCefr : 'all';
+    studyState.feature = isSameActive ? bookFeature : 'all';
     if (modeOverride) {
       studyState.mode = modeOverride;
     }
@@ -4438,6 +4829,22 @@
     const btn = e.target.closest('.seg-btn');
     if (!btn || !btn.dataset.bfilter) return;
     bookFilter = btn.dataset.bfilter;
+    bookPage = 1;
+    renderActiveBookView();
+  });
+
+  examCefrTabs?.addEventListener('click', (e) => {
+    const btn = e.target.closest('.seg-btn');
+    if (!btn || !btn.dataset.cefr) return;
+    bookCefr = btn.dataset.cefr;
+    bookPage = 1;
+    renderActiveBookView();
+  });
+
+  examFeatureTabs?.addEventListener('click', (e) => {
+    const btn = e.target.closest('.seg-btn');
+    if (!btn || !btn.dataset.feature) return;
+    bookFeature = btn.dataset.feature;
     bookPage = 1;
     renderActiveBookView();
   });

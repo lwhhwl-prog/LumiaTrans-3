@@ -990,8 +990,14 @@ export const EarTrainingPlayer: React.FC<EarTrainingPlayerProps> = ({
         if (seq !== playSeqRef.current) return false;
 
         if (bytes && bytes.byteLength > 0) {
+          const isWav =
+            bytes.byteLength >= 4 &&
+            bytes[0] === 0x52 &&
+            bytes[1] === 0x49 &&
+            bytes[2] === 0x46 &&
+            bytes[3] === 0x46;
           const blob = new Blob([bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer], {
-            type: 'audio/mpeg',
+            type: isWav ? 'audio/wav' : 'audio/mpeg',
           });
           const objectUrl = URL.createObjectURL(blob);
           activeObjectUrlRef.current = objectUrl;

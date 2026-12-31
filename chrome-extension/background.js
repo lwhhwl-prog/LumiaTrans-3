@@ -648,7 +648,7 @@ async function captureActiveTabToReader(explicitTab) {
       /<img\b([^>]*?)\bsrc=["']data:image\/[^"']+["']([^>]*?)>/gi,
       (m, pre, post) => {
         const orig = /data-original-src=["']([^"']+)["']/i.exec(m);
-        return orig ? `<img${pre}src="${orig[1]}"${post}>` : m;
+        return orig ? `<img${pre}src="${orig[1]}"${post}>` : `<img${pre}src=""${post}>`;
       }
     );
     await chrome.storage.local.set({
@@ -777,12 +777,15 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true;
   }
 
-  if (message?.type === 'LUMINA_OFFSCREEN_ENDED') {
+  if (message?.type === 'LUMINA_OFFSCREEN_ENDED' || message?.type === 'LUMINA_OFFSCREEN_ERROR') {
     if (typeof message.tabId === 'number') {
       chrome.tabs
         .sendMessage(message.tabId, {
           type: 'LUMINA_OFFSCREEN_AUDIO_ENDED',
-          playbackId: message.playbackId
+          playbackId: message.playbackId,
+          ...(message.type === 'LUMINA_OFFSCREEN_ERROR'
+            ? { error: message.error || '音频播放失败' }
+            : {})
         })
         .catch(() => {});
     }

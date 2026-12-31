@@ -386,6 +386,17 @@
     return /^[A-Za-z]+(?:-[A-Za-z]+)?$/.test(cleaned) ? cleaned : '';
   }
 
+  function extractLookupEnglishPhrase(raw) {
+    const single = extractLookupEnglishWord(raw);
+    if (single) return single;
+    const cleaned = String(raw || '')
+      .trim()
+      .replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, '')
+      .replace(/\s+/g, ' ');
+    if (!cleaned || cleaned.length < 3 || cleaned.length > 48) return '';
+    return /^[A-Za-z]+(?:-[A-Za-z]+)?(?:\s+[A-Za-z]+(?:-[A-Za-z]+)?){1,3}$/.test(cleaned) ? cleaned : '';
+  }
+
   function extractTranslatedEnglishWord(raw) {
     const direct = extractLookupEnglishWord(raw);
     if (direct) return direct;
@@ -1443,6 +1454,68 @@
 
     .lumina-dict-en {
       font-size: 0.92em;
+      color: var(--text-muted);
+    }
+
+    .lumina-exam-sense-box {
+      margin-top: 4px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(217, 119, 6, 0.08);
+      border: 1px solid rgba(217, 119, 6, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    :host([data-theme="dark"]) .lumina-exam-sense-box {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.28);
+    }
+
+    .lumina-exam-sense-title {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #b45309;
+    }
+
+    :host([data-theme="dark"]) .lumina-exam-sense-title {
+      color: #fbbf24;
+    }
+
+    .lumina-exam-sense-item {
+      font-size: 11.5px;
+      line-height: 1.48;
+      color: var(--text-primary);
+    }
+
+    .lumina-exam-sense-ex {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .lumina-usage-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 6px;
+      margin-top: 3px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .lumina-usage-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .lumina-usage-note {
+      margin-top: 3px;
+      font-size: 11.5px;
+      line-height: 1.5;
       color: var(--text-muted);
     }
 
@@ -2585,8 +2658,20 @@
   }
 
   function applyTheme() {
+    const dark = isDarkMode();
+    if (document.documentElement) {
+      document.documentElement.classList.toggle('lumina-theme-dark', settings.theme === 'dark');
+      document.documentElement.classList.toggle('lumina-theme-light', settings.theme === 'light');
+    }
+    if (docBannerHost?.shadowRoot) {
+      const wrap = docBannerHost.shadowRoot.querySelector('.wrap');
+      if (wrap) {
+        wrap.classList.toggle('lumina-dark', dark);
+        wrap.classList.toggle('lumina-light', !dark);
+      }
+    }
     if (!rootEl) return;
-    rootEl.classList.toggle('dark', isDarkMode());
+    rootEl.classList.toggle('dark', dark);
     const fs = Math.min(20, Math.max(12, Math.round(Number(settings.popoverFontSize) || 14)));
     rootEl.style.setProperty('--lumina-fs', `${fs}px`);
     updateTtsHint();
@@ -3432,7 +3517,7 @@
   function renderWordEtymologySection(animateOpen = false) {
     if (!etymBoxEl) return;
     const word = currentWordInsights.word;
-    if (!word) {
+    if (!word || /\s/.test(word)) {
       etymBoxEl.textContent = '';
       etymBoxEl.classList.remove('visible');
       return;
@@ -3582,6 +3667,7 @@
       } else {
         const metaParts = [];
         if (di.matchedViaLemma && di.canonicalWord) metaParts.push(`原形 ${di.canonicalWord}`);
+        if (di.cefr) metaParts.push(`CEFR ${String(di.cefr).toUpperCase()}`);
         if (di.pos) metaParts.push(di.pos);
         if (di.tag) metaParts.push(String(di.tag).toUpperCase().split(/\s+/).slice(0, 4).join(' / '));
         if (metaParts.length > 0) {
@@ -3622,6 +3708,96 @@
           enRow.textContent = line;
           dictInfoEl.appendChild(enRow);
         });
+
+        const examSenses = Array.isArray(di.examSenses) ? di.examSenses.filter((s) => s && s.meaning) : [];
+        if (examSenses.length > 0) {
+          const box = document.createElement('div');
+          box.className = 'lumina-exam-sense-box';
+          const titleEl = document.createElement('div');
+          titleEl.className = 'lumina-exam-sense-title';
+          titleEl.textContent = '熟词僻义';
+          box.appendChild(titleEl);
+          examSenses.slice(0, 2).forEach((sense) => {
+            const item = document.createElement('div');
+            item.className = 'lumina-exam-sense-item';
+            item.textContent = [sense.pos, sense.meaning].filter(Boolean).join(' ');
+            box.appendChild(item);
+            if (sense.en) {
+              const exEl = document.createElement('div');
+              exEl.className = 'lumina-exam-sense-ex';
+              exEl.textContent = sense.zh ? `${sense.en} — ${sense.zh}` : sense.en;
+              box.appendChild(exEl);
+            }
+          });
+          dictInfoEl.appendChild(box);
+        }
+
+        const collocations = Array.isArray(di.collocations) ? di.collocations.filter((c) => c && c.phrase) : [];
+        if (collocations.length > 0) {
+          const colRow = document.createElement('div');
+          colRow.className = 'lumina-usage-row';
+          const lbl = document.createElement('span');
+          lbl.className = 'lumina-usage-label';
+          lbl.textContent = '搭配';
+          colRow.appendChild(lbl);
+          collocations.slice(0, 3).forEach((col) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'lumina-cognate-btn';
+            btn.title = `点击朗读搭配 ${col.phrase}`;
+            btn.appendChild(document.createTextNode(col.phrase));
+            if (col.zh) {
+              const g = document.createElement('span');
+              g.className = 'lumina-cognate-gloss';
+              g.textContent = col.zh;
+              btn.appendChild(g);
+            }
+            btn.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              const enAccent = settings.tts?.englishAccent === 'en-GB' ? 'en-GB' : 'en-US';
+              speakAccentWord(col.phrase, enAccent, btn, 'collocation');
+            });
+            colRow.appendChild(btn);
+          });
+          dictInfoEl.appendChild(colRow);
+        }
+
+        const confusables = Array.isArray(di.confusables) ? di.confusables.filter((c) => c && c.word) : [];
+        if (confusables.length > 0) {
+          const confRow = document.createElement('div');
+          confRow.className = 'lumina-usage-row';
+          const lbl = document.createElement('span');
+          lbl.className = 'lumina-usage-label';
+          lbl.textContent = '辨析';
+          confRow.appendChild(lbl);
+          confusables.slice(0, 2).forEach((item) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'lumina-cognate-btn';
+            btn.title = `点击查词 ${item.word}`;
+            btn.appendChild(document.createTextNode(item.word));
+            if (item.diff) {
+              const g = document.createElement('span');
+              g.className = 'lumina-cognate-gloss';
+              g.textContent = item.diff;
+              btn.appendChild(g);
+            }
+            btn.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              jumpToCognateWord(item.word);
+            });
+            confRow.appendChild(btn);
+          });
+          dictInfoEl.appendChild(confRow);
+        }
+
+        if (di.usageNote) {
+          const noteEl = document.createElement('div');
+          noteEl.className = 'lumina-usage-note';
+          noteEl.textContent = `用法：${di.usageNote}`;
+          dictInfoEl.appendChild(noteEl);
+        }
+
         dictInfoEl.classList.add('visible');
       }
     }
@@ -3700,12 +3876,13 @@
   }
 
   function fetchWordInsightsForCard(word, forceEtymology = false, fromTarget = false) {
-    const clean = extractLookupEnglishWord(word);
+    const clean = extractLookupEnglishPhrase(word);
     if (!clean) {
       clearWordInsights();
       return;
     }
-    const wantEtymology = forceEtymology || etymologyExpanded;
+    const isMultiWord = /\s/.test(clean);
+    const wantEtymology = !isMultiWord && (forceEtymology || etymologyExpanded);
     if (
       currentWordInsights.word.toLowerCase() === clean.toLowerCase() &&
       (!wantEtymology || currentWordInsights.etymology)
@@ -3989,7 +4166,7 @@
     showLoadingSkeleton();
     stopAudio();
 
-    const lookupWord = extractLookupEnglishWord(text);
+    const lookupWord = extractLookupEnglishPhrase(text);
     if (lookupWord) {
       fetchWordInsightsForCard(lookupWord, false, false);
     } else {
@@ -4830,6 +5007,9 @@
       if (activeOffscreenPlaybackId && message.playbackId === activeOffscreenPlaybackId) {
         activeOffscreenPlaybackId = null;
         stopAudio();
+        if (message.error) {
+          console.warn('[Lumina Audio]', message.error);
+        }
       }
     }
     if (message?.type === 'LUMINA_TOGGLE_FULLPAGE_TRANSLATE') {
@@ -4912,12 +5092,20 @@
       html.lumina-fp-hidden .lumina-fp-trans {
         display: none !important;
       }
+      html.lumina-theme-dark .lumina-fp-trans {
+        color: rgba(226, 232, 240, 0.84);
+        background: rgba(56, 189, 248, 0.11);
+      }
+      html.lumina-theme-dark .lumina-fp-trans[data-state="error"] {
+        color: rgba(252, 165, 165, 0.9);
+        background: rgba(239, 68, 68, 0.14);
+      }
       @media (prefers-color-scheme: dark) {
-        .lumina-fp-trans {
+        html:not(.lumina-theme-light) .lumina-fp-trans {
           color: rgba(226, 232, 240, 0.84);
           background: rgba(56, 189, 248, 0.11);
         }
-        .lumina-fp-trans[data-state="error"] {
+        html:not(.lumina-theme-light) .lumina-fp-trans[data-state="error"] {
           color: rgba(252, 165, 165, 0.9);
           background: rgba(239, 68, 68, 0.14);
         }
@@ -5505,8 +5693,13 @@
         font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
         color: #0f172a; font-size: 12.5px; font-weight: 600;
       }
+      .wrap.lumina-dark {
+        background: linear-gradient(155deg, rgba(30,37,52,0.88), rgba(18,23,34,0.82));
+        border-color: rgba(255,255,255,0.18); color: #f8fafc;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 16px 36px -10px rgba(0,0,0,0.7);
+      }
       @media (prefers-color-scheme: dark) {
-        .wrap {
+        .wrap:not(.lumina-light) {
           background: linear-gradient(155deg, rgba(30,37,52,0.88), rgba(18,23,34,0.82));
           border-color: rgba(255,255,255,0.18); color: #f8fafc;
           box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 16px 36px -10px rgba(0,0,0,0.7);
@@ -5517,7 +5710,8 @@
         cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 2px 4px;
       }
       .launch:hover { color: #0071e3; }
-      @media (prefers-color-scheme: dark) { .launch:hover { color: #4ea5ff; } }
+      .wrap.lumina-dark .launch:hover { color: #4ea5ff; }
+      @media (prefers-color-scheme: dark) { .wrap:not(.lumina-light) .launch:hover { color: #4ea5ff; } }
       .close {
         width: 22px; height: 22px; border-radius: 8px; justify-content: center;
         opacity: 0.55; font-size: 13px;
@@ -5525,7 +5719,7 @@
       .close:hover { opacity: 1; background: rgba(128,128,128,0.16); }
     `;
     const wrap = document.createElement('div');
-    wrap.className = 'wrap';
+    wrap.className = `wrap ${isDarkMode() ? 'lumina-dark' : 'lumina-light'}`;
 
     const launchBtn = document.createElement('button');
     launchBtn.className = 'launch';

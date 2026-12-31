@@ -44,14 +44,61 @@ export function isPrivateOrReservedIp(ip: string): boolean {
   }
 
   if (net.isIPv6(cleaned)) {
-    if (cleaned === '::' || cleaned === '::1') return true;
-    if (cleaned.startsWith('fc') || cleaned.startsWith('fd')) return true; // unique local
-    if (cleaned.startsWith('fe8') || cleaned.startsWith('fe9') || cleaned.startsWith('fea') || cleaned.startsWith('feb')) {
-      return true; // link-local
+    const zoneStripped = cleaned.split('%')[0];
+    // Handle dotted-quad IPv4 tail inside IPv6 (e.g. ::ffff:127.0.0.1 or 0:0:0:0:0:ffff:127.0.0.1)
+    let normalizedV6 = zoneStripped;
+    const dottedMatch = normalizedV6.match(/^(.*):(\d+\.\d+\.\d+\.\d+)$/);
+    if (dottedMatch && net.isIPv4(dottedMatch[2])) {
+      const octets = dottedMatch[2].split('.').map(Number);
+      const hi = ((octets[0] << 8) | octets[1]).toString(16);
+      const lo = ((octets[2] << 8) | octets[3]).toString(16);
+      normalizedV6 = `${dottedMatch[1]}:${hi}:${lo}`;
     }
-    // IPv4-mapped IPv6 ::ffff:127.0.0.1
-    const v4Mapped = cleaned.match(/^::ffff:(\d+\.\d+\.\d+\.\d+)$/i);
-    if (v4Mapped) return isPrivateOrReservedIp(v4Mapped[1]);
+
+    // Expand :: shorthand into 8 full 16-bit hextets
+    const sides = normalizedV6.split('::');
+    if (sides.length > 2) return true;
+    let groups: number[];
+    if (sides.length === 2) {
+      const left = sides[0] ? sides[0].split(':') : [];
+      const right = sides[1] ? sides[1].split(':') : [];
+      const missing = 8 - (left.length + right.length);
+      if (missing < 0) return true;
+      groups = [...left, ...Array(missing).fill('0'), ...right].map((g) => parseInt(g || '0', 16));
+    } else {
+      const parts = normalizedV6.split(':');
+      if (parts.length !== 8) return true;
+      groups = parts.map((g) => parseInt(g || '0', 16));
+    }
+    if (groups.length !== 8 || groups.some((n) => !Number.isFinite(n) || n < 0 || n > 0xffff)) {
+      return true;
+    }
+
+    const allZeroPrefix6 = groups.slice(0, 6).every((g) => g === 0);
+    // Unspecified (::) and loopback (::1)
+    if (allZeroPrefix6 && groups[6] === 0 && (groups[7] === 0 || groups[7] === 1)) return true;
+    // IPv4-mapped (::ffff:0:0/96) and IPv4-compatible (::/96)
+    const allZeroPrefix5 = groups.slice(0, 5).every((g) => g === 0);
+    if (allZeroPrefix5 && (groups[5] === 0xffff || groups[5] === 0)) {
+      const a = (groups[6] >> 8) & 0xff;
+      const b = groups[6] & 0xff;
+      const c = (groups[7] >> 8) & 0xff;
+      const d = groups[7] & 0xff;
+      return isPrivateOrReservedIp(`${a}.${b}.${c}.${d}`);
+    }
+    // Unique local fc00::/7, link-local fe80::/10, multicast ff00::/8
+    const first = groups[0];
+    if ((first & 0xfe00) === 0xfc00) return true;
+    if ((first & 0xffc0) === 0xfe80) return true;
+    if ((first & 0xff00) === 0xff00) return true;
+    // 6to4 (2002::/16) embedding private IPv4
+    if (first === 0x2002) {
+      const a = (groups[1] >> 8) & 0xff;
+      const b = groups[1] & 0xff;
+      const c = (groups[2] >> 8) & 0xff;
+      const d = groups[2] & 0xff;
+      if (isPrivateOrReservedIp(`${a}.${b}.${c}.${d}`)) return true;
+    }
     return false;
   }
 
@@ -129,12 +176,12 @@ function decodeHtmlBuffer(rawBytes: Uint8Array, contentType: string): string {
 async function readResponseWithCap(resp: Response, maxBytes: number, contentType: string): Promise<string> {
   const contentLength = Number(resp.headers.get('content-length') || 0);
   if (contentLength > maxBytes) {
-    throw new Error('目标网页体积过大（超过 8 MB），请改用本地导出 HTML/TXT 导入。');
+    throw Object.assign(new Error('目标网页体积过大（超过 8 MB），请改用本地导出 HTML/TXT 导入。'), { statusCode: 413 });
   }
   if (!resp.body) {
     const buf = new Uint8Array(await resp.arrayBuffer());
     if (buf.byteLength > maxBytes) {
-      throw new Error('目标网页体积过大（超过 8 MB）。');
+      throw Object.assign(new Error('目标网页体积过大（超过 8 MB）。'), { statusCode: 413 });
     }
     return decodeHtmlBuffer(buf, contentType);
   }
@@ -150,7 +197,7 @@ async function readResponseWithCap(resp: Response, maxBytes: number, contentType
         total += value.byteLength;
         if (total > maxBytes) {
           await reader.cancel().catch(() => {});
-          throw new Error('目标网页体积过大（超过 8 MB），已中止读取。');
+          throw Object.assign(new Error('目标网页体积过大（超过 8 MB），已中止读取。'), { statusCode: 413 });
         }
         chunks.push(value);
       }

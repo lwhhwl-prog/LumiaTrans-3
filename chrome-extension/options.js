@@ -1269,7 +1269,10 @@ function collectForm() {
     popoverFontSize: Math.min(20, Math.max(12, Math.round(Number($('popoverFontSize')?.value) || 14))),
     deepseekThinking: $('deepseekThinking').value || 'disabled',
     qwenThinking: $('qwenThinking').value || 'disabled',
-    customOpenAiTemperature: Math.min(1.5, Math.max(0, Number($('customOpenAiTemperature')?.value ?? 0.2))),
+    customOpenAiTemperature: (() => {
+      const n = Number($('customOpenAiTemperature')?.value ?? 0.2);
+      return Number.isFinite(n) ? Math.min(2, Math.max(0, n)) : 0.2;
+    })(),
     customOpenAiThinking: $('customOpenAiThinking')?.value || 'disabled',
     endpoints: {
       gemini: $('geminiEndpoint').value.trim() || 'https://generativelanguage.googleapis.com/v1beta',
@@ -1722,7 +1725,7 @@ $('clearOverlayBtn')?.addEventListener('click', () => {
   if (!overlayClearArmed) {
     overlayClearArmed = true;
     if (btn) btn.textContent = '确认清空';
-    setOverlayStatus('再次点击「确认清空」将删除全部扩展词条，原始 38,626 权威词库不受影响（4 秒后自动取消）。', 'err');
+    setOverlayStatus('再次点击「确认清空」将删除全部扩展词条，原始 39,005 权威词库不受影响（4 秒后自动取消）。', 'err');
     overlayClearTimer = setTimeout(() => {
       resetOverlayClearConfirm();
       setOverlayStatus('已取消清空操作。', 'idle');
@@ -2054,7 +2057,7 @@ function runTtsTest(langKey) {
     $(btnId).textContent = `停止${labelText}`;
     ttsTestStatusEl.className = 'test-msg';
     ttsTestStatusEl.textContent = isEdgeTts
-      ? `正在请求微软神经语音（免 Key · ${edgeVoice.replace(/^(en-US|zh-CN|en-GB)-|MultilingualNeural$|Neural$/g, '')} · ${labelText}）…`
+      ? `正在请求微软神经语音（免 Key · ${edgeVoice.replace(/^(en-US|zh-CN|en-GB|ja-JP|ko-KR|fr-FR|de-DE|es-ES)-|MultilingualNeural$|Neural$/g, '')} · ${labelText}）…`
       : isGoogleFree
         ? `正在请求 Google 免费云端语音（免 Key · ${labelText}）…`
         : isBaiduFree

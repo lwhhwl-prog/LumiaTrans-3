@@ -79,7 +79,21 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
       activeTabId = typeof tabId === 'number' ? tabId : null;
 
       audio.onended = () => cleanupAudio(true);
-      audio.onerror = () => cleanupAudio(true);
+      audio.onerror = () => {
+        const errId = activePlaybackId;
+        const errTab = activeTabId;
+        cleanupAudio(false);
+        if (errId) {
+          chrome.runtime
+            .sendMessage({
+              type: 'LUMINA_OFFSCREEN_ERROR',
+              playbackId: errId,
+              tabId: errTab,
+              error: 'Offscreen 音频解码或播放失败'
+            })
+            .catch(() => {});
+        }
+      };
 
       audio
         .play()

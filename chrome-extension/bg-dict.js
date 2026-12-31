@@ -9,6 +9,18 @@ function normalizeLookupEnglishWord(raw) {
   return cleaned;
 }
 
+function normalizeLookupEnglishPhrase(raw) {
+  const single = normalizeLookupEnglishWord(raw);
+  if (single) return single;
+  const cleaned = String(raw || '')
+    .trim()
+    .replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, '')
+    .replace(/\s+/g, ' ');
+  if (!cleaned || cleaned.length < 3 || cleaned.length > 48) return '';
+  if (!/^[A-Za-z]+(?:-[A-Za-z]+)?(?:\s+[A-Za-z]+(?:-[A-Za-z]+)?){1,3}$/.test(cleaned)) return '';
+  return cleaned;
+}
+
 function formatIpaSlashes(raw) {
   const s = String(raw || '').trim().replace(/^\/+|\/+$/g, '').trim();
   return s ? `/${s}/` : '';
@@ -347,18 +359,27 @@ function sanitizeEtymologyPayload(raw, word, source) {
   return { parts, mnemonic, cognates, source };
 }
 
-const EXTENSION_LLM_PRIORITY = ['deepseek', 'gemini', 'qwen'];
+const EXTENSION_LLM_PRIORITY = ['deepseek', 'gemini', 'qwen', 'custom-openai'];
+
+function isExtensionLlmConfigured(settings, provider) {
+  const keys = settings?.apiKeys || {};
+  if (String(keys[provider] || '').trim()) return true;
+  if (provider === 'custom-openai') {
+    const ep = String(settings?.endpoints?.['custom-openai'] || '').trim();
+    return /^http:\/\/(localhost|127\.0\.0\.1|\[::1\])(?::\d+)?(?:\/|$)/i.test(ep);
+  }
+  return false;
+}
 
 function pickAvailableExtensionLlm(settings, preferredProvider) {
-  const keys = settings?.apiKeys || {};
   if (
     EXTENSION_LLM_PRIORITY.includes(preferredProvider) &&
-    String(keys[preferredProvider] || '').trim()
+    isExtensionLlmConfigured(settings, preferredProvider)
   ) {
     return preferredProvider;
   }
   for (const candidate of EXTENSION_LLM_PRIORITY) {
-    if (String(keys[candidate] || '').trim()) {
+    if (isExtensionLlmConfigured(settings, candidate)) {
       return candidate;
     }
   }
@@ -429,6 +450,10 @@ function decodeOfflineDictRow(word, row, inBooks) {
   if (!Array.isArray(row)) return null;
   const rawPh = String(row[0] || '').trim();
   const phonetic = rawPh ? `/${rawPh.replace(/^\/+|\/+$/g, '')}/` : '';
+  const rawUk = String(row[14] || '').trim();
+  const rawUs = String(row[15] || '').trim();
+  const phoneticUk = rawUk ? `/${rawUk.replace(/^\/+|\/+$/g, '')}/` : phonetic;
+  const phoneticUs = rawUs ? `/${rawUs.replace(/^\/+|\/+$/g, '')}/` : phonetic;
   const translation = String(row[1] || '');
   const definition = String(row[2] || '');
   const pos = String(row[3] || '');
@@ -451,9 +476,43 @@ function decodeOfflineDictRow(word, row, inBooks) {
     : Array.isArray(row[13])
       ? row[13].map((e) => (Array.isArray(e) ? { en: String(e[0] || ''), zh: String(e[1] || '') } : e))
       : [];
+  const cefr = String(row[16] || '').trim().toUpperCase();
+  const collocations = dbCore?.normalizeCompactCollocations
+    ? dbCore.normalizeCompactCollocations(row[17])
+    : Array.isArray(row[17])
+      ? row[17]
+          .map((c) => (Array.isArray(c) ? { phrase: String(c[0] || '').trim(), zh: String(c[1] || '').trim() } : c))
+          .filter((c) => c && c.phrase)
+      : [];
+  const examSenses = dbCore?.normalizeCompactExamSenses
+    ? dbCore.normalizeCompactExamSenses(row[18])
+    : Array.isArray(row[18])
+      ? row[18]
+          .map((s) =>
+            Array.isArray(s)
+              ? { pos: String(s[0] || '').trim(), meaning: String(s[1] || '').trim(), en: String(s[2] || '').trim(), zh: String(s[3] || '').trim() }
+              : s
+          )
+          .filter((s) => s && s.meaning)
+      : [];
+  const confusables = dbCore?.normalizeCompactConfusables
+    ? dbCore.normalizeCompactConfusables(row[19])
+    : Array.isArray(row[19])
+      ? row[19]
+          .map((c) => (Array.isArray(c) ? { word: String(c[0] || '').trim(), diff: String(c[1] || '').trim() } : c))
+          .filter((c) => c && c.word)
+      : [];
+  const usageNote = String(row[20] || '').trim();
   return {
     word,
-    phonetic,
+    phonetic: phoneticUs || phonetic,
+    phoneticUs,
+    phoneticUk,
+    cefr,
+    collocations,
+    examSenses,
+    confusables,
+    usageNote,
     translation,
     definition,
     pos,
@@ -611,7 +670,7 @@ async function lookupWordBooksFromIdb(canonicalWord) {
       const itemsStore = tx.objectStore('wordbook_items');
       const metaStore = tx.objectStore('wordbooks_meta');
       const rows = await new Promise((resolve) => {
-        const req = itemsStore.index('by_word').getAll(canonicalWord);
+        const req = itemsStore.index('by_word').getAll(key);
         req.onsuccess = () => resolve(req.result || []);
         req.onerror = () => resolve([]);
       });
@@ -807,7 +866,13 @@ async function lookupOfflineEcdictWord(rawWord, options = {}) {
         record: {
           word: hit.canonicalWord,
           phonetic: hit.entry.p_us ? formatIpaSlashes(hit.entry.p_us) : '',
+          phoneticUs: hit.entry.p_us ? formatIpaSlashes(hit.entry.p_us) : '',
           phoneticUk: hit.entry.p_uk ? formatIpaSlashes(hit.entry.p_uk) : '',
+          cefr: hit.entry.cefr || '',
+          collocations: Array.isArray(hit.entry.collocations) ? hit.entry.collocations : [],
+          examSenses: Array.isArray(hit.entry.examSenses) ? hit.entry.examSenses : [],
+          confusables: Array.isArray(hit.entry.confusables) ? hit.entry.confusables : [],
+          usageNote: hit.entry.usageNote || '',
           translation: hit.entry.t || '',
           definition: hit.entry.d || '',
           pos: hit.entry.pos || '',
@@ -879,12 +944,13 @@ function buildOfflineFallbackExample(word, posStr, transStr) {
 }
 
 async function handleWordInsights(payload = {}) {
-  const word = normalizeLookupEnglishWord(payload.word || '');
+  const word = normalizeLookupEnglishPhrase(payload.word || '');
   if (!word) {
     return { word: '', phoneticUs: '', phoneticUk: '', etymology: null, cached: false };
   }
   const settings = await getSettings();
-  const includeEtymology = payload.includeEtymology !== false;
+  const isMultiWordPhrase = /\s/.test(word);
+  const includeEtymology = !isMultiWordPhrase && payload.includeEtymology !== false;
   const preferredProvider = payload.provider || settings.provider || 'deepseek';
 
   const offlineHit = await lookupOfflineEcdictWord(word, {
@@ -893,23 +959,29 @@ async function handleWordInsights(payload = {}) {
   const offlineRec = offlineHit?.record || null;
   const canonicalWord = offlineHit?.canonicalWord || word;
 
+  if (isMultiWordPhrase && !offlineRec) {
+    return { word: '', phoneticUs: '', phoneticUk: '', etymology: null, cached: false };
+  }
+
   const hasOfflineExample = Boolean(offlineRec?.examples?.[0]?.en);
+  const offlineUs = offlineRec?.phoneticUs || offlineRec?.phonetic || '';
+  const offlineUk = offlineRec?.phoneticUk || offlineRec?.phonetic || '';
   const phoneticsPromise =
-    offlineRec?.phonetic && hasOfflineExample
+    (offlineUs && hasOfflineExample) || isMultiWordPhrase
       ? Promise.resolve({
-          phoneticUs: offlineRec.phonetic,
-          phoneticUk: offlineRec.phoneticUk || offlineRec.phonetic,
-          quickTranslation: offlineRec.translation.split('\n')[0] || '',
-          fullTranslation: offlineRec.translation || '',
-          enDefinition: offlineRec.definition || '',
-          posSummary: offlineRec.pos || '',
-          exampleSentence: offlineRec.examples[0].en || '',
-          exampleSentenceZh: offlineRec.examples[0].zh || '',
+          phoneticUs: offlineUs,
+          phoneticUk: offlineUk,
+          quickTranslation: offlineRec?.translation?.split('\n')[0] || '',
+          fullTranslation: offlineRec?.translation || '',
+          enDefinition: offlineRec?.definition || '',
+          posSummary: offlineRec?.pos || '',
+          exampleSentence: offlineRec?.examples?.[0]?.en || '',
+          exampleSentenceZh: offlineRec?.examples?.[0]?.zh || '',
           fromYoudao: false
         })
       : fetchDualPhonetics(canonicalWord).then((remote) => ({
-          phoneticUs: remote.phoneticUs || offlineRec?.phonetic || '',
-          phoneticUk: remote.phoneticUk || offlineRec?.phoneticUk || offlineRec?.phonetic || '',
+          phoneticUs: remote.phoneticUs || offlineUs,
+          phoneticUk: remote.phoneticUk || offlineUk,
           quickTranslation: offlineRec?.translation?.split('\n')[0] || remote.quickTranslation || '',
           fullTranslation: offlineRec?.translation || remote.fullTranslation || remote.quickTranslation || '',
           enDefinition: offlineRec?.definition || remote.enDefinition || '',
@@ -928,7 +1000,7 @@ async function handleWordInsights(payload = {}) {
 
   const key = canonicalWord.toLowerCase();
   let bundledEtym = null;
-  if (offlineRec && (offlineRec.etymologySummary || offlineRec.etymologyMnemonic)) {
+  if (!isMultiWordPhrase && offlineRec && (offlineRec.etymologySummary || offlineRec.etymologyMnemonic)) {
     const fallbackMorph = analyzeOfflineEtymology(canonicalWord);
     const parsedParts = offlineRec.etymologySummary
       ? offlineRec.etymologySummary
@@ -949,7 +1021,7 @@ async function handleWordInsights(payload = {}) {
       source: 'offline'
     };
   }
-  const cachedEtym = wordEtymologyCache.get(key) || bundledEtym || null;
+  const cachedEtym = isMultiWordPhrase ? null : (wordEtymologyCache.get(key) || bundledEtym || null);
   const etymologyPromise = includeEtymology
     ? cachedEtym
       ? Promise.resolve(cachedEtym)
@@ -1008,6 +1080,11 @@ async function handleWordInsights(payload = {}) {
         definition: offlineRec.definition || phonetics.enDefinition || '',
         pos: offlineRec.pos || phonetics.posSummary || '',
         tag: offlineRec.tag,
+        cefr: offlineRec.cefr || '',
+        collocations: offlineRec.collocations || [],
+        examSenses: offlineRec.examSenses || [],
+        confusables: offlineRec.confusables || [],
+        usageNote: offlineRec.usageNote || '',
         collins: offlineRec.collins,
         oxford: offlineRec.oxford,
         bnc: offlineRec.bnc,
@@ -1024,6 +1101,11 @@ async function handleWordInsights(payload = {}) {
           definition: phonetics.enDefinition || '',
           pos: phonetics.posSummary || '',
           tag: '',
+          cefr: '',
+          collocations: [],
+          examSenses: [],
+          confusables: [],
+          usageNote: '',
           collins: 0,
           oxford: 0,
           bnc: 0,
@@ -1035,8 +1117,13 @@ async function handleWordInsights(payload = {}) {
 
   return {
     word: canonicalWord,
-    phoneticUs: phonetics.phoneticUs || offlineRec?.phonetic || '',
-    phoneticUk: phonetics.phoneticUk || offlineRec?.phonetic || '',
+    phoneticUs: phonetics.phoneticUs || offlineUs,
+    phoneticUk: phonetics.phoneticUk || offlineUk,
+    cefr: offlineRec?.cefr || '',
+    collocations: offlineRec?.collocations || [],
+    examSenses: offlineRec?.examSenses || [],
+    confusables: offlineRec?.confusables || [],
+    usageNote: offlineRec?.usageNote || '',
     quickTranslation: phonetics.quickTranslation || offlineRec?.translation?.split('\n')[0] || '',
     exampleSentence: finalExampleEn,
     exampleSentenceZh: finalExampleZh,
@@ -1088,11 +1175,25 @@ async function handleExplain(payload = {}) {
           ? analyzeOfflineEtymology(lookupWord)
           : (lookupWord ? wordEtymologyCache.get(lookupWord.toLowerCase()) || null : null);
 
+      const offlineEnrichWord =
+        normalizeLookupEnglishPhrase(selectedText) ||
+        lookupWord ||
+        normalizeLookupEnglishPhrase(freeRes.alignedSpan || freeRes.speakText || '');
+      const offlineDictHit = offlineEnrichWord
+        ? await lookupOfflineEcdictWord(offlineEnrichWord, { includeOverlay: settings.dictOverlayWriteback === true })
+        : null;
+      const offlineRec = offlineDictHit?.record || null;
+
       const enriched = {
         ...freeRes,
-        phoneticUs: phonetics.phoneticUs || freeRes.phonetic || '',
-        phoneticUk: phonetics.phoneticUk || '',
-        phonetic: freeRes.phonetic || phonetics.phoneticUs || phonetics.phoneticUk || '',
+        phoneticUs: phonetics.phoneticUs || offlineRec?.phoneticUs || freeRes.phonetic || '',
+        phoneticUk: phonetics.phoneticUk || offlineRec?.phoneticUk || '',
+        phonetic: freeRes.phonetic || phonetics.phoneticUs || offlineRec?.phoneticUs || phonetics.phoneticUk || '',
+        cefr: offlineRec?.cefr || '',
+        collocations: offlineRec?.collocations || [],
+        examSenses: offlineRec?.examSenses || [],
+        confusables: offlineRec?.confusables || [],
+        usageNote: offlineRec?.usageNote || '',
         etymology
       };
       explainCache.set(cacheKey, enriched);
@@ -1185,13 +1286,28 @@ async function handleExplain(payload = {}) {
       }
     }
 
+    const offlinePhraseKey =
+      normalizeLookupEnglishPhrase(selectedText) ||
+      lookupWord ||
+      normalizeLookupEnglishPhrase(alignedSpan) ||
+      normalizeLookupEnglishPhrase(speakText);
+    const offlineLlmHit = offlinePhraseKey
+      ? await lookupOfflineEcdictWord(offlinePhraseKey, { includeOverlay: settings.dictOverlayWriteback === true })
+      : null;
+    const offlineLlmRec = offlineLlmHit?.record || null;
+
     const llmPhonetic = typeof parsed.phonetic === 'string' ? parsed.phonetic.trim() : '';
     const result = {
       word: typeof parsed.word === 'string' && parsed.word.trim() ? parsed.word.trim() : selectedText,
       alignedSpan,
-      phonetic: llmPhonetic || phonetics.phoneticUs || phonetics.phoneticUk || '',
-      phoneticUs: phonetics.phoneticUs || '',
-      phoneticUk: phonetics.phoneticUk || '',
+      phonetic: llmPhonetic || phonetics.phoneticUs || offlineLlmRec?.phoneticUs || phonetics.phoneticUk || '',
+      phoneticUs: phonetics.phoneticUs || offlineLlmRec?.phoneticUs || '',
+      phoneticUk: phonetics.phoneticUk || offlineLlmRec?.phoneticUk || '',
+      cefr: offlineLlmRec?.cefr || '',
+      collocations: offlineLlmRec?.collocations || [],
+      examSenses: offlineLlmRec?.examSenses || [],
+      confusables: offlineLlmRec?.confusables || [],
+      usageNote: offlineLlmRec?.usageNote || '',
       etymology,
       partOfSpeech: typeof parsed.partOfSpeech === 'string' ? parsed.partOfSpeech.trim() : '',
       contextualMeaning:

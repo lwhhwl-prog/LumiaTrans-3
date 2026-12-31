@@ -250,7 +250,12 @@ export function useTtsPlayer({ config, capabilities }: UseTtsPlayerOptions) {
                 bilingualMix: true,
               }).map((seg) => ({
                 ...seg,
-                lang: seg.lang === 'zh-CN' ? 'zh-CN' : resolvedAccent,
+                lang:
+                  seg.lang === 'zh-CN'
+                    ? 'zh-CN'
+                    : requestLang && !requestLang.startsWith('en') && !requestLang.startsWith('zh')
+                      ? requestLang
+                      : resolvedAccent,
               }));
         const queue =
           segments.length > 0
@@ -275,9 +280,13 @@ export function useTtsPlayer({ config, capabilities }: UseTtsPlayerOptions) {
           setSpeakingAccent(opts.accentRole);
         }
 
+        const prevResolver = ttsDoneResolverRef.current;
         const playbackDone = opts.awaitEnd
           ? new Promise<void>((resolve) => {
-              ttsDoneResolverRef.current = resolve;
+              ttsDoneResolverRef.current = () => {
+                prevResolver?.();
+                resolve();
+              };
             })
           : null;
 
@@ -346,7 +355,7 @@ export function useTtsPlayer({ config, capabilities }: UseTtsPlayerOptions) {
           const objectUrl = URL.createObjectURL(audioBlob);
           const edgeShortVoice =
             typeof data.model === 'string' && data.model
-              ? data.model.replace(/^(en-US|zh-CN|en-GB)-|MultilingualNeural$|Neural$/g, '')
+              ? data.model.replace(/^(en-US|zh-CN|en-GB|ja-JP|ko-KR|fr-FR|de-DE|es-ES)-|MultilingualNeural$|Neural$/g, '')
               : 'Ava';
           entry = {
             objectUrl,

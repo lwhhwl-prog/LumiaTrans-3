@@ -1223,6 +1223,101 @@
         gap: 12px;
         flex-shrink: 0;
       }
+      .exam-v4-filters {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px 14px;
+        padding: 10px 20px;
+        border-bottom: 1px solid var(--hairline-soft);
+        background: var(--inset);
+      }
+      .exam-v4-filter-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+      .exam-v4-filter-label {
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .v4-exam-sense-box {
+        padding: 9px 12px;
+        border-radius: 10px;
+        background: var(--amber-soft);
+        border: 1px solid rgba(194, 120, 30, 0.22);
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .v4-exam-sense-head {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--amber);
+        letter-spacing: 0.02em;
+      }
+      .v4-exam-sense-item {
+        font-size: 12.5px;
+        line-height: 1.55;
+        color: var(--text);
+      }
+      .v4-exam-sense-ex {
+        font-size: 12px;
+        color: var(--text-soft);
+        line-height: 1.5;
+        margin-top: 2px;
+      }
+      .v4-colloc-block,
+      .v4-confusable-block {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 8px;
+        font-size: 12px;
+        color: var(--text-soft);
+      }
+      .v4-block-label {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--muted);
+        flex-shrink: 0;
+      }
+      .v4-chip-btn {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 5px;
+        border: 1px solid var(--hairline);
+        background: var(--inset);
+        color: var(--text);
+        font-family: inherit;
+        font-size: 12px;
+        padding: 3px 9px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+      }
+      .v4-chip-btn:hover {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+      .v4-chip-sub {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .v4-usage-note {
+        font-size: 12px;
+        line-height: 1.55;
+        color: var(--text-soft);
+        padding: 7px 11px;
+        border-radius: 9px;
+        background: var(--inset);
+        border: 1px solid var(--hairline-soft);
+      }
       .pag-bar {
         display: flex;
         align-items: center;
@@ -2593,6 +2688,79 @@
           padding: 18px 16px;
         }
       }
+
+      /* Dark theme harmonizing with warm forest paper palette */
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #111614;
+        --card: #18201d;
+        --inset: #1f2925;
+        --inset-deep: #26332e;
+        --text: #e9efe9;
+        --text-soft: #b3c0b9;
+        --muted: #829189;
+        --accent: #5db88e;
+        --accent-hover: #73c8a1;
+        --accent-soft: rgba(93, 184, 142, 0.16);
+        --indigo: #5db88e;
+        --emerald: #5db88e;
+        --amber: #e6a44b;
+        --amber-soft: rgba(230, 164, 75, 0.16);
+        --danger: #e46c64;
+        --danger-soft: rgba(228, 108, 100, 0.16);
+        --hairline: rgba(233, 239, 233, 0.12);
+        --hairline-soft: rgba(233, 239, 233, 0.08);
+        --sheet-bg: #18201d;
+        --sheet-border: rgba(233, 239, 233, 0.12);
+        --sheet-outline: rgba(233, 239, 233, 0.05);
+        --sheet-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.65), 0 4px 12px -4px rgba(0, 0, 0, 0.45);
+        --card-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.4);
+        --glass-btn-bg: #1f2925;
+        --glass-btn-hover: #26332e;
+        --glass-btn-border: rgba(233, 239, 233, 0.14);
+        --glass-btn-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+        --seg-bg: #1f2925;
+        --seg-active: #2c3b35;
+        --input-bg: #141b18;
+        --row-hover: #1d2723;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          color-scheme: dark;
+          --bg: #111614;
+          --card: #18201d;
+          --inset: #1f2925;
+          --inset-deep: #26332e;
+          --text: #e9efe9;
+          --text-soft: #b3c0b9;
+          --muted: #829189;
+          --accent: #5db88e;
+          --accent-hover: #73c8a1;
+          --accent-soft: rgba(93, 184, 142, 0.16);
+          --indigo: #5db88e;
+          --emerald: #5db88e;
+          --amber: #e6a44b;
+          --amber-soft: rgba(230, 164, 75, 0.16);
+          --danger: #e46c64;
+          --danger-soft: rgba(228, 108, 100, 0.16);
+          --hairline: rgba(233, 239, 233, 0.12);
+          --hairline-soft: rgba(233, 239, 233, 0.08);
+          --sheet-bg: #18201d;
+          --sheet-border: rgba(233, 239, 233, 0.12);
+          --sheet-outline: rgba(233, 239, 233, 0.05);
+          --sheet-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.65), 0 4px 12px -4px rgba(0, 0, 0, 0.45);
+          --card-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.4);
+          --glass-btn-bg: #1f2925;
+          --glass-btn-hover: #26332e;
+          --glass-btn-border: rgba(233, 239, 233, 0.14);
+          --glass-btn-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+          --seg-bg: #1f2925;
+          --seg-active: #2c3b35;
+          --input-bg: #141b18;
+          --row-hover: #1d2723;
+        }
+      }
     </style>
   </head>
   <body>
@@ -2627,7 +2795,7 @@
         </div>
       </header>
 
-      <!-- Collapsible Multi-Wordbook Shelf (11 Prebuilt Offline Exam Books + Custom Books) -->
+      <!-- Collapsible Multi-Wordbook Shelf (16 Prebuilt Offline English Books + Custom Books) -->
       <section class="offline-panel" id="offlineShelfSection" aria-label="多单词本词书架">
         <div class="offline-panel-head">
           <div class="offline-panel-title-wrap">
@@ -2777,6 +2945,26 @@
                 aria-label="筛选词书单词"
               />
               <select id="examChapterSelect" class="group-select" aria-label="按章节筛选"></select>
+            </div>
+          </div>
+          <div class="exam-v4-filters" id="examV4Filters">
+            <div class="exam-v4-filter-group">
+              <span class="exam-v4-filter-label">CEFR 难度</span>
+              <div class="segmented" role="tablist" aria-label="CEFR 难度筛选" id="examCefrTabs">
+                <button type="button" class="seg-btn active" data-cefr="all" role="tab" aria-selected="true">全部</button>
+                <button type="button" class="seg-btn" data-cefr="A1-A2" role="tab" aria-selected="false">A1-A2</button>
+                <button type="button" class="seg-btn" data-cefr="B1" role="tab" aria-selected="false">B1</button>
+                <button type="button" class="seg-btn" data-cefr="B2" role="tab" aria-selected="false">B2</button>
+                <button type="button" class="seg-btn" data-cefr="C1-C2" role="tab" aria-selected="false">C1-C2</button>
+              </div>
+            </div>
+            <div class="exam-v4-filter-group">
+              <span class="exam-v4-filter-label">内容专项</span>
+              <div class="segmented" role="tablist" aria-label="内容专项筛选" id="examFeatureTabs">
+                <button type="button" class="seg-btn active" data-feature="all" role="tab" aria-selected="true">全部</button>
+                <button type="button" class="seg-btn" data-feature="examSense" role="tab" aria-selected="false">熟词僻义</button>
+                <button type="button" class="seg-btn" data-feature="confusable" role="tab" aria-selected="false">易混辨析</button>
+              </div>
             </div>
           </div>
           <div id="examWordList"></div>

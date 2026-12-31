@@ -11,6 +11,21 @@ export function extractLookupEnglishWord(raw: string): string | null {
   return cleaned;
 }
 
+export function extractLookupEnglishPhrase(raw: string): string | null {
+  const single = extractLookupEnglishWord(raw);
+  if (single) return single;
+  if (!raw) return null;
+  const cleaned = raw
+    .trim()
+    .replace(/^[\s"'“”‘’()[\]{}<>,.;:!?—–·]+|[\s"'“”‘’()[\]{}<>,.;:!?—–·]+$/g, '')
+    .replace(/\s+/g, ' ');
+  if (!cleaned || cleaned.length > 42) return null;
+  const tokens = cleaned.split(' ');
+  if (tokens.length < 2 || tokens.length > 4) return null;
+  if (!tokens.every((t) => /^[A-Za-z][A-Za-z'-]{0,20}$/.test(t))) return null;
+  return cleaned;
+}
+
 export function extractTranslatedEnglishWord(raw: string): string | null {
   const direct = extractLookupEnglishWord(raw);
   if (direct) return direct;
@@ -24,6 +39,7 @@ export function extractTranslatedEnglishWord(raw: string): string | null {
 
 export function isWordEtymologyEligible(word: string | null | undefined): boolean {
   if (!word) return false;
+  if (/\s/.test(word)) return false;
   if (word.length < 3) return false;
   if (/^[A-Z]{2,6}$/.test(word)) return false;
   return true;

@@ -1383,12 +1383,24 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+function applyVocabTheme(themeMode) {
+  const mode = themeMode === 'dark' || themeMode === 'light' ? themeMode : 'adaptive';
+  if (mode === 'adaptive') {
+    document.documentElement.removeAttribute('data-theme');
+  } else {
+    document.documentElement.setAttribute('data-theme', mode);
+  }
+}
+
 // Listen for real-time storage updates from content.js / background.js / reader.js
 try {
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area === 'local' && Array.isArray(changes.luminaVocab?.newValue)) {
       entries = changes.luminaVocab.newValue;
       renderAll();
+    }
+    if (area === 'local' && changes.luminaSettings?.newValue) {
+      applyVocabTheme(changes.luminaSettings.newValue.theme);
     }
   });
 } catch {
@@ -1401,6 +1413,12 @@ window.addEventListener('beforeunload', () => {
 
 // Boot
 async function boot() {
+  try {
+    const themeStore = await chrome.storage.local.get(['luminaSettings']);
+    applyVocabTheme(themeStore?.luminaSettings?.theme);
+  } catch {
+    // ignore
+  }
   const resp = await sendMsg({ type: 'LUMINA_VOCAB_LIST' });
   const listFromBg = resp?.data?.entries;
   if (resp && resp.ok && Array.isArray(listFromBg)) {

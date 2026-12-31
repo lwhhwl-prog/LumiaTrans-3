@@ -3,7 +3,7 @@ name: high-perf-interactive-ui
 description: Enforce 120fps interaction hygiene, stable spatial toolbar ordering (anti-MRU scrambling), race-free async lookup state management, and full feature-closure regression guards in complex React and Vanilla JS web apps.
 ---
 
-# 高频交互性能、稳定空间排序与异步状态防串场 Skill（v3.1.9）
+# 高频交互性能、稳定空间排序与异步状态防串场 Skill（v3.2.1）
 
 ## 适用场景
 - 含有大列表（50+ 句段/词条）、划词浮窗、多引擎切换栏、实时查词与收藏夹/词本管理闭环的交互密集型前端应用。

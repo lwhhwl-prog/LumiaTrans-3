@@ -337,7 +337,7 @@ export const ExtensionInspector: React.FC<ExtensionInspectorProps> = React.memo(
       </section>
 
       {/* Clean 3-Step Chrome Installation Guide */}
-      <section id="install" className="cv-section py-20 border-t border-slate-900/[0.06] dark:border-white/[0.08]">
+      <section id="install" className="scroll-mt-20 cv-section py-20 border-t border-slate-900/[0.06] dark:border-white/[0.08]">
         <div className="mx-auto max-w-[1160px] px-6 lg:px-8">
           <div className="max-w-2xl mb-12">
             <h2 className="font-display text-[28px] md:text-[32px] font-semibold tracking-[-0.025em] text-slate-950 dark:text-white">

@@ -102,6 +102,43 @@ async function tryCaptureViaBackgroundTab(targetUrl) {
   }
 }
 
+function isDisallowedExtHost(rawHostname) {
+  const host = String(rawHostname || '').trim().toLowerCase().replace(/^\[|\]$/g, '');
+  if (!host) return true;
+  if (
+    host === 'localhost' ||
+    host === 'localhost.localdomain' ||
+    host.endsWith('.localhost') ||
+    host.endsWith('.local') ||
+    host.endsWith('.internal') ||
+    host.endsWith('.home.arpa') ||
+    host === '0.0.0.0' ||
+    host === '::' ||
+    host === '::1'
+  ) {
+    return true;
+  }
+  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) {
+    const parts = host.split('.').map(Number);
+    if (parts.some((n) => !Number.isFinite(n) || n < 0 || n > 255)) return true;
+    const [a, b] = parts;
+    if (a === 0 || a === 10 || a === 127 || a >= 224) return true;
+    if (a === 100 && b >= 64 && b <= 127) return true;
+    if (a === 169 && b === 254) return true;
+    if (a === 172 && b >= 16 && b <= 31) return true;
+    if (a === 192 && b === 168) return true;
+    return false;
+  }
+  if (host.includes(':')) {
+    const clean = host.split('%')[0];
+    if (/^(0+:){7}0*1$/.test(clean) || /^(0+:){7}0+$/.test(clean)) return true;
+    if (/^(::ffff:|(0+:){5}ffff:)/i.test(clean)) return true;
+    if (/^(fc|fd|fe[89ab]|ff)/i.test(clean)) return true;
+    if (clean.startsWith('2002:')) return true;
+  }
+  return false;
+}
+
 async function handleFetchWebArticle(payload = {}) {
   const rawUrl = String(payload.url || '').trim();
   let parsed;
@@ -113,18 +150,7 @@ async function handleFetchWebArticle(payload = {}) {
   if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
     throw new Error('仅支持抓取 http:// 或 https:// 网页');
   }
-  const host = parsed.hostname.toLowerCase();
-  if (
-    host === 'localhost' ||
-    host === '127.0.0.1' ||
-    host === '0.0.0.0' ||
-    host === '::1' ||
-    host.endsWith('.local') ||
-    /^10\./.test(host) ||
-    /^192\.168\./.test(host) ||
-    /^169\.254\./.test(host) ||
-    /^172\.(1[6-9]|2\d|3[01])\./.test(host)
-  ) {
+  if (isDisallowedExtHost(parsed.hostname)) {
     throw new Error('出于安全限制，暂不允许抓取本地或局域网地址');
   }
 
@@ -163,11 +189,22 @@ async function handleFetchWebArticle(payload = {}) {
     if (!res.ok) {
       fetchError = new Error(`抓取网页失败 (HTTP ${res.status})`);
     } else {
+      fetchedFinalUrl = res.url || parsed.toString();
+      try {
+        const finalParsed = new URL(fetchedFinalUrl);
+        if (
+          (finalParsed.protocol !== 'http:' && finalParsed.protocol !== 'https:') ||
+          isDisallowedExtHost(finalParsed.hostname)
+        ) {
+          throw new Error('出于安全限制，暂不允许抓取本地或局域网地址');
+        }
+      } catch (redirectErr) {
+        if (redirectErr?.message?.includes('安全限制')) throw redirectErr;
+      }
       const contentType = (res.headers.get('content-type') || '').toLowerCase();
       const buf = new Uint8Array(await res.arrayBuffer());
       const capped = buf.byteLength > 8_000_000 ? buf.subarray(0, 8_000_000) : buf;
       fetchedHtml = decodeExtensionHtmlBytes(capped, contentType);
-      fetchedFinalUrl = res.url || parsed.toString();
 
       if (
         contentType.includes('text/plain') ||
@@ -274,17 +311,7 @@ async function handleFetchDocImage(payload = {}) {
     throw new Error('仅支持加载 http/https 图片');
   }
   const host = parsed.hostname.toLowerCase();
-  if (
-    host === 'localhost' ||
-    host === '127.0.0.1' ||
-    host === '0.0.0.0' ||
-    host === '::1' ||
-    host.endsWith('.local') ||
-    /^10\./.test(host) ||
-    /^192\.168\./.test(host) ||
-    /^169\.254\./.test(host) ||
-    /^172\.(1[6-9]|2\d|3[01])\./.test(host)
-  ) {
+  if (isDisallowedExtHost(host)) {
     throw new Error('出于安全限制，不允许加载本地或内网图片');
   }
 
@@ -316,6 +343,19 @@ async function handleFetchDocImage(payload = {}) {
   );
   if (!res.ok) {
     throw new Error(`图片请求失败 (HTTP ${res.status})`);
+  }
+  if (res.url) {
+    try {
+      const finalImgUrl = new URL(res.url);
+      if (
+        (finalImgUrl.protocol !== 'http:' && finalImgUrl.protocol !== 'https:') ||
+        isDisallowedExtHost(finalImgUrl.hostname)
+      ) {
+        throw new Error('出于安全限制，不允许加载本地或内网图片');
+      }
+    } catch (redirectErr) {
+      if (redirectErr?.message?.includes('安全限制')) throw redirectErr;
+    }
   }
   const contentType = res.headers.get('content-type') || '';
   if (/svg|html|javascript|xml/i.test(contentType)) {
@@ -474,7 +514,10 @@ async function handleOcrPdfPage(payload = {}) {
                 }
               ],
               generationConfig: {
-                responseMimeType: 'application/json'
+                responseMimeType: 'application/json',
+                ...(model === 'gemini-3.5-flash-lite'
+                  ? { thinkingConfig: { thinkingLevel: 'MINIMAL' } }
+                  : {})
               }
             })
           },

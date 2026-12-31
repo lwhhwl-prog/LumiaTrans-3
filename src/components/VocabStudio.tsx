@@ -58,6 +58,8 @@ interface VocabStudioProps {
   defaultFavoriteBookId: string;
   entries: BookWordEntry[];
   chapters: string[];
+  cefrCounts?: Record<string, number>;
+  featureCounts?: { examSense: number; confusable: number; collocation: number };
   pagination: {
     page: number;
     pageSize: number;
@@ -75,6 +77,8 @@ interface VocabStudioProps {
     page: number;
     filter: 'all' | 'due' | 'new' | 'hot' | 'mastered';
     chapter: string;
+    cefr: string;
+    feature: string;
     search: string;
     sortBy: VocabUserPrefs['sortBy'];
   }) => void;
@@ -149,6 +153,8 @@ export const VocabStudio: React.FC<VocabStudioProps> = ({
   defaultFavoriteBookId,
   entries,
   chapters,
+  cefrCounts = {},
+  featureCounts = { examSense: 0, confusable: 0, collocation: 0 },
   pagination,
   sqliteMeta,
   prefs,
@@ -191,6 +197,8 @@ export const VocabStudio: React.FC<VocabStudioProps> = ({
   } | null>(null);
   const [filter, setFilter] = useState<FilterTab>('all');
   const [selectedChapter, setSelectedChapter] = useState<string>('all');
+  const [selectedCefr, setSelectedCefr] = useState<string>('all');
+  const [selectedFeature, setSelectedFeature] = useState<string>('all');
   const [search, setSearch] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
   const [page, setPage] = useState(1);
@@ -247,12 +255,14 @@ export const VocabStudio: React.FC<VocabStudioProps> = ({
     [books, defaultFavoriteBookId],
   );
 
-  const lastEmittedQueryRef = useRef<string>(`1|all|all||${prefs.sortBy}`);
+  const lastEmittedQueryRef = useRef<string>(`1|all|all|all|all||${prefs.sortBy}`);
 
-  // Reset chapter, filter, page, selection & delete confirmation when switching books
+  // Reset chapter, cefr, feature, filter, page, selection & delete confirmation when switching books
   useEffect(() => {
-    lastEmittedQueryRef.current = `1|all|all||${prefs.sortBy}`;
+    lastEmittedQueryRef.current = `1|all|all|all|all||${prefs.sortBy}`;
     setSelectedChapter('all');
+    setSelectedCefr('all');
+    setSelectedFeature('all');
     setSearch('');
     setDebouncedSearch('');
     setFilter('all');
@@ -273,17 +283,19 @@ export const VocabStudio: React.FC<VocabStudioProps> = ({
 
   // Push active SQLite pagination & filter query upstream whenever filters/sort/page change
   useEffect(() => {
-    const key = `${page}|${filter}|${selectedChapter}|${debouncedSearch}|${prefs.sortBy}`;
+    const key = `${page}|${filter}|${selectedChapter}|${selectedCefr}|${selectedFeature}|${debouncedSearch}|${prefs.sortBy}`;
     if (key === lastEmittedQueryRef.current) return;
     lastEmittedQueryRef.current = key;
     onBookQueryChange({
       page,
       filter,
       chapter: selectedChapter,
+      cefr: selectedCefr,
+      feature: selectedFeature,
       search: debouncedSearch,
       sortBy: prefs.sortBy,
     });
-  }, [debouncedSearch, filter, onBookQueryChange, page, prefs.sortBy, selectedChapter]);
+  }, [debouncedSearch, filter, onBookQueryChange, page, prefs.sortBy, selectedCefr, selectedChapter, selectedFeature]);
 
   const showNotice = useCallback((msg: string) => {
     setNotice(msg);
@@ -1478,6 +1490,87 @@ export const VocabStudio: React.FC<VocabStudioProps> = ({
               </div>
             </div>
 
+            {/* Interactive CEFR Level & Enriched Feature Filter Bar */}
+            {stats.total > 0 && (() => {
+              const cA1A2 = (cefrCounts.A1 || 0) + (cefrCounts.A2 || 0);
+              const cB1 = cefrCounts.B1 || 0;
+              const cB2 = cefrCounts.B2 || 0;
+              const cC1C2 = (cefrCounts.C1 || 0) + (cefrCounts.C2 || 0);
+              const hasAnyCefr = cA1A2 + cB1 + cB2 + cC1C2 > 0;
+              const hasAnyFeature =
+                (featureCounts.examSense || 0) > 0 || (featureCounts.confusable || 0) > 0;
+              if (!hasAnyCefr && !hasAnyFeature) return null;
+              return (
+                <div className="pt-2.5 border-t border-[#1E342A]/[0.06] flex flex-wrap items-center justify-between gap-2.5 text-[12px]">
+                  {hasAnyCefr && (
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="text-[#535C56] mr-0.5 whitespace-nowrap">CEFR 难度：</span>
+                      <div className="inline-flex flex-wrap items-center gap-0.5 p-0.5 rounded-xl bg-[#EFE9DC]">
+                        {(
+                          [
+                            { id: 'all', label: '全部', count: null },
+                            { id: 'A1-A2', label: 'A1-A2 基础', count: cA1A2 },
+                            { id: 'B1', label: 'B1 进阶', count: cB1 },
+                            { id: 'B2', label: 'B2 高频', count: cB2 },
+                            { id: 'C1-C2', label: 'C1-C2 高阶', count: cC1C2 },
+                          ] as const
+                        ).map((opt) => (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() => {
+                              setSelectedCefr(opt.id);
+                              setPage(1);
+                            }}
+                            className={`px-2.5 py-0.5 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
+                              selectedCefr === opt.id
+                                ? 'bg-white text-[#1E4D3B] font-semibold shadow-[0_1px_2px_rgba(24,38,30,0.08)]'
+                                : 'text-[#535C56] hover:text-[#1F2421]'
+                            }`}
+                          >
+                            {opt.label}
+                            {opt.count !== null ? ` ${opt.count.toLocaleString()}` : ''}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {hasAnyFeature && (
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="text-[#535C56] mr-0.5 whitespace-nowrap">内容专项：</span>
+                      <div className="inline-flex flex-wrap items-center gap-0.5 p-0.5 rounded-xl bg-[#EFE9DC]">
+                        {(
+                          [
+                            { id: 'all', label: '全部', count: null },
+                            { id: 'examSense', label: '熟词僻义', count: featureCounts.examSense || 0 },
+                            { id: 'confusable', label: '易混辨析', count: featureCounts.confusable || 0 },
+                          ] as const
+                        ).map((opt) => (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() => {
+                              setSelectedFeature(opt.id);
+                              setPage(1);
+                            }}
+                            className={`px-2.5 py-0.5 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
+                              selectedFeature === opt.id
+                                ? 'bg-white text-[#1E4D3B] font-semibold shadow-[0_1px_2px_rgba(24,38,30,0.08)]'
+                                : 'text-[#535C56] hover:text-[#1F2421]'
+                            }`}
+                          >
+                            {opt.label}
+                            {opt.count !== null ? ` ${opt.count.toLocaleString()}` : ''}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })()}
+
             {/* Persistent 7-Section Fold-Habit Control Strip */}
             <div className="pt-2.5 border-t border-[#1E342A]/[0.06] flex flex-wrap items-center justify-between gap-2.5 text-[12px]">
               <div className="flex flex-wrap items-center gap-1.5">
@@ -1670,17 +1763,17 @@ export const VocabStudio: React.FC<VocabStudioProps> = ({
           ) : filteredEntries.length === 0 ? (
             <div className="px-6 py-16 text-center space-y-3 bg-[#F6F2E9]/70">
               <p className="text-[15px] font-semibold text-[#1F2421]">
-                {entries.length === 0
+                {stats.total === 0
                   ? `「${activeBook?.name || '当前词本'}」还没有收录词条`
                   : '没有匹配当前筛选条件的词条'}
               </p>
               <p className="text-[13px] text-[#535C56] max-w-md mx-auto leading-relaxed">
-                {entries.length === 0
+                {stats.total === 0
                   ? '你可以在上方划词体验区、双语文档阅读器或 ECDICT 词典速查中一键收录单词，或直接导入 JSON / ECDICT CSV / TXT 词表。'
-                  : '尝试切换章节、状态标签或清空关键词，即可查看词本内全部词条。'}
+                  : '尝试切换章节、CEFR 难度、专项筛选或清空关键词，即可查看词本内全部词条。'}
               </p>
               <div className="pt-1 flex flex-wrap items-center justify-center gap-2.5">
-                {entries.length === 0 ? (
+                {stats.total === 0 ? (
                   <>
                     <button
                       type="button"
@@ -1708,6 +1801,8 @@ export const VocabStudio: React.FC<VocabStudioProps> = ({
                     onClick={() => {
                       setFilter('all');
                       setSelectedChapter('all');
+                      setSelectedCefr('all');
+                      setSelectedFeature('all');
                       setSearch('');
                       setDebouncedSearch('');
                       setPage(1);
@@ -1939,6 +2034,8 @@ export const VocabStudio: React.FC<VocabStudioProps> = ({
         initialBookId={activeBook?.id || activeBookId}
         initialChapter={selectedChapter}
         initialChapters={chapters}
+        initialCefr={selectedCefr}
+        initialFeature={selectedFeature}
         initialMode={workbenchInitialMode}
         initialSelectedWords={workbenchSelectedWords}
         onClose={() => setReviewOpen(false)}

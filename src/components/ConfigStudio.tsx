@@ -1647,11 +1647,14 @@ export const ConfigStudio: React.FC<ConfigStudioProps> = React.memo(({
                         max={2}
                         step={0.1}
                         value={config.customOpenAiTemperature ?? 0.2}
-                        onChange={(e) =>
+                        onChange={(e) => {
+                          const parsed = Number(e.target.value);
                           onChange({
-                            customOpenAiTemperature: Math.min(2, Math.max(0, Number(e.target.value) || 0.2)),
-                          })
-                        }
+                            customOpenAiTemperature: Number.isFinite(parsed)
+                              ? Math.min(2, Math.max(0, parsed))
+                              : 0.2,
+                          });
+                        }}
                         className="liquid-input w-full rounded-xl px-3.5 py-2.5 text-sm font-mono text-slate-900 dark:text-white"
                       />
                     </label>

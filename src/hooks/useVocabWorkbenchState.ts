@@ -88,6 +88,12 @@ export function useVocabWorkbenchState({
 
   const [activeBookEntries, setActiveBookEntries] = useState<BookWordEntry[]>([]);
   const [activeBookChapters, setActiveBookChapters] = useState<string[]>([]);
+  const [activeBookCefrCounts, setActiveBookCefrCounts] = useState<Record<string, number>>({});
+  const [activeBookFeatureCounts, setActiveBookFeatureCounts] = useState<{
+    examSense: number;
+    confusable: number;
+    collocation: number;
+  }>({ examSense: 0, confusable: 0, collocation: 0 });
   const [activeBookPagination, setActiveBookPagination] = useState({
     page: 1,
     pageSize: 40,
@@ -98,12 +104,16 @@ export function useVocabWorkbenchState({
     page: number;
     filter: 'all' | 'due' | 'new' | 'hot' | 'mastered';
     chapter: string;
+    cefr: string;
+    feature: string;
     search: string;
     sortBy: VocabUserPrefs['sortBy'];
   }>({
     page: 1,
     filter: 'all',
     chapter: 'all',
+    cefr: 'all',
+    feature: 'all',
     search: '',
     sortBy: vocabPrefs.sortBy,
   });
@@ -202,6 +212,8 @@ export function useVocabWorkbenchState({
         page: number;
         filter: 'all' | 'due' | 'new' | 'hot' | 'mastered';
         chapter: string;
+        cefr?: string;
+        feature?: string;
         search: string;
         sortBy: VocabUserPrefs['sortBy'];
       },
@@ -216,6 +228,8 @@ export function useVocabWorkbenchState({
           pageSize: '40',
           filter: q.filter || 'all',
           chapter: q.chapter || 'all',
+          cefr: q.cefr || 'all',
+          feature: q.feature || 'all',
           search: q.search || '',
           sortBy: q.sortBy || 'order',
         });
@@ -225,6 +239,8 @@ export function useVocabWorkbenchState({
           book: WordbookSummary | null;
           entries: BookWordEntry[];
           chapters: string[];
+          cefrCounts?: Record<string, number>;
+          featureCounts?: { examSense: number; confusable: number; collocation: number };
           page?: number;
           pageSize?: number;
           totalFiltered?: number;
@@ -233,6 +249,10 @@ export function useVocabWorkbenchState({
         if (seq !== bookLoadSeqRef.current) return;
         setActiveBookEntries(data.entries || []);
         setActiveBookChapters(data.chapters || []);
+        setActiveBookCefrCounts(data.cefrCounts || {});
+        setActiveBookFeatureCounts(
+          data.featureCounts || { examSense: 0, confusable: 0, collocation: 0 },
+        );
         setActiveBookPagination({
           page: Number(data.page || 1),
           pageSize: Number(data.pageSize || 40),
@@ -244,6 +264,8 @@ export function useVocabWorkbenchState({
           q.filter === 'all' &&
           !q.search &&
           q.chapter === 'all' &&
+          (!q.cefr || q.cefr === 'all') &&
+          (!q.feature || q.feature === 'all') &&
           q.page === 1
         ) {
           setVocabEntries((data.entries || []).map(bookWordToVocabEntry));
@@ -262,6 +284,8 @@ export function useVocabWorkbenchState({
       page: number;
       filter: 'all' | 'due' | 'new' | 'hot' | 'mastered';
       chapter: string;
+      cefr: string;
+      feature: string;
       search: string;
       sortBy: VocabUserPrefs['sortBy'];
     }) => {
@@ -393,6 +417,8 @@ export function useVocabWorkbenchState({
       page: 1,
       filter: 'all' as const,
       chapter: 'all',
+      cefr: 'all',
+      feature: 'all',
       search: '',
       sortBy: vocabPrefsRef.current.sortBy,
     };
@@ -1207,6 +1233,8 @@ export function useVocabWorkbenchState({
     defaultFavoriteBookId,
     activeBookEntries,
     activeBookChapters,
+    activeBookCefrCounts,
+    activeBookFeatureCounts,
     activeBookPagination,
     loadingBook,
     vocabDemotedWord,

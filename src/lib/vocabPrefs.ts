@@ -12,6 +12,27 @@ export interface DictCognate {
   gloss: string;
 }
 
+export type CefrLevel = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
+export type CefrFilter = 'all' | 'A1-A2' | 'B1' | 'B2' | 'C1-C2' | CefrLevel;
+export type FeatureFilter = 'all' | 'examSense' | 'confusable' | 'collocation';
+
+export interface DictCollocation {
+  phrase: string;
+  zh: string;
+}
+
+export interface DictExamSense {
+  pos: string;
+  meaning: string;
+  en: string;
+  zh: string;
+}
+
+export interface DictConfusable {
+  word: string;
+  diff: string;
+}
+
 export interface DictionaryWord {
   word: string;
   sw: string;
@@ -31,6 +52,11 @@ export interface DictionaryWord {
   etymologyMnemonic: string;
   cognates: DictCognate[];
   examples: DictExample[];
+  cefr?: CefrLevel | '';
+  collocations?: DictCollocation[];
+  examSenses?: DictExamSense[];
+  confusables?: DictConfusable[];
+  usageNote?: string;
   source: string;
   updatedAt: number;
   inBookIds?: string[];
@@ -90,6 +116,11 @@ export interface BookWordEntry {
   etymologyMnemonic: string;
   cognates: DictCognate[];
   examples: DictExample[];
+  cefr?: CefrLevel | '';
+  collocations?: DictCollocation[];
+  examSenses?: DictExamSense[];
+  confusables?: DictConfusable[];
+  usageNote?: string;
   dictSource: string;
   inBookIds: string[];
 }
@@ -248,6 +279,8 @@ const EXAM_TAG_LABELS: Record<string, string> = {
   gre: 'GRE',
   ielts: '雅思 IELTS',
   toeic: '托业 TOEIC',
+  oxford5000: 'Oxford 5000',
+  awl: 'AWL 学术',
 };
 
 export function parseEcdictTags(tag?: string): Array<{ code: string; label: string }> {

@@ -1,0 +1,1955 @@
+{"w":"growing","sum":"grow(生长) + -ing(形容词后缀)","mn":"grow(生长)加形容词后缀构成，指正在生长的。","rk":"grow","cog":["grow","growth","grown"]}
+{"w":"increased","sum":"in-(进入/向内) + creas(增长) + -ed(形容词后缀)","mn":"in(向内)加creas(增长)及ed后缀，表示不断增加的。","rk":"cre","cog":["increase","creature","create"]}
+{"w":"increasing","sum":"in-(向内) + creas(增长) + -ing(形容词后缀)","mn":"in(向内)加creas(增长)及ing后缀，表示不断增加的。","rk":"cre","cog":["increase","creature","create"]}
+{"w":"supposed","sum":"sub-(在...之下) + pos(放置) + -ed(形容词后缀)","mn":"sub(在底层)加pos(放置)及ed后缀，指放在心底假定的。","rk":"pon","cog":["suppose","position","compose"]}
+{"w":"proposed","sum":"pro-(向前) + pos(放置) + -ed(形容词后缀)","mn":"pro(向前)加pos(放置)及ed后缀，指向前提出建议的。","rk":"pon","cog":["propose","position","purpose"]}
+{"w":"lifespan","sum":"life(生命) + span(跨度)","mn":"life(生命)与span(跨度)合成，指生命的跨度即寿命。","rk":"span","cog":["life","span"]}
+{"w":"continuing","sum":"com-(共同) + tin(握住) + -u(连音) + -ing(形容词后缀)","mn":"con(共同)加tin(持续握住)及ing后缀，指保持连续的。","rk":"ten","cog":["continue","continuous","contain"]}
+{"w":"thatcher","sum":"thatch(茅草屋顶) + -er(名词后缀，人)","mn":"thatch(盖屋顶)加er后缀，指盖屋顶的人。","rk":"thatch","cog":["thatch"]}
+{"w":"longer","sum":"long(长的) + -er(比较级后缀)","mn":"long(长的)加er比较级后缀，指更长的。","rk":"long","cog":["long","length"]}
+{"w":"operating","sum":"oper(工作/操作) + -at(动词后缀) + -ing(形容词后缀)","mn":"oper(工作)加at和ing后缀，指正在操作或运转的。","rk":"oper","cog":["operate","operation","operator"]}
+{"w":"fewer","sum":"few(少的) + -er(比较级后缀)","mn":"few(少的)加er比较级后缀，指较少的。","rk":"few","cog":["few"]}
+{"w":"emphasise","sum":"em-(加强) + phas(显示/发光) + -ise(动词后缀)","mn":"em(加强)加phas(显现)及ise后缀，指强调、着重。","rk":"phas","cog":["emphasis","phase","emphatic"]}
+{"w":"closer","sum":"clos(关闭/接近) + -er(名词后缀)","mn":"close(接近)加er后缀，指关闭者或闭合器。","rk":"clos","cog":["close","closet","closure"]}
+{"w":"changing","sum":"chang(改变) + -ing(形容词后缀)","mn":"change(改变)加ing后缀，指正在改变的。","rk":"chang","cog":["change","exchange"]}
+{"w":"managing","sum":"man(手) + ag(做) + -ing(形容词后缀)","mn":"man(手)加ag(做)及ing后缀，指用手掌管、管理的。","rk":"ag","cog":["manage","agent","agency"]}
+{"w":"continued","sum":"com-(共同) + tin(握住) + -u(连音) + -ed(形容词后缀)","mn":"con(共同)加tin(持续)及ed后缀，指继续的。","rk":"ten","cog":["continue","continuous"]}
+{"w":"criticise","sum":"critic(批评家) + -ise(动词后缀)","mn":"critic(批评)加ise动词后缀，指批评、挑剔。","rk":"krito","cog":["critic","critical","critique"]}
+{"w":"walker","sum":"walk(走) + -er(名词后缀，人)","mn":"walk(步行)加er后缀，指步行者、徒步者。","rk":"walk","cog":["walk"]}
+{"w":"improved","sum":"im-(进入) + prove(证明/好) + -ed(形容词后缀)","mn":"im加prove(使之变好)及ed后缀，指改良的。","rk":"prove","cog":["improve","improvement","prove"]}
+{"w":"known","sum":"know(知道) + -n(过去分词后缀)","mn":"know(知道)加n过去分词后缀，指已知的。","rk":"know","cog":["know","knowledge"]}
+{"w":"miller","sum":"mill(磨坊) + -er(名词后缀，人)","mn":"mill(磨坊)加er后缀，指磨坊主、厂主。","rk":"mill","cog":["mill","milling"]}
+{"w":"alleged","sum":"ad-(向) + leg(宣称/派遣) + -ed(形容词后缀)","mn":"ad向外加leg(宣称)及ed后缀，指被断言的。","rk":"leg","cog":["allege","delegate"]}
+{"w":"faster","sum":"fast(快的) + -er(比较级后缀)","mn":"fast(快的)加er比较级后缀，指更快的。","rk":"fast","cog":["fast"]}
+{"w":"obliged","sum":"ob-(向) + lig(捆绑) + -ed(形容词后缀)","mn":"ob(加强)加lig(捆绑、约束)及ed后缀，指受约束、感激的。","rk":"lig","cog":["oblige","obligation","ligament"]}
+{"w":"archbishop","sum":"arch-(主要的) + bishop(主教)","mn":"arch(首要的)加bishop(主教)，构成大主教。","rk":"arch","cog":["architect","bishop","hierarchy"]}
+{"w":"carer","sum":"care(照顾) + -er(名词后缀，人)","mn":"care(照顾)加er后缀，指负责照料的人。","rk":"care","cog":["care","careful"]}
+{"w":"workstation","sum":"work(工作) + station(站/所)","mn":"work(工作)与station(站)合成，指工作站。","rk":"stat","cog":["work","station","status"]}
+{"w":"added","sum":"add(增加) + -ed(形容词后缀)","mn":"add(添加)加ed后缀，指增加的、额外的。","rk":"add","cog":["add","addition","additive"]}
+{"w":"shared","sum":"share(分享) + -ed(形容词后缀)","mn":"share(分摊、分享)加ed后缀，指共享的。","rk":"share","cog":["share"]}
+{"w":"developed","sum":"de-(向下/展开) + envelop(包裹) + -ed(形容词后缀)","mn":"de(解开)加envelop(包裹)演变出的develop，指展开、发育成熟的。","rk":"velop","cog":["develop","envelope","development"]}
+{"w":"peter","sum":"","mn":"","skip":true}
+{"w":"earlier","sum":"","mn":"","skip":true}
+{"w":"wales","sum":"","mn":"","skip":true}
+{"w":"smith","sum":"","mn":"","skip":true}
+{"w":"henry","sum":"","mn":"","skip":true}
+{"w":"thomas","sum":"","mn":"","skip":true}
+{"w":"thanks","sum":"","mn":"","skip":true}
+{"w":"edinburgh","sum":"","mn":"","skip":true}
+{"w":"liverpool","sum":"","mn":"","skip":true}
+{"w":"martin","sum":"","mn":"","skip":true}
+{"w":"manchester","sum":"","mn":"","skip":true}
+{"w":"leeds","sum":"","mn":"","skip":true}
+{"w":"yorkshire","sum":"","mn":"","skip":true}
+{"w":"graham","sum":"","mn":"","skip":true}
+{"w":"glasgow","sum":"","mn":"","skip":true}
+{"w":"lewis","sum":"","mn":"","skip":true}
+{"w":"taylor","sum":"","mn":"","skip":true}
+{"w":"belfast","sum":"","mn":"","skip":true}
+{"w":"middlesbrough","sum":"","mn":"","skip":true}
+{"w":"sarah","sum":"","mn":"","skip":true}
+{"w":"washington","sum":"","mn":"","skip":true}
+{"w":"commons","sum":"","mn":"","skip":true}
+{"w":"gloucester","sum":"","mn":"","skip":true}
+{"w":"israel","sum":"","mn":"","skip":true}
+{"w":"charlie","sum":"","mn":"","skip":true}
+{"w":"newcastle","sum":"","mn":"","skip":true}
+{"w":"roger","sum":"","mn":"","skip":true}
+{"w":"matthew","sum":"","mn":"","skip":true}
+{"w":"midland","sum":"","mn":"","skip":true}
+{"w":"zealand","sum":"","mn":"","skip":true}
+{"w":"terry","sum":"","mn":"","skip":true}
+{"w":"norman","sum":"","mn":"","skip":true}
+{"w":"durham","sum":"","mn":"","skip":true}
+{"w":"jimmy","sum":"","mn":"","skip":true}
+{"w":"ulster","sum":"","mn":"","skip":true}
+{"w":"dutch","sum":"","mn":"","skip":true}
+{"w":"essex","sum":"","mn":"","skip":true}
+{"w":"oliver","sum":"","mn":"","skip":true}
+{"w":"dublin","sum":"","mn":"","skip":true}
+{"w":"diana","sum":"","mn":"","skip":true}
+{"w":"westminster","sum":"","mn":"","skip":true}
+{"w":"california","sum":"","mn":"","skip":true}
+{"w":"billy","sum":"","mn":"","skip":true}
+{"w":"russell","sum":"","mn":"","skip":true}
+{"w":"maria","sum":"","mn":"","skip":true}
+{"w":"poland","sum":"","mn":"","skip":true}
+{"w":"nottingham","sum":"","mn":"","skip":true}
+{"w":"sheffield","sum":"","mn":"","skip":true}
+{"w":"swindon","sum":"","mn":"","skip":true}
+{"w":"sussex","sum":"","mn":"","skip":true}
+{"w":"derek","sum":"","mn":"","skip":true}
+{"w":"lords","sum":"","mn":"","skip":true}
+{"w":"robin","sum":"","mn":"","skip":true}
+{"w":"leicester","sum":"","mn":"","skip":true}
+{"w":"shakespeare","sum":"","mn":"","skip":true}
+{"w":"morris","sum":"","mn":"","skip":true}
+{"w":"thames","sum":"","mn":"","skip":true}
+{"w":"jenny","sum":"","mn":"","skip":true}
+{"w":"morgan","sum":"","mn":"","skip":true}
+{"w":"vietnam","sum":"","mn":"","skip":true}
+{"w":"cardiff","sum":"","mn":"","skip":true}
+{"w":"pakistan","sum":"","mn":"","skip":true}
+{"w":"fucking","sum":"","mn":"","skip":true}
+{"w":"hitler","sum":"","mn":"","skip":true}
+{"w":"sweden","sum":"","mn":"","skip":true}
+{"w":"lancashire","sum":"","mn":"","skip":true}
+{"w":"bruce","sum":"","mn":"","skip":true}
+{"w":"brazil","sum":"","mn":"","skip":true}
+{"w":"cleveland","sum":"","mn":"","skip":true}
+{"w":"iraqi","sum":"","mn":"","skip":true}
+{"w":"holland","sum":"","mn":"","skip":true}
+{"w":"catherine","sum":"","mn":"","skip":true}
+{"w":"surrey","sum":"","mn":"","skip":true}
+{"w":"hollywood","sum":"","mn":"","skip":true}
+{"w":"charlotte","sum":"","mn":"","skip":true}
+{"w":"johnny","sum":"","mn":"","skip":true}
+{"w":"oxfordshire","sum":"","mn":"","skip":true}
+{"w":"freud","sum":"","mn":"","skip":true}
+{"w":"kuwait","sum":"","mn":"","skip":true}
+{"w":"norwich","sum":"","mn":"","skip":true}
+{"w":"norway","sum":"","mn":"","skip":true}
+{"w":"brussels","sum":"","mn":"","skip":true}
+{"w":"chelsea","sum":"","mn":"","skip":true}
+{"w":"brighton","sum":"","mn":"","skip":true}
+{"w":"hungary","sum":"","mn":"","skip":true}
+{"w":"subtlety","sum":"sub-(在...下) + tēl-(细网/织) + -y(名词后缀)","mn":"织网藏在底下看不清，引申为微妙、精明。","rk":"tla","cog":["subtle"]}
+{"w":"reaffirm","sum":"re-(再次) + ad-(加强) + firm-(坚定)","mn":"再次使之坚定，即重申、再确认。","rk":"firm","cog":["firm","affirm","confirm","firmness"]}
+{"w":"interrogation","sum":"inter-(在...之间) + rog-(询问) + -ation(名词后缀)","mn":"在多人之间反复询问，即审问。","rk":"rog","cog":["interrogate","abrogate","surrogate"]}
+{"w":"unconsciously","sum":"un-(不) + con-(共同) + sci-(知道) + -ous(形容词) + -ly(副词)","mn":"不知道、没有意识到的状态下，即无意识地。","rk":"sci","cog":["conscious","science","conscience"]}
+{"w":"anaesthetic","sum":"an-(无/不) + aisthet-(感觉) + -ic(形容词后缀)","mn":"剥夺感觉的药物，即麻醉剂/麻醉的。","rk":"aisthet","cog":["anesthesia","aesthetic"]}
+{"w":"forgiveness","sum":"for-(完全/远离) + give(给) + -ness(名词后缀)","mn":"把过错完全放开不计较，即宽恕。","rk":"give","cog":["forgive","forgiving"]}
+{"w":"childbirth","sum":"child(孩子) + birth(出生)","mn":"孩子的诞生，即分娩。","rk":"birth","cog":["birth","stillbirth","child"]}
+{"w":"rarity","sum":"rar-(稀少) + -ity(名词后缀)","mn":"稀少的性质或状态，即稀罕、珍品。","rk":"rarus","cog":["rare","rarely"]}
+{"w":"underside","sum":"under-(在...下面) + side(边/面)","mn":"在下面的那一面，即底面、下侧。","rk":"side","cog":["under","side","inside","outside"]}
+{"w":"simplistic","sum":"simpl-(单一/简单) + -ist(人/者) + -ic(形容词后缀)","mn":"把复杂事物过度简化成单一画面的，即过分简单化的。","rk":"plex","cog":["simple","simplify","simplicity"]}
+{"w":"poisoning","sum":"poison(毒药) + -ing(名词后缀)","mn":"摄入或接触毒药的作用，即中毒。","rk":"potion","cog":["poison","potion"]}
+{"w":"interchange","sum":"inter-(在...之间) + change(改变/交换)","mn":"在彼此之间变换，即互换、立体交叉道。","rk":"camb","cog":["change","exchange"]}
+{"w":"publicise","sum":"public(公众的) + -ise(动词后缀)","mn":"让公众都知道，即公布、宣传。","rk":"public","cog":["public","publish","pub"]}
+{"w":"awaken","sum":"a-(加强) + wake(醒) + -en(动词后缀)","mn":"使人从睡梦中清醒过来，即唤醒。","rk":"wake","cog":["wake","awake","waken"]}
+{"w":"suspiciously","sum":"sub-(在...下) + spec-(看) + -ious(形容词) + -ly(副词)","mn":"在暗中斜眼看人的样子，即怀疑地。","rk":"spec","cog":["suspect","suspicion","spectacle"]}
+{"w":"reflex","sum":"re-(回/向后) + flex-(弯曲)","mn":"刺激后向回弯曲的反应，即反射。","rk":"flex","cog":["flexible","reflect","deflect"]}
+{"w":"waterway","sum":"water(水) + way(路)","mn":"水上的道路，即航道、水路。","rk":"water","cog":["water","waterfall","way"]}
+{"w":"characteristically","sum":"character(特征) + -istic(形容词) + -ally(副词)","mn":"按照自身特有的特征表现出来地。","rk":"character","cog":["character","characteristic","characterize"]}
+{"w":"distaste","sum":"dis-(不/相反) + taste(尝/味道)","mn":"尝起来不合胃口，即讨厌、嫌恶。","rk":"tax","cog":["taste","tasty"]}
+{"w":"manufactured","sum":"manu-(手) + fact-(做) + -ured(形容词后缀)","mn":"用手做出来的，即制造的。","rk":"fac","cog":["manual","factory","manufacture"]}
+{"w":"simplified","sum":"simpl-(简单) + -i- + fi-(使...) + -ed(形容词后缀)","mn":"被变得更简单的，即简化了的。","rk":"plex","cog":["simple","simplify","simplistic"]}
+{"w":"creamy","sum":"cream(乳脂/奶油) + -y(形容词后缀)","mn":"像奶油或含有乳脂的。","rk":"cream","cog":["cream"]}
+{"w":"chairmanship","sum":"chair(椅子/主席位) + man(人) + -ship(身份状态)","mn":"坐在主席位上的身份，即主席身份。","rk":"chair","cog":["chair","chairman","friendship"]}
+{"w":"soothing","sum":"sooth(真实/使平静) + -ing(形容词后缀)","mn":"使人感到真实平静的，即抚慰的。","rk":"sooth","cog":["soothe"]}
+{"w":"hairy","sum":"hair(毛发) + -y(形容词后缀)","mn":"长满毛发的。","rk":"hair","cog":["hair","haircut"]}
+{"w":"uncomfortably","sum":"un-(不) + com-(共同) + fort-(强壮/舒适) + -ably(副词)","mn":"让人感到不舒服、不自在地。","rk":"fort","cog":["comfort","comfortable","fort"]}
+{"w":"unmistakable","sum":"un-(不) + mis-(错) + tak-(拿/认出) + -able(可...的)","mn":"不会被认错的，即明白无误的。","rk":"take","cog":["mistake","take","mistaken"]}
+{"w":"coconut","sum":"coco(椰子树) + nut(坚果)","mn":"椰子树结的坚果，即椰子。","rk":"nut","cog":["nut","peanut"]}
+{"w":"hedgerow","sum":"hedge(树篱) + row(排)","mn":"一排排的灌木树篱，即灌木篱墙。","rk":"row","cog":["hedge","row"]}
+{"w":"contraception","sum":"contra-(反对) + recept-(接受/孕育) + -ion(名词)","mn":"阻止受孕的行为，即避孕。","rk":"cap","cog":["concept","receive","contraceptive"]}
+{"w":"sexist","sum":"sex(性别) + -ist(者)","mn":"基于性别产生偏见的人，即性别歧视者。","rk":"sec","cog":["sex","sexual","sexism"]}
+{"w":"disqualify","sum":"dis-(取消) + qualif-(使具资格) + -y(动词)","mn":"取消某人的资格，即使不适合。","rk":"qual","cog":["qualify","quality","qualitative"]}
+{"w":"motoring","sum":"motor(发动机/汽车) + -ing(名词后缀)","mn":"驾驶汽车的活动。","rk":"mot","cog":["motor","motion","emote"]}
+{"w":"rhetorical","sum":"rhetor-(演说家) + -ic(形容词) + -al(后缀)","mn":"关于演讲和修辞的。","rk":"rhetor","cog":["rhetoric"]}
+{"w":"undergrowth","sum":"under-(在...下) + growth(生长物)","mn":"在大树下生长的矮小植物，即下层丛林。","rk":"grow","cog":["under","grow","growth"]}
+{"w":"uneasily","sum":"un-(不) + ease(安逸) + -ily(副词后缀)","mn":"缺乏安逸感地，即不安地。","rk":"ease","cog":["easy","uneasy","disease"]}
+{"w":"redevelopment","sum":"re-(重新) + develop-(开发) + -ment(名词)","mn":"重新进行规划开发，即再开发。","rk":"velop","cog":["develop","development","envelope"]}
+{"w":"readership","sum":"reader(读者) + -ship(群体/身份)","mn":"全体读者的身份或总数。","rk":"read","cog":["read","reader","friendship"]}
+{"w":"orthodoxy","sum":"ortho-(正/直) + dox-(观点/信仰) + -y(名词)","mn":"正确的正统观点，即正统说法。","rk":"dox","cog":["orthodox","paradox","heterodox"]}
+{"w":"finalise","sum":"fin-(最终/结束) + -al(形容词) + -ise(动词后缀)","mn":"使之达到最终状态，即定稿。","rk":"fin","cog":["final","finish","finite"]}
+{"w":"culturally","sum":"cultur-(文化/耕耘) + -al(形容词) + -ly(副词)","mn":"从文化角度出发地。","rk":"cult","cog":["culture","cultural","cultivate"]}
+{"w":"articulation","sum":"articul-(清晰表达/关节) + -ation(名词后缀)","mn":"骨头间连结或言语清晰表达，即关节、表达。","rk":"art","cog":["articulate","article"]}
+{"w":"carriageway","sum":"carriage(马车/车厢) + way(路)","mn":"供车辆行走的道路，即车行道。","rk":"car","cog":["carry","carriage","way"]}
+{"w":"lifelong","sum":"","mn":"","skip":true}
+{"w":"comforting","sum":"","mn":"","skip":true}
+{"w":"showing","sum":"","mn":"","skip":true}
+{"w":"londoner","sum":"","mn":"","skip":true}
+{"w":"earner","sum":"","mn":"","skip":true}
+{"w":"bonfire","sum":"","mn":"","skip":true}
+{"w":"bereavement","sum":"","mn":"","skip":true}
+{"w":"dearly","sum":"","mn":"","skip":true}
+{"w":"stated","sum":"","mn":"","skip":true}
+{"w":"thrilling","sum":"","mn":"","skip":true}
+{"w":"railing","sum":"","mn":"","skip":true}
+{"w":"herring","sum":"","mn":"","skip":true}
+{"w":"earmark","sum":"","mn":"","skip":true}
+{"w":"wight","sum":"","mn":"","skip":true}
+{"w":"waterloo","sum":"","mn":"","skip":true}
+{"w":"savour","sum":"","mn":"","skip":true}
+{"w":"superbly","sum":"","mn":"","skip":true}
+{"w":"lingering","sum":"","mn":"","skip":true}
+{"w":"whisk","sum":"","mn":"","skip":true}
+{"w":"tarmac","sum":"","mn":"","skip":true}
+{"w":"patterned","sum":"","mn":"","skip":true}
+{"w":"fallen","sum":"","mn":"","skip":true}
+{"w":"columbia","sum":"","mn":"","skip":true}
+{"w":"hamburg","sum":"","mn":"","skip":true}
+{"w":"greenwich","sum":"","mn":"","skip":true}
+{"w":"frantically","sum":"","mn":"","skip":true}
+{"w":"boiled","sum":"","mn":"","skip":true}
+{"w":"schoolchildren","sum":"","mn":"","skip":true}
+{"w":"paving","sum":"","mn":"","skip":true}
+{"w":"kings","sum":"","mn":"","skip":true}
+{"w":"cooked","sum":"","mn":"","skip":true}
+{"w":"gibraltar","sum":"","mn":"","skip":true}
+{"w":"wiring","sum":"","mn":"","skip":true}
+{"w":"heron","sum":"","mn":"","skip":true}
+{"w":"teddy","sum":"","mn":"","skip":true}
+{"w":"wooded","sum":"","mn":"","skip":true}
+{"w":"clamber","sum":"","mn":"","skip":true}
+{"w":"solomon","sum":"","mn":"","skip":true}
+{"w":"cambridgeshire","sum":"","mn":"","skip":true}
+{"w":"scandinavia","sum":"","mn":"","skip":true}
+{"w":"miami","sum":"","mn":"","skip":true}
+{"w":"manhattan","sum":"","mn":"","skip":true}
+{"w":"philadelphia","sum":"","mn":"","skip":true}
+{"w":"fowler","sum":"","mn":"","skip":true}
+{"w":"shire","sum":"","mn":"","skip":true}
+{"w":"oscar","sum":"","mn":"","skip":true}
+{"w":"named","sum":"","mn":"","skip":true}
+{"w":"staffordshire","sum":"","mn":"","skip":true}
+{"w":"padded","sum":"","mn":"","skip":true}
+{"w":"houston","sum":"","mn":"","skip":true}
+{"w":"rowing","sum":"","mn":"","skip":true}
+{"w":"baking","sum":"","mn":"","skip":true}
+{"w":"fulham","sum":"","mn":"","skip":true}
+{"w":"decor","sum":"","mn":"","skip":true}
+{"w":"scalp","sum":"","mn":"","skip":true}
+{"w":"gratefully","sum":"","mn":"","skip":true}
+{"w":"barker","sum":"","mn":"","skip":true}
+{"w":"hampstead","sum":"","mn":"","skip":true}
+{"w":"granada","sum":"","mn":"","skip":true}
+{"w":"nobel","sum":"","mn":"","skip":true}
+{"w":"burke","sum":"","mn":"","skip":true}
+{"w":"cheeky","sum":"","mn":"","skip":true}
+{"w":"methodist","sum":"","mn":"","skip":true}
+{"w":"knuckle","sum":"","mn":"","skip":true}
+{"w":"budapest","sum":"","mn":"","skip":true}
+{"w":"teresa","sum":"","mn":"","skip":true}
+{"w":"toronto","sum":"","mn":"","skip":true}
+{"w":"doncaster","sum":"","mn":"","skip":true}
+{"w":"luton","sum":"","mn":"","skip":true}
+{"w":"murdoch","sum":"","mn":"","skip":true}
+{"w":"beatle","sum":"","mn":"","skip":true}
+{"w":"matron","sum":"","mn":"","skip":true}
+{"w":"uptake","sum":"up-(向上) + tak(拿/取) + -e","mn":"向上拿起或吸收，引申为摄入或理解力。","rk":"tak","cog":["take","mistake","undertake"]}
+{"w":"inversion","sum":"in-(进入/向内) + vers(转) + -ion(名词后缀)","mn":"向内转过来，即颠倒、倒置。","rk":"vert","cog":["invert","convert","reverse"]}
+{"w":"textual","sum":"text(织/文本) + -ual(形容词后缀)","mn":"由文字交织而成的，即文本的、原文的。","rk":"text","cog":["text","context","pretext"]}
+{"w":"gunner","sum":"gun(枪/炮) + -er(人)","mn":"操作枪炮的人，即炮手、机枪手。","rk":"gun","cog":["gun","gunboat"]}
+{"w":"forester","sum":"forest(森林) + -er(人)","mn":"管理或居住在森林里的人，即林务员。","rk":"forest","cog":["forest","forestry"]}
+{"w":"privatise","sum":"priv(私人) + -at(动词后缀) + -ise(使...)","mn":"使成为私人的状态，即私有化。","rk":"priv","cog":["private","privacy","deprive"]}
+{"w":"unionism","sum":"union(联合/工会) + -ism(主义)","mn":"主张联合或工会制度的思想，即工会主义。","rk":"uni","cog":["union","unite","universe"]}
+{"w":"arousal","sum":"a-(动词前缀) + rous(唤醒) + -al(名词后缀)","mn":"被唤醒的状态，即激励、奋发。","rk":"rous","cog":["rouse"]}
+{"w":"snort","sum":"sn-(鼻音拟声) + ort(动作)","mn":"用鼻子喷气发出的声音，即鼻息声。","rk":"snort","cog":["snot","snore"]}
+{"w":"semantics","sum":"semant(标记/意义) + -ics(学科)","mn":"研究词语意义的学科，即语义学。","rk":"semant","cog":["semantic"]}
+{"w":"proletariat","sum":"prolet(后代) + -ariat(阶层后缀)","mn":"罗马帝国时期指除了后代一无所有的底层阶级，即无产阶级。","rk":"prolet","cog":["proletarian"]}
+{"w":"schizophrenia","sum":"schiz(分裂) + phren(心智) + -ia(病名后缀)","mn":"心智分裂的病症，即精神分裂症。","rk":"schiz","cog":["schism"]}
+{"w":"rectory","sum":"rect(统治/神职) + -ory(场所)","mn":"教区长居住和办公的住所。","rk":"rect","cog":["rector","rectitude"]}
+{"w":"subjectivity","sum":"sub-(在下方) + ject(投射) + -iv(形容词) + -ity(名词)","mn":"投射在自身之下的主观感受，即主观性。","rk":"ject","cog":["subject","objective","project"]}
+{"w":"anthropological","sum":"anthrop(人) + o + log(学科) + -ical(形容词后缀)","mn":"关于研究人的学科的，即人类学的。","rk":"anthrop","cog":["anthropology","philanthropy"]}
+{"w":"slater","sum":"slate(石板) + -er(人)","mn":"铺设石板瓦的人，即石板瓦工。","rk":"slate","cog":["slate"]}
+{"w":"sulphate","sum":"sulph(硫) + -ate(盐类后缀)","mn":"由硫形成的化合物，即硫酸盐。","rk":"sulph","cog":["sulfur","sulphuric"]}
+{"w":"contextual","sum":"con-(共同) + text(织/文本) + -ual(形容词后缀)","mn":"文字共同编织环境的，即上下文的。","rk":"text","cog":["context","textual"]}
+{"w":"anaemia","sum":"an-(无/缺乏) + aem(血) + -ia(病名后缀)","mn":"血液缺乏的状态，即贫血症。","rk":"aem","cog":["haemoglobin","anaemic"]}
+{"w":"repatriation","sum":"re-(回) + patri(祖国) + -ation(名词后缀)","mn":"回到祖国，即遣送回国、归国。","rk":"patri","cog":["patriot","expatriate"]}
+{"w":"intravenous","sum":"intra-(内部) + ven(静脉) + -ous(形容词后缀)","mn":"在静脉内部的，即静脉内的。","rk":"ven","cog":["vein","venous"]}
+{"w":"transnational","sum":"trans-(跨越) + nation(国家) + -al(形容词后缀)","mn":"跨越国家边界的，即跨国的。","rk":"nation","cog":["national","international"]}
+{"w":"modernist","sum":"modern(现代的) + -ist(人)","mn":"崇尚现代风格或思想的人，即现代主义者。","rk":"modern","cog":["modern","modernism"]}
+{"w":"felicity","sum":"felic(快乐/幸福) + -ity(名词后缀)","mn":"充满快乐与幸福的状态。","rk":"felic","cog":["felicitous"]}
+{"w":"filtration","sum":"filtr(过滤) + -ation(名词后缀)","mn":"通过滤材净化的过程，即过滤。","rk":"filtr","cog":["filter"]}
+{"w":"pluralist","sum":"plural(多数的) + -ist(人/论者)","mn":"主张多元共存的人，即多元论者。","rk":"plural","cog":["plural","plurality"]}
+{"w":"curvature","sum":"curv(弯曲) + -ature(名词后缀)","mn":"弯曲的程度或状态，即曲率、弯曲。","rk":"curv","cog":["curve","curved"]}
+{"w":"shearer","sum":"shear(剪切) + -er(人)","mn":"进行剪毛或剪切操作的人或机器。","rk":"shear","cog":["shear"]}
+{"w":"deviance","sum":"de-(偏离) + vi(道路) + -ance(名词后缀)","mn":"偏离了正常道路的行为，即越轨、异常。","rk":"via","cog":["deviate","previous","via"]}
+{"w":"adhesion","sum":"ad-(向/去) + hes(粘附) + -ion(名词后缀)","mn":"紧紧粘在一起的物理现象，即附着。","rk":"hes","cog":["adhesive","cohere","hesitate"]}
+{"w":"integer","sum":"in-(不) + tang/tig(触碰/破坏) + -er","mn":"未被触动和破坏的完整整体，即整数。","rk":"tang","cog":["integral","integrity","tangent"]}
+{"w":"drily","sum":"dry(干燥的) + -ly(副词后缀)","mn":"枯燥、干瘪地，即冷冰冰地、不加渲染地。","rk":"dry","cog":["dry"]}
+{"w":"auditing","sum":"audit(听/审计) + -ing(名词后缀)","mn":"核查帐目的行为，即审计、查账。","rk":"audit","cog":["auditor","audience"]}
+{"w":"cursor","sum":"curs(跑) + -or(名词后缀)","mn":"在屏幕上跑动定位的指示标，即光标、游标。","rk":"curs","cog":["current","cursory","excursion"]}
+{"w":"tramway","sum":"tram(轨道/轻便车) + way(路)","mn":"供有轨电车行驶的路，即有轨电车路线。","rk":"tram","cog":["tram"]}
+{"w":"pixel","sum":"pix(picture 图像) + el(element 元素)","mn":"组成图像的微小元素，即像素。","rk":"pix","cog":["picture","element"]}
+{"w":"politburo","sum":"polit(政治) + buro(局/办公室)","mn":"政治决策的办公机构，即政治局。","rk":"polit","cog":["politics","bureau"]}
+{"w":"romanesque","sum":"roman(罗马的) + -esque(如...风格的)","mn":"带有罗马帝国风格的艺术或建筑样式。","rk":"roman","cog":["roman","romance"]}
+{"w":"symmetric","sum":"sym-(共同) + metr(测量/度量) + -ic(形容词后缀)","mn":"两边度量一致的，即对称的、匀称的。","rk":"metr","cog":["geometry","symmetry","diameter"]}
+{"w":"knitter","sum":"knit(编织) + -er(人)","mn":"从事编织工作的人或机器，即编织者。","rk":"knit","cog":["knit"]}
+{"w":"phoneme","sum":"phon(声音) + -eme(语言单位后缀)","mn":"构成语言的最小声音单位，即音素。","rk":"phon","cog":["telephone","microphone","phonetic"]}
+{"w":"phonological","sum":"phon(声音) + o + log(学科) + -ical(形容词后缀)","mn":"关于语音系统研究的，即音位学的。","rk":"phon","cog":["phonology","phoneme"]}
+{"w":"excitation","sum":"ex-(出) + cit(唤起) + -ation(名词后缀)","mn":"被激发出来的状态，即兴奋、刺激。","rk":"cit","cog":["excite","incite","recite"]}
+{"w":"fetal","sum":"fet(胎儿) + -al(形容词后缀)","mn":"关于未出生胚胎的，即胎儿的。","rk":"fet","cog":["fetus"]}
+{"w":"barlow","sum":"","mn":"","skip":true}
+{"w":"hercules","sum":"","mn":"","skip":true}
+{"w":"currie","sum":"","mn":"","skip":true}
+{"w":"parsley","sum":"","mn":"","skip":true}
+{"w":"detroit","sum":"","mn":"","skip":true}
+{"w":"satan","sum":"","mn":"","skip":true}
+{"w":"fella","sum":"","mn":"","skip":true}
+{"w":"saxon","sum":"","mn":"","skip":true}
+{"w":"glamorgan","sum":"","mn":"","skip":true}
+{"w":"barnet","sum":"","mn":"","skip":true}
+{"w":"peking","sum":"","mn":"","skip":true}
+{"w":"johannesburg","sum":"","mn":"","skip":true}
+{"w":"irvine","sum":"","mn":"","skip":true}
+{"w":"macbeth","sum":"","mn":"","skip":true}
+{"w":"notts","sum":"","mn":"","skip":true}
+{"w":"cholera","sum":"","mn":"","skip":true}
+{"w":"bunny","sum":"","mn":"","skip":true}
+{"w":"mackay","sum":"","mn":"","skip":true}
+{"w":"nepal","sum":"","mn":"","skip":true}
+{"w":"buchanan","sum":"","mn":"","skip":true}
+{"w":"castro","sum":"","mn":"","skip":true}
+{"w":"pilkington","sum":"","mn":"","skip":true}
+{"w":"ghana","sum":"","mn":"","skip":true}
+{"w":"aristotle","sum":"","mn":"","skip":true}
+{"w":"scrum","sum":"","mn":"","skip":true}
+{"w":"lennox","sum":"","mn":"","skip":true}
+{"w":"chernobyl","sum":"","mn":"","skip":true}
+{"w":"venezuela","sum":"","mn":"","skip":true}
+{"w":"angola","sum":"","mn":"","skip":true}
+{"w":"goodwin","sum":"","mn":"","skip":true}
+{"w":"prussian","sum":"","mn":"","skip":true}
+{"w":"whitby","sum":"","mn":"","skip":true}
+{"w":"engel","sum":"","mn":"","skip":true}
+{"w":"jasper","sum":"","mn":"","skip":true}
+{"w":"gateshead","sum":"","mn":"","skip":true}
+{"w":"indonesian","sum":"","mn":"","skip":true}
+{"w":"helmut","sum":"","mn":"","skip":true}
+{"w":"garry","sum":"","mn":"","skip":true}
+{"w":"tessa","sum":"","mn":"","skip":true}
+{"w":"madeira","sum":"","mn":"","skip":true}
+{"w":"tanzania","sum":"","mn":"","skip":true}
+{"w":"uruguay","sum":"","mn":"","skip":true}
+{"w":"modernism","sum":"","mn":"","skip":true}
+{"w":"dunlop","sum":"","mn":"","skip":true}
+{"w":"shields","sum":"","mn":"","skip":true}
+{"w":"libyan","sum":"","mn":"","skip":true}
+{"w":"basque","sum":"","mn":"","skip":true}
+{"w":"contra","sum":"","mn":"","skip":true}
+{"w":"birkenhead","sum":"","mn":"","skip":true}
+{"w":"prussia","sum":"","mn":"","skip":true}
+{"w":"wrexham","sum":"","mn":"","skip":true}
+{"w":"wedgwood","sum":"","mn":"","skip":true}
+{"w":"galway","sum":"","mn":"","skip":true}
+{"w":"abingdon","sum":"","mn":"","skip":true}
+{"w":"isobel","sum":"","mn":"","skip":true}
+{"w":"keynesian","sum":"","mn":"","skip":true}
+{"w":"antrim","sum":"","mn":"","skip":true}
+{"w":"namibia","sum":"","mn":"","skip":true}
+{"w":"patsy","sum":"","mn":"","skip":true}
+{"w":"venables","sum":"","mn":"","skip":true}
+{"w":"slovenia","sum":"","mn":"","skip":true}
+{"w":"ayrshire","sum":"","mn":"","skip":true}
+{"w":"rottweiler","sum":"","mn":"","skip":true}
+{"w":"becky","sum":"","mn":"","skip":true}
+{"w":"azerbaijan","sum":"","mn":"","skip":true}
+{"w":"wexford","sum":"","mn":"","skip":true}
+{"w":"phoebe","sum":"","mn":"","skip":true}
+{"w":"creole","sum":"","mn":"","skip":true}
+{"w":"bream","sum":"","mn":"","skip":true}
+{"w":"mitch","sum":"","mn":"","skip":true}
+{"w":"maisie","sum":"","mn":"","skip":true}
+{"w":"revisit","sum":"re-(再次) + vis(看) + -it(动词后缀)","mn":"再次（re-）去看（vis）一个地方，即重游。","rk":"vis","cog":["visit","vision","visible"]}
+{"w":"resounding","sum":"re-(加强) + sound(声音) + -ing(形容词后缀)","mn":"声音不断回响的，引申为轰动的、响亮的。","rk":"sound","cog":["sound","resonate"]}
+{"w":"inescapable","sum":"in-(不) + e-(出) + scap(逃跑) + -able(可...的)","mn":"无法从（e-）逃跑（scap）之中出来的，即逃不掉的。","rk":"scap","cog":["escape","escapade"]}
+{"w":"forcefully","sum":"force(力量) + -ful(充满...的) + -ly(副词后缀)","mn":"充满力量地，即强有力地、激烈地。","rk":"force","cog":["force","forcible","enforce"]}
+{"w":"flourishing","sum":"flour(花) + -ish(动词后缀) + -ing(形容词后缀)","mn":"像花朵绽放一样繁荣茂盛的。","rk":"flor","cog":["flourish","floral","flower"]}
+{"w":"overpower","sum":"over-(超过/压倒) + power(力量)","mn":"用更大的力量压倒对方，即击败、克服。","rk":"power","cog":["powerful","powerless","empower"]}
+{"w":"comprehensively","sum":"com-(共同) + prehend(抓住) + -ive(形容词后缀) + -ly(副词后缀)","mn":"把各方面都抓在一起地，即全面地、包括一切地。","rk":"prehend","cog":["comprehend","apprehend","enterprise"]}
+{"w":"unchallenged","sum":"un-(不) + challeng(挑战) + -ed(形容词后缀)","mn":"没有受到任何人挑战（challenge）的，即未经质疑的。","rk":"challenge","cog":["challenge","challenger"]}
+{"w":"reckoning","sum":"reck(计算/料想) + -ing(名词后缀)","mn":"计算、清算账目的过程。","rk":"reck","cog":["reckon","reckless"]}
+{"w":"inflated","sum":"in-(进入/向内) + flat(吹气) + -ed(形容词后缀)","mn":"被充入气体而膨胀起来的。","rk":"flat","cog":["inflate","deflate"]}
+{"w":"defeated","sum":"de-(向下/毁坏) + feat(做) + -ed(形容词后缀)","mn":"成就被向下毁掉，即被击败的、战胜的。","rk":"feat","cog":["defeat","feat","factory"]}
+{"w":"coded","sum":"cod(法典/密码) + -ed(形容词后缀)","mn":"被转化成密码（code）的。","rk":"cod","cog":["code","codify","decode"]}
+{"w":"christen","sum":"christ(基督) + -en(动词后缀)","mn":"奉基督之名为人施洗礼并命名。","rk":"christ","cog":["christian","christmas"]}
+{"w":"afresh","sum":"a-(在...状态) + fresh(新鲜的)","mn":"以新鲜的状态再次开始，即重新。","rk":"fresh","cog":["fresh","freshen"]}
+{"w":"weighty","sum":"weight(重量) + -y(形容词后缀)","mn":"带有很大分量的，即重大的、严肃的。","rk":"weight","cog":["weight","weigh","heavy"]}
+{"w":"festivity","sum":"fest(节日) + -iv(形容词后缀) + -ity(名词后缀)","mn":"充满节日庆典气氛的状态。","rk":"fest","cog":["festival","festive","feast"]}
+{"w":"enthuse","sum":"en-(使...) + theo(神) + -use(动词后缀)","mn":"内心仿佛有神附体般狂热，即使充满热情。","rk":"theo","cog":["enthusiasm","theology"]}
+{"w":"vehemently","sum":"vehem(载运/冲动) + -ent(形容词后缀) + -ly(副词后缀)","mn":"带有强烈冲动和激情地，即激烈地、强烈地。","rk":"vehem","cog":["vehement","vehemence"]}
+{"w":"probing","sum":"prob(证明/试探) + -ing(形容词后缀)","mn":"不断试探、深入探究的。","rk":"prob","cog":["probe","probation","prove"]}
+{"w":"workable","sum":"work(工作) + -able(可...的)","mn":"能够行得通、可运作的。","rk":"work","cog":["work","worker","network"]}
+{"w":"reflected","sum":"re-(回) + flect(弯曲) + -ed(形容词后缀)","mn":"光线被折射或反射回来的。","rk":"flect","cog":["reflect","flex","flexible"]}
+{"w":"rationalise","sum":"ration(理性/比例) + -al(形容词后缀) + -ise(动词后缀)","mn":"使之符合理性，即合理化。","rk":"rat","cog":["rational","ration","reason"]}
+{"w":"overly","sum":"over(过度) + -ly(副词后缀)","mn":"超越正常限度地，即过度地。","rk":"over","cog":["overall","overdue"]}
+{"w":"mindless","sum":"mind(头脑) + -less(无)","mn":"没有头脑思考的，即不留神的、盲目的。","rk":"mind","cog":["mind","mindful","reminder"]}
+{"w":"breaker","sum":"break(打破) + -er(名词后缀)","mn":"打破电路或冲碎海浪的装置/事物。","rk":"break","cog":["break"]}
+{"w":"truthful","sum":"truth(真相) + -ful(充满...的)","mn":"充满真相的，即诚实的、说真话的。","rk":"true","cog":["true","truth","verify"]}
+{"w":"scandalous","sum":"scandal(丑闻) + -ous(形容词后缀)","mn":"带有丑闻性质的，即不体面的、可耻的。","rk":"scandal","cog":["scandal","scandalize"]}
+{"w":"numbered","sum":"number(数字) + -ed(形容词后缀)","mn":"被标上数字或计数的。","rk":"number","cog":["number","numeral"]}
+{"w":"mounting","sum":"mount(登上/上升) + -ing(名词/形容词后缀)","mn":"不断上升、增加的挂载或过程。","rk":"mount","cog":["mount","mountain","surmount"]}
+{"w":"inevitability","sum":"in-(不) + e-(出) + vit(避免) + -ability(名词后缀)","mn":"无法通过规避来逃脱的必然性质。","rk":"vit","cog":["inevitable","evade"]}
+{"w":"bastion","sum":"bast(建造) + -ion(名词后缀)","mn":"坚固筑起的防御工事，即棱堡、阵地。","rk":"bast","cog":["bastille"]}
+{"w":"received","sum":"re-(回/接受) + ceiv(拿) + -ed(形容词后缀)","mn":"被大家普遍接受和认可的。","rk":"ceiv","cog":["receive","receipt","conceive"]}
+{"w":"undecided","sum":"un-(不) + decid(决定) + -ed(形容词后缀)","mn":"还没有做出决定的，即未定的。","rk":"cid","cog":["decide","decision","precise"]}
+{"w":"proverbial","sum":"pro-(向前/公开) + verb(词语) + -ial(形容词后缀)","mn":"如同谚语中常说的那样广为人知的。","rk":"verb","cog":["proverb","verbal","verbose"]}
+{"w":"misinterpret","sum":"mis-(错误) + interpret(解释)","mn":"错误地解释了别人的意思，即曲解。","rk":"interpret","cog":["interpretation","interpreter"]}
+{"w":"dreaded","sum":"dread(恐惧) + -ed(形容词后缀)","mn":"让人感到恐惧和害怕的。","rk":"dread","cog":["dread","dreadful"]}
+{"w":"befit","sum":"be-(使) + fit(适合)","mn":"使之相称、适合于。","rk":"fit","cog":["fit","fitting"]}
+{"w":"patchwork","sum":"patch(补丁) + work(工作/作品)","mn":"用许多碎布补丁拼凑起来的作品。","rk":"patch","cog":["patch","patchy"]}
+{"w":"limitless","sum":"limit(限制) + -less(无)","mn":"没有任何限制的，即无限的。","rk":"limit","cog":["limit","limitation"]}
+{"w":"widening","sum":"wide(宽的) + -en(动词后缀) + -ing(名词后缀)","mn":"使变宽的过程，即拓宽、扩大。","rk":"wide","cog":["width","widen"]}
+{"w":"speedily","sum":"speed(速度) + -y(形容词后缀) + -ly(副词后缀)","mn":"以极快的速度进行地，即赶紧、快快地。","rk":"speed","cog":["speed","speedy"]}
+{"w":"frosty","sum":"frost(霜) + -y(形容词后缀)","mn":"结满冰霜的，引申为冷淡的、严寒的。","rk":"frost","cog":["frost","freeze"]}
+{"w":"undeniably","sum":"un-(不) + de-(向下/否定) + neg(否认) + -ably(副词后缀)","mn":"无法被否认地，即确凿无疑地。","rk":"neg","cog":["deny","undeniable","renege"]}
+{"w":"painstakingly","sum":"pain(痛苦) + stake(付出) + -ing + -ly","mn":"连付出的痛苦都经历的，即煞费苦心地。","rk":"pain","cog":["pain","painful"]}
+{"w":"inexorably","sum":"in-(不) + ex-(出) + or(祈祷/呼喊) + -ably(副词后缀)","mn":"无法通过祈求改变的，即冷酷无情、势不可挡地。","rk":"or","cog":["inexorable","oration"]}
+{"w":"imagined","sum":"imagin(想象) + -ed(形容词后缀)","mn":"在头脑中构建出来的虚构画面的。","rk":"imagin","cog":["imagine","imagination"]}
+{"w":"befall","sum":"be-(加强) + fall(落下)","mn":"厄运或事情降临在某人身上。","rk":"fall","cog":["fall","waterfall"]}
+{"w":"succinctly","sum":"suc-(在...下方) + cinct(绑扎) + -ly(副词后缀)","mn":"把衣服下摆扎起来以求简练，即简洁地。","rk":"cinct","cog":["succinct"]}
+{"w":"relive","sum":"re-(重新) + live(生活/体验)","mn":"在记忆中重新体验或过一遍。","rk":"live","cog":["live","life","alive"]}
+{"w":"latterly","sum":"latter(后者的/近期的) + -ly(副词后缀)","mn":"在较后或最近的时期内。","rk":"late","cog":["late","latter","latest"]}
+{"w":"guarded","sum":"guard(警惕/保护) + -ed(形容词后缀)","mn":"受到保护和审慎戒备的。","rk":"guard","cog":["guard","guardian"]}
+{"w":"graphically","sum":"graph(图表/写) + -ic(形容词) + -ally(副词后缀)","mn":"像图画文字一样生动逼真地。","rk":"graph","cog":["graphic","paragraph","geography"]}
+{"w":"friendliness","sum":"friend(朋友) + -li(形容词) + -ness(名词后缀)","mn":"表现得像朋友一样的亲切态度。","rk":"friend","cog":["friend","friendly"]}
+{"w":"eminently","sum":"e-(出) + min(突出) + -ently(副词后缀)","mn":"极其突出的、显著地。","rk":"min","cog":["eminent","prominent","imminent"]}
+{"w":"decaying","sum":"de-(向下) + cay(落下/衰) + -ing(形容词后缀)","mn":"品质或结构向下衰败、腐烂的。","rk":"cay","cog":["decay","cadence"]}
+{"w":"crushing","sum":"crush(压碎) + -ing(形容词后缀)","mn":"具有压倒性、能把人压碎的。","rk":"crush","cog":["crush"]}
+{"w":"centrepiece","sum":"centre(中心) + piece(部件/饰品)","mn":"放在正中央作为核心的装饰品。","rk":"centre","cog":["center","central"]}
+{"w":"burgeoning","sum":"bourgeon(发芽/成长) + -ing(形容词后缀)","mn":"像嫩芽一样迅速发育生长的。","rk":"bourgeon"}
+{"w":"alarmingly","sum":"alarm(警报) + -ing(形容词) + -ly(副词后缀)","mn":"让人拉响警报般地，即担忧地。","rk":"alarm","cog":["alarm"]}
+{"w":"wayward","sum":"way(道路) + -ward(向...方向)","mn":"偏离了原本正路、各行其是的，即任性的。","rk":"way","cog":["away","backward","forward"]}
+{"w":"murderous","sum":"murder(谋杀) + -ous(形容词后缀)","mn":"带有谋杀性质的、极其凶狠致命的。","rk":"murder","cog":["murder","murderer"]}
+{"w":"minefield","sum":"mine(地雷) + field(田野/场地)","mn":"布满地雷的区域，引申为充满危险的领域。","rk":"mine","cog":["mine","mineral"]}
+{"w":"suicidal","sum":"sui-(自己) + caed(杀死) + -al(形容词后缀)","mn":"自己杀死自己的，即自杀性的。","rk":"caed","cog":["suicide","homicide","decide"]}
+{"w":"unarmed","sum":"un-(无) + arm(武器/手臂) + -ed(形容词后缀)","mn":"身上没有携带武器的，即徒手的。","rk":"arm","cog":["arm","army","disarm"]}
+{"w":"oddity","sum":"odd(奇特的) + -ity(名词后缀)","mn":"与众不同的怪异事物或怪人。","rk":"odd","cog":["odd"]}
+{"w":"sickly","sum":"sick(生病的) + -ly(形容词后缀)","mn":"带有病态的、虚弱无力的。","rk":"sick","cog":["sick","sickness"]}
+{"w":"disconcerting","sum":"dis-(不/破坏) + concert(和谐/一致) + -ing(形容词)","mn":"破坏了和谐与秩序的，即令人不安的。","rk":"concert","cog":["concert","disconcert"]}
+{"w":"astonishingly","sum":"a-(向外) + ston(雷击/震惊) + -ish + -ingly","mn":"像被雷击中般使人震惊地。","rk":"ston","cog":["astonish","stun","stone"]}
+{"w":"undeniable","sum":"un-(不) + de-(向下/否定) + neg(否认) + -able(可...的)","mn":"无法被否定和推翻的。","rk":"neg","cog":["deny","undeniably"]}
+{"w":"shattering","sum":"shatter(粉碎) + -ing(形容词后缀)","mn":"把东西彻底击碎的，即令人震惊心碎的。","rk":"shatter","cog":["shatter"]}
+{"w":"searching","sum":"search(搜寻) + -ing(形容词后缀)","mn":"像在细致搜寻般极其严厉敏锐的。","rk":"search","cog":["search","research"]}
+{"w":"overboard","sum":"over(越过) + board(船舷)","mn":"从船舷翻落到船外水中的。","rk":"board","cog":["board","aboard"]}
+{"w":"lookout","sum":"look(看) + out(外面)","mn":"向外了望以防范危险的哨所或观察。","rk":"look","cog":["look","outlook"]}
+{"w":"inadequately","sum":"in-(不) + ad-(向) + aequ(相等) + -ate + -ly","mn":"达不到标准或所需相等的程度地，即不够好地。","rk":"aequ","cog":["adequate","equal","equation"]}
+{"w":"imaginable","sum":"imagin(想象) + -able(可...的)","mn":"人类头脑能够想象得到的。","rk":"imagin","cog":["imagine","imagined"]}
+{"w":"deepening","sum":"deep(深的) + -en(动词后缀) + -ing(名词后缀)","mn":"使程度或距离变深的过程。","rk":"deep","cog":["deep","depth"]}
+{"w":"attracting","sum":"at-(向) + tract(拉) + -ing(名词/形容词后缀)","mn":"把注意力向自己拉过来的吸引过程。","rk":"tract","cog":["attract","traction","contract"]}
+{"w":"answerable","sum":"answer(回答) + -able(可...的)","mn":"需要对结果做出回答和解释的，即有责任的。","rk":"answer","cog":["answer"]}
+{"w":"unnamed","sum":"un-(无) + name(名字) + -ed(形容词后缀)","mn":"没有被赋予名字或提及的。","rk":"name","cog":["name","nameless"]}
+{"w":"trundle","sum":"trund(转动) + -le(反复动作后缀)","mn":"依靠小轮子不断滚动、移动。","rk":"trund"}
+{"w":"shaded","sum":"shade(阴影) + -ed(形容词后缀)","mn":"带有阴凉或色彩较暗的。","rk":"shade","cog":["shade","shadow"]}
+{"w":"ruthlessly","sum":"ruth(怜悯) + -less(无) + -ly(副词后缀)","mn":"完全没有怜悯心和同情心地，即残酷地。","rk":"ruth","cog":["ruthless","ruth"]}
+{"w":"revolving","sum":"re-(回) + volv(滚动) + -ing(形容词后缀)","mn":"围绕中心不断旋转回转的。","rk":"volv","cog":["revolve","revolution","evolve"]}
+{"w":"nearest","sum":"near(近的) + -est(最高级后缀)","mn":"在空间或距离上最近的。","rk":"near","cog":["near","nearby"]}
+{"w":"gathered","sum":"gather(聚集) + -ed(过去分词后缀)","mn":"被收拢、聚集到一起的。","rk":"gather","cog":["gather"]}
+{"w":"effortlessly","sum":"ef-(出) + fort(力气) + -less(无) + -ly","mn":"完全不费力气、不流汗地。","rk":"fort","cog":["effort","force","fortify"]}
+{"w":"discarded","sum":"dis-(去除) + card(纸牌/卡片) + -ed(形容词)","mn":"从手中扔掉不要的牌，即废弃的。","rk":"card","cog":["discard"]}
+{"w":"newborn","sum":"new(新的) + born(出生)","mn":"刚刚来到世界上出生的婴儿。","rk":"born","cog":["born","birth","native"]}
+{"w":"cooling","sum":"cool(凉的) + -ing(名词后缀)","mn":"使温度下降的冷却过程。","rk":"cool","cog":["cool","coolness"]}
+{"w":"indiscriminate","sum":"in-(不) + dis-(分辨) + crimin(区分) + -ate(形容词)","mn":"无法分辨和甄别差异的，即无差别的、盲目的。","rk":"crimin","cog":["discriminate","crime"]}
+{"w":"unsuspecting","sum":"un-(不) + suspect(怀疑) + -ing(形容词后缀)","mn":"内心毫无防备和怀疑的。","rk":"spect","cog":["suspect","aspect","expect"]}
+{"w":"uncontrollable","sum":"un-(不) + control(控制) + -able(可...的)","mn":"无法用手段加以控制的。","rk":"control","cog":["control","controller"]}
+{"w":"unchecked","sum":"un-(不) + check(检查/抑制) + -ed(形容词)","mn":"没有受到检查或遏制蔓延的。","rk":"check","cog":["check","exchequer"]}
+{"w":"dwindling","sum":"dwindl(变小) + -ing(形容词后缀)","mn":"逐渐缩小、越来越少的。","rk":"dwindl","cog":["dwindle"]}
+{"w":"sounding","sum":"sound(声音) + -ing(形容词后缀)","mn":"发出声音或听上去声势浩大的。","rk":"sound","cog":["sound","resound"]}
+{"w":"singularly","sum":"singul(单独的) + -ar + -ly(副词后缀)","mn":"像单一个体般与众不同地，即异常地。","rk":"singul","cog":["singular","single"]}
+{"w":"passively","sum":"pass(承受) + -ive(形容词) + -ly(副词后缀)","mn":"只受外界作用而不主动抵抗地，即消极被动地。","rk":"pass","cog":["passive","passion"]}
+{"w":"dropping","sum":"drop(滴落) + -ing(名词后缀)","mn":"液体滴下的小水滴或排泄物。","rk":"drop","cog":["drop"]}
+{"w":"absurdly","sum":"ab-(离开) + surd(聋的/荒谬的) + -ly(副词后缀)","mn":"完全背离理性、像耳聋者答非所问般荒谬地。","rk":"surd","cog":["absurd","absurdity"]}
+{"w":"frailty","sum":"frail(脆弱的) + -ty(名词后缀)","mn":"人或物表现出的软弱和脆弱缺点。","rk":"frail","cog":["frail","fragile"]}
+{"w":"imperfection","sum":"im-(不) + per-(完全) + fect(做) + -ion(名词后缀)","mn":"没有被做到十全十美的状态，即瑕疵、缺点。","rk":"fect","cog":["perfect","defect","effect"]}
+{"w":"stirring","sum":"","mn":"","skip":true}
+{"w":"swinging","sum":"","mn":"","skip":true}
+{"w":"armoury","sum":"","mn":"","skip":true}
+{"w":"leaving","sum":"","mn":"","skip":true}
+{"w":"wanted","sum":"","mn":"","skip":true}
+{"w":"patronising","sum":"","mn":"","skip":true}
+{"w":"hotly","sum":"","mn":"","skip":true}
+{"w":"soundly","sum":"","mn":"","skip":true}
+{"w":"goody","sum":"","mn":"","skip":true}
+{"w":"cherished","sum":"","mn":"","skip":true}
+{"w":"adrift","sum":"","mn":"","skip":true}
+{"w":"lowering","sum":"","mn":"","skip":true}
+{"w":"domino","sum":"","mn":"","skip":true}
+{"w":"delightfully","sum":"","mn":"","skip":true}
+{"w":"foursome","sum":"four(四) + -some(构成形容词/名词，表示群体)","mn":"four(四)与表群体的后缀结合，指由四人组成的一组。","rk":"four","cog":["threesome","fearsome","handsome"]}
+{"w":"dispenser","sum":"dis-(向下/分散) + pens(支付/分配) + -er(者)","mn":"dis-分散 + pens分配 + -er人，指分发物品或药剂的人或机器。","rk":"pend","cog":["compensate","pension","expense"]}
+{"w":"proletarian","sum":"prolet(子嗣/穷人) + -ar(形容词后缀) + -ian(人)","mn":"源自拉丁语proletarius（指仅能靠生育后代为国家提供人口的无产穷人），引申为无产阶级。","rk":"prolet","cog":["proletariat"]}
+{"w":"juror","sum":"jur(发誓/法律) + -or(者)","mn":"jur发誓 + -or人，指在法庭上宣誓履职的陪审员。","rk":"jur","cog":["jury","perjury","abjure"]}
+{"w":"gestation","sum":"gest(携带/孕育) + -ation(名词后缀)","mn":"gest孕育 + -ation名词后缀，指母体孕育胎儿的过程或思想的酝酿。","rk":"gest","cog":["gesture","congestion","digest"]}
+{"w":"esquire","sum":"escui(盾牌) + -re(名词后缀)","mn":"源自古法语，原指持盾的侍从（骑士预备役），后演变为对绅士的尊称。","rk":"scut"}
+{"w":"interrelationship","sum":"inter-(相互) + re-(回/重新) + relat(关联) + -ion(名词) + -ship(状态)","mn":"inter相互 + relate关联，指事物之间错综复杂的相互关系。","rk":"lat","cog":["relation","relative","correlate"]}
+{"w":"emulsion","sum":"e-(出/向外) + puls(乳状/挤压) + -ion(名词后缀)","mn":"e出 + puls挤压，液体中悬浮着细小液滴，如乳状液。","rk":"puls","cog":["pulse","repulse","compulsion"]}
+{"w":"knighthood","sum":"knight(骑士) + -hood(身份/状态)","mn":"knight骑士 + -hood状态，指骑士的身份、头衔或骑士精神。","rk":"knight","cog":["brotherhood","neighborhood"]}
+{"w":"formalize","sum":"form(形状/形式) + -al(形容词) + -ize(使动后缀)","mn":"form形式 + -ize使...，指使之具备固定、合法的形式或手续。","rk":"form","cog":["formal","formation","transform"]}
+{"w":"conscription","sum":"con-(共同) + script(写/登记) + -ion(名词后缀)","mn":"con共同 + script登记名字，指国家强制征兵入伍登记制度。","rk":"scrib","cog":["conscript","prescription"]}
+{"w":"holiness","sum":"holy(神圣的) + -ness(名词后缀，表性质)","mn":"holy神圣的 + -ness表状态，指神圣、圣洁的品质或对教宗的尊称。","rk":"holy","cog":["wholeness","dryness"]}
+{"w":"adaptability","sum":"ad-(向) + apt(适合) + -ability(能够...的能力)","mn":"ad向 + apt适合 + -ability能力，指能够适应环境变化的特性。","rk":"apt","cog":["adapt","aptitude","inept"]}
+{"w":"classless","sum":"class(阶级) + -less(无)","mn":"class阶级 + -less无，指不存在社会阶级划分的。","rk":"class","cog":["classy","classic"]}
+{"w":"annal","sum":"ann(年) + -al(名词后缀)","mn":"ann年 + -al后缀，按年份记录历史事件的编年史。","rk":"ann","cog":["annual","perennial","anniversary"]}
+{"w":"annexe","sum":"ad-(向) + nect(连接) + -e(名词后缀)","mn":"ad向 + nect连接，指主建筑旁附加连接的建筑物。","rk":"nect","cog":["annex","connect","disconnect"]}
+{"w":"overseer","sum":"over-(在...上方/监督) + see(看) + -er(者)","mn":"over在上方 + see看 + -er人，指从高处俯视或监督工人劳动的工头。","rk":"see","cog":["supervisor","foreman"]}
+{"w":"instrumentation","sum":"instrument(仪器/乐器) + -ation(名词动作/结果)","mn":"instrument仪器/乐器 + -ation名词后缀，指乐器配置法或仪器的制造与使用。","rk":"stru","cog":["instrument","instruct","structure"]}
+{"w":"societal","sum":"society(社会) + -al(形容词后缀)","mn":"society社会 + -al形容词后缀，意为社会的。","rk":"soc","cog":["society","social","associate"]}
+{"w":"reassuringly","sum":"re-(重新) + assur(确信/安全) + -ing(形容词) + -ly(副词后缀)","mn":"re再 + assur使确信 + -ing + -ly，以令人放心、安慰的方式。","rk":"sure","cog":["assure","ensure","surety"]}
+{"w":"collier","sum":"coal(煤) + -ier(从事...的人/船)","mn":"coal煤 + -ier职业后缀，指煤矿工人或运煤船。","rk":"coal","cog":["colliery"]}
+{"w":"puzzlement","sum":"puzzle(迷惑) + -ment(名词状态)","mn":"puzzle迷惑 + -ment名词后缀，指困惑、迷惘的状态。","rk":"puzzl","cog":["puzzle"]}
+{"w":"inquisition","sum":"in-(进入/向内) + quir(寻找/询问) + -ition(名词后缀)","mn":"in深入 + quir查问 + -ition名词后缀，指严厉的审讯、调查或宗教裁判。","rk":"quer","cog":["inquire","query","acquire"]}
+{"w":"overlord","sum":"over-(在...之上) + lord(领主/君主)","mn":"over高于一切 + lord领主，指拥有最高统治权的霸主。","rk":"lord","cog":["landlord","overrule"]}
+{"w":"tripartite","sum":"tri-(三) + part(部分) + -ite(形容词后缀)","mn":"tri三 + part部分 + -ite，指分成三个部分的、三方的。","rk":"part","cog":["partial","partition"]}
+{"w":"hotelier","sum":"hotel(旅馆) + -ier(从事...的人)","mn":"hotel旅馆 + -ier表人的后缀，指旅馆老板或经营者。","rk":"hotel","cog":["hostel","hospital"]}
+{"w":"crucifixion","sum":"cruci-(十字架) + fix(固定) + -ion(名词后缀)","mn":"cruci十字 + fix固定 + -ion名词后缀，指钉死在十字架上的酷刑。","rk":"cruc","cog":["crucify","crucial","cruise"]}
+{"w":"disincentive","sum":"dis-(不/相反) + in-(向内/使) + centiv(激发/唱歌) + -e(名词/形容词后缀)","mn":"dis相反 + incentive激励，指抑制积极性、阻碍行动的因素。","rk":"cent","cog":["incentive"]}
+{"w":"colonialism","sum":"coloni(农庄/殖民地) + -al(形容词) + -ism(主义)","mn":"coloni殖民地 + -ism主义，指主张和推行殖民统治的思想与制度。","rk":"col","cog":["colony","colonist","colonize"]}
+{"w":"depressive","sum":"de-(向下) + press(压) + -ive(形容词后缀)","mn":"de向下 + press压 + -ive形容词后缀，指使人压抑、消沉的。","rk":"press","cog":["depress","express","impression"]}
+{"w":"inauguration","sum":"in-(进入/向内) + augur(占卜/预示) + -ation(名词后缀)","mn":"in进入 + augur占卜吉凶（古罗马就职前先占卜） + -ation，指就职典礼或开幕仪式。","rk":"augur","cog":["augury","augur"]}
+{"w":"adjournment","sum":"ad-(到) + journ(日/天) + -ment(名词后缀)","mn":"ad到 + journ天（源自diurnus） + -ment，指将会议或审判延期到日后再开的休会。","rk":"journ","cog":["journal","journey"]}
+{"w":"pelvic","sum":"pelv(盆/骨盆) + -ic(形容词后缀)","mn":"pelv骨盆 + -ic形容词后缀，指解剖学中骨盆的。","rk":"pelv","cog":["pelvis"]}
+{"w":"waterfront","sum":"water(水) + front(前面/边缘)","mn":"water水面 + front前方，指濒临水域的滨水区或码头地带。","rk":"front","cog":["frontier","affront","confront"]}
+{"w":"universality","sum":"uni-(单一/全部) + vers(转/面向) + -ality(名词后缀)","mn":"uni整体 + vers面向 + -ality性质，指普遍性、广泛性。","rk":"vert","cog":["universal","universe","reverse"]}
+{"w":"discontinuity","sum":"dis-(不) + con-(共同) + tin(握/持续) + -uity(名词后缀)","mn":"dis不 + con持续 + -uity名词后缀，指连接中断、不连续的状态。","rk":"ten","cog":["continuous","contain","discontinue"]}
+{"w":"qualitatively","sum":"qual(性质/质量) + -ative(形容词) + -ly(副词后缀)","mn":"qual性质 + -ative形容词后缀 + -ly副词后缀，从质量或性质上。","rk":"qual","cog":["quality","qualify","quantity"]}
+{"w":"predominance","sum":"pre-(在前/超过) + domin(统治/控制) + -ance(名词后缀)","mn":"pre超前 + domin统治 + -ance名词，指占主导地位或优势。","rk":"domin","cog":["dominate","domain","predominate"]}
+{"w":"candlelight","sum":"candle(蜡烛) + light(光)","mn":"candle蜡烛 + light光，指蜡烛燃烧所发出的光芒。","rk":"light","cog":["chandler","flashlight"]}
+{"w":"searchlight","sum":"search(搜寻/照射) + light(光/灯)","mn":"search搜寻 + light灯光，指用于搜寻目标的强力探照灯。","rk":"light","cog":["spotlight","daylight"]}
+{"w":"mismatch","sum":"mis-(错误) + match(配对)","mn":"mis错误 + match匹配，指搭配不当、错配或不相称的婚姻。","rk":"match","cog":["matchmaker"]}
+{"w":"knockout","sum":"knock(敲/击) + out(出)","mn":"knock击打 + out出局，指拳击中将对手击倒在地或极具吸引力的人/物。","rk":"knock","cog":["knock"]}
+{"w":"kinsman","sum":"kin(亲属/家族) + -s- + man(男人)","mn":"kin家族亲属 + man男人，指男性亲属或族人。","rk":"kin","cog":["kindred","kinfolk"]}
+{"w":"florist","sum":"flor(花) + -ist(专业人员)","mn":"flor花 + -ist专业人士，指花商、花匠或花卉研究者。","rk":"flor","cog":["floral","flourish","florid"]}
+{"w":"coercive","sum":"co-(共同) + erc(强制/约束) + -ive(形容词后缀)","mn":"co共同 + erc约束 + -ive形容词后缀，指带有强制性、高压手段的。","rk":"coerce","cog":["coerce","coercion"]}
+{"w":"authorship","sum":"author(作者) + -ship(身份/状态)","mn":"author作者 + -ship身份，指著作的原作者身份、根源或始作俑者。","rk":"author","cog":["membership","ownership"]}
+{"w":"peruvian","sum":"peru(秘鲁) + -vian(人的/形容词后缀)","mn":"Peru秘鲁 + -vian国籍/文化后缀，指秘鲁的或秘鲁人。","rk":"peru"}
+{"w":"bridal","sum":"bride(新娘) + -al(形容词后缀)","mn":"bride新娘 + -al形容词后缀，指新娘的或婚礼的。","rk":"bride","cog":["bridegroom"]}
+{"w":"michigan","sum":"","mn":"","skip":true}
+{"w":"bucks","sum":"","mn":"","skip":true}
+{"w":"leningrad","sum":"","mn":"","skip":true}
+{"w":"eastwood","sum":"","mn":"","skip":true}
+{"w":"sahara","sum":"","mn":"","skip":true}
+{"w":"treated","sum":"","mn":"","skip":true}
+{"w":"drilling","sum":"","mn":"","skip":true}
+{"w":"whitechapel","sum":"","mn":"","skip":true}
+{"w":"buzzard","sum":"","mn":"","skip":true}
+{"w":"wiper","sum":"","mn":"","skip":true}
+{"w":"smite","sum":"","mn":"","skip":true}
+{"w":"grimy","sum":"","mn":"","skip":true}
+{"w":"fairground","sum":"","mn":"","skip":true}
+{"w":"breech","sum":"","mn":"","skip":true}
+{"w":"raleigh","sum":"","mn":"","skip":true}
+{"w":"pratt","sum":"","mn":"","skip":true}
+{"w":"tracksuit","sum":"","mn":"","skip":true}
+{"w":"throbbing","sum":"","mn":"","skip":true}
+{"w":"grille","sum":"","mn":"","skip":true}
+{"w":"queensland","sum":"","mn":"","skip":true}
+{"w":"blanc","sum":"","mn":"","skip":true}
+{"w":"thyme","sum":"","mn":"","skip":true}
+{"w":"walden","sum":"","mn":"","skip":true}
+{"w":"dartmoor","sum":"","mn":"","skip":true}
+{"w":"kaiser","sum":"","mn":"","skip":true}
+{"w":"shrapnel","sum":"","mn":"","skip":true}
+{"w":"nightingale","sum":"","mn":"","skip":true}
+{"w":"aires","sum":"","mn":"","skip":true}
+{"w":"aegean","sum":"","mn":"","skip":true}
+{"w":"godmother","sum":"","mn":"","skip":true}
+{"w":"docker","sum":"","mn":"","skip":true}
+{"w":"cadre","sum":"","mn":"","skip":true}
+{"w":"sloane","sum":"","mn":"","skip":true}
+{"w":"nozzle","sum":"","mn":"","skip":true}
+{"w":"roderick","sum":"","mn":"","skip":true}
+{"w":"adolf","sum":"","mn":"","skip":true}
+{"w":"platter","sum":"","mn":"","skip":true}
+{"w":"crumpled","sum":"","mn":"","skip":true}
+{"w":"texan","sum":"","mn":"","skip":true}
+{"w":"chute","sum":"","mn":"","skip":true}
+{"w":"woodward","sum":"","mn":"","skip":true}
+{"w":"herts","sum":"","mn":"","skip":true}
+{"w":"masking","sum":"","mn":"","skip":true}
+{"w":"safeway","sum":"","mn":"","skip":true}
+{"w":"christchurch","sum":"","mn":"","skip":true}
+{"w":"louisiana","sum":"","mn":"","skip":true}
+{"w":"starling","sum":"","mn":"","skip":true}
+{"w":"tibetan","sum":"","mn":"","skip":true}
+{"w":"showbiz","sum":"","mn":"","skip":true}
+{"w":"kendal","sum":"","mn":"","skip":true}
+{"w":"preserved","sum":"","mn":"","skip":true}
+{"w":"bullock","sum":"","mn":"","skip":true}
+{"w":"broth","sum":"","mn":"","skip":true}
+{"w":"mating","sum":"","mn":"","skip":true}
+{"w":"tuscany","sum":"","mn":"","skip":true}
+{"w":"leasing","sum":"","mn":"","skip":true}
+{"w":"marmalade","sum":"","mn":"","skip":true}
+{"w":"scanning","sum":"","mn":"","skip":true}
+{"w":"pallet","sum":"","mn":"","skip":true}
+{"w":"jamaican","sum":"","mn":"","skip":true}
+{"w":"norma","sum":"","mn":"","skip":true}
+{"w":"mousse","sum":"","mn":"","skip":true}
+{"w":"ether","sum":"","mn":"","skip":true}
+{"w":"maryland","sum":"","mn":"","skip":true}
+{"w":"astra","sum":"","mn":"","skip":true}
+{"w":"glint","sum":"","mn":"","skip":true}
+{"w":"ember","sum":"","mn":"","skip":true}
+{"w":"sedimentation","sum":"sed-(坐下) + -i- + ment-(名词后缀) + -ation(表动作或过程)","mn":"sed（坐/沉淀）+ ment（名词后缀）+ ation（过程）指物质沉到下方的过程。","rk":"sed","cog":["sediment","sedentary","secede"]}
+{"w":"hoarsely","sum":"hoarse(嘶哑的) + -ly(副词后缀)","mn":"hoarse（嘶哑的）加上副词后缀 ly，意为“嘶哑地”。","rk":"hoarse","cog":["hoarse"]}
+{"w":"catfish","sum":"cat(猫) + fish(鱼)","mn":"cat（猫）+ fish（鱼），因其嘴边有类似猫须的长须而得名鲶鱼。","rk":"fish","cog":["cat","fish","starfish"]}
+{"w":"draftsman","sum":"draft(草稿) + -s- + man(人)","mn":"draft（草稿/图纸）+ man（人），指绘制图纸或草稿的人（制图员）。","rk":"draft","cog":["draft","drafter","man"]}
+{"w":"binocular","sum":"bi-(两个) + ocul-(眼睛) + -ar(形容词后缀)","mn":"bi（两）+ ocul（眼睛）+ ar（的），指双眼并用的。","rk":"ocul","cog":["ocular","inoculate","biceps"]}
+{"w":"supercomputer","sum":"super-(超级) + computer(计算机)","mn":"super（超级、超越）+ computer（计算机），指超越普通计算机的超级计算机。","rk":"comput","cog":["super","computer","compute"]}
+{"w":"autonomic","sum":"auto-(自己) + nom-(管理/法则) + -ic(形容词后缀)","mn":"auto（自动、自己）+ nom（规律/治理）+ ic（的），指自主的、自治的。","rk":"nom","cog":["autonomous","economy","astronomy"]}
+{"w":"convocation","sum":"con-(共同) + voc-(喊叫/召唤) + -ation(名词后缀)","mn":"con（共同）+ voc（召唤）+ ation（名词后缀），指把大家召集到一起的集会。","rk":"voc","cog":["convoke","vocational","revoke"]}
+{"w":"postmodern","sum":"post-(在...之后) + modern(现代的)","mn":"post（在……之后）+ modern（现代的），指现代之后的“后现代”。","rk":"modern","cog":["postscript","modern","modernity"]}
+{"w":"airframe","sum":"air(空气/航空) + frame(框架)","mn":"air（航空）+ frame（框架），指飞机的结构框架（机身）。","rk":"frame","cog":["air","frame","framework"]}
+{"w":"seconder","sum":"sec-(跟随/支持) + -ond- + -er(名词后缀，人)","mn":"sec（跟随/支持）+ er（人），指在会议上支持或附议提案的人。","rk":"sec","cog":["second","secondary","section"]}
+{"w":"subsystem","sum":"sub-(下面/分支) + system(系统)","mn":"sub（次、子）+ system（系统），指大系统下的子系统。","rk":"system","cog":["subway","system","systematic"]}
+{"w":"homology","sum":"homo-(相同) + logy(学科/研究)","mn":"homo（相同）+ logy（学科/学说），指同源、同构或相同性。","rk":"homo","cog":["homogeneous","biology"]}
+{"w":"toolkit","sum":"tool(工具) + kit(成套工具/箱)","mn":"tool（工具）+ kit（装备包），指装工具的成套工具包。","rk":"tool","cog":["tool"]}
+{"w":"headman","sum":"head(头/首领) + man(人)","mn":"head（头/首）+ man（人），指领头的人，即首领、酋长。","rk":"head","cog":["head","header","man"]}
+{"w":"inhibitory","sum":"in-(进入/向内) + hib-(拿住/保持) + -itory(形容词后缀)","mn":"in（向内）+ hib（持有、按住）+ itory（形容词后缀），指起限制、抑制作用的。","rk":"hibit","cog":["inhibit","exhibit","prohibit"]}
+{"w":"porosity","sum":"por-(孔洞) + -osity(名词后缀，表性质)","mn":"por（孔、通道，源自pore）+ osity（名词后缀，表多...的性质），指多孔性。","rk":"por","cog":["pore","porous"]}
+{"w":"filmmaker","sum":"film(胶片/电影) + maker(制造者)","mn":"film（电影）+ maker（制造者），指电影制片人或导演。","rk":"mak","cog":["film","maker","matchmaker"]}
+{"w":"dioxin","sum":"di-(二) + ox-(氧) + -in(化学后缀)","mn":"di（双/二）+ ox（氧）+ in（化学名词后缀），指含有两个氧原子的二恶英。","rk":"ox","cog":["oxide","oxygen","dioxide"]}
+{"w":"palaeozoic","sum":"palaeo-(古老) + zo-(动物/生命) + -ic(形容词后缀)","mn":"palaeo（远古的）+ zo（动物、生命）+ ic（的），指地质学上的古生代（远古动物时代）。","rk":"zo","cog":["zoology","paleolithic"]}
+{"w":"android","sum":"andr-(人/男性) + -oid(似...的)","mn":"andr（人、男性）+ oid（像……的），指外表像人、具人形的机器人。","rk":"andr","cog":["polyandry","anthropoid","asteroid"]}
+{"w":"pragmatics","sum":"pragmat-(行动/事务) + -ics(学科后缀)","mn":"pragmat（行动、实际，源自pragmatic）+ ics（学科后缀），指研究语言实际运用的语用学。","rk":"pragmat","cog":["pragmatic","practice"]}
+{"w":"resistor","sum":"re-(向后/抵抗) + sist-(站立) + -or(名词后缀，物)","mn":"re（反）+ sist（站立、抵抗）+ or（物后缀），指阻止电流通过的电阻器。","rk":"sist","cog":["resist","consist"]}
+{"w":"fundholder","sum":"fund(资金) + holder(持有者)","mn":"fund（资金、公债）+ holder（持有者），指公债所有者或拥有经费支配权的人/机构。","rk":"fund","cog":["fund","fundamental","holder"]}
+{"w":"mandible","sum":"mand-(咀嚼/手抓) + -ible(可...的)","mn":"mand（咀嚼，源自mandere）+ ible（可……的），指用于咀嚼的上颚或下颚。","rk":"mand","cog":["mandate","command","masticate"]}
+{"w":"cretaceous","sum":"cret-(白垩/粉笔) + -aceous(形容词后缀，具...特征的)","mn":"cret（白垩、粉笔）+ aceous（具……特征的），指地质上的白垩纪。","rk":"cret"}
+{"w":"springbok","sum":"spring(跳跃) + bok(羚羊)","mn":"spring（跳跃）+ bok（南非荷兰语：羚羊），指擅长跳跃的跳羚。","rk":"spring","cog":["spring","springboard"]}
+{"w":"conveyancer","sum":"con-(加强) + vey-(运送/道路) + -ance(名词后缀) + -er(人)","mn":"con + vey（运送、转让）+ ance + er（人），指专门承办财产、产权转让事物的律师。","rk":"vey","cog":["convey","survey","voyage"]}
+{"w":"ulceration","sum":"ulcer-(溃疡) + -ation(名词后缀，表过程或状态)","mn":"ulcer（溃疡）+ ation（名词后缀），指形成溃疡的过程或状态。","rk":"ulcer","cog":["ulcer","ulcerate"]}
+{"w":"homoeopathic","sum":"homoio-(相似的) + path-(疾病/疗法) + -ic(形容词后缀)","mn":"homoio（相似的）+ path（疾病、疗法）+ ic（的），指采取以毒攻毒原则的“顺势疗法的”。","rk":"path","cog":["homeopathy","empathy","pathology"]}
+{"w":"homologous","sum":"homo-(相同) + log-(比率/对应) + -ous(形容词后缀)","mn":"homo（相同）+ log（比例、对应）+ ous（的），指结构、来源相对应的同源的。","rk":"log","cog":["homology","analogy","dialogue"]}
+{"w":"neutrino","sum":"neutr-(中性的) + -ino(指小词后缀)","mn":"neutr（中性的）+ ino（意为“微小”的意大利语指小词后缀），指物理学中的中微子。","rk":"neutr","cog":["neutral","neutron","neutrality"]}
+{"w":"plenum","sum":"plen-(满的) + -um(名词后缀)","mn":"plen（满、充满）+ um（名词后缀），指充满空气的空间或全体出席的会议（全会）。","rk":"plen","cog":["plenty","complete","supplement"]}
+{"w":"hybridisation","sum":"hybrid-(混合/杂交) + -isation(动词转名词后缀)","mn":"hybrid（杂交种）+ isation（名词后缀，表过程），指杂交、混合的过程。","rk":"hybrid","cog":["hybrid","hybridize"]}
+{"w":"gluten","sum":"glut-(胶水) + -en(名词后缀)","mn":"glut（胶水、粘性物质）+ en（名词后缀），指面粉中具粘性的面筋、谷蛋白。","rk":"glut","cog":["glue","glutinous","glutton"]}
+{"w":"pulsar","sum":"puls-(跳动/脉冲) + -ar(名词后缀，物)","mn":"puls（脉搏、跳动，源自pulse）+ ar（物后缀），指发射脉冲的脉冲星。","rk":"puls","cog":["pulse","pulsate","compulsion"]}
+{"w":"myocardial","sum":"my-(肌肉) + card-(心脏) + -ial(形容词后缀)","mn":"my（肌肉）+ card（心脏）+ ial（的），指心脏肌肉的（心肌的）。","rk":"card","cog":["cardiac"]}
+{"w":"monoclonal","sum":"mono-(单一) + clon-(无性繁殖群/克隆) + -al(形容词后缀)","mn":"mono（单一）+ clon（克隆、无性繁殖系）+ al（的），指单克隆的。","rk":"clon","cog":["monotone","clone","monopoly"]}
+{"w":"jordanian","sum":"","mn":"","skip":true}
+{"w":"yamaha","sum":"","mn":"","skip":true}
+{"w":"radon","sum":"","mn":"","skip":true}
+{"w":"panamanian","sum":"","mn":"","skip":true}
+{"w":"cambodian","sum":"","mn":"","skip":true}
+{"w":"didier","sum":"","mn":"","skip":true}
+{"w":"tivoli","sum":"","mn":"","skip":true}
+{"w":"palazzo","sum":"","mn":"","skip":true}
+{"w":"ahmad","sum":"","mn":"","skip":true}
+{"w":"steen","sum":"","mn":"","skip":true}
+{"w":"serps","sum":"","mn":"","skip":true}
+{"w":"eldorado","sum":"","mn":"","skip":true}
+{"w":"czechoslovak","sum":"","mn":"","skip":true}
+{"w":"montenegro","sum":"","mn":"","skip":true}
+{"w":"nirvana","sum":"","mn":"","skip":true}
+{"w":"teheran","sum":"","mn":"","skip":true}
+{"w":"plummer","sum":"","mn":"","skip":true}
+{"w":"slalom","sum":"","mn":"","skip":true}
+{"w":"aintree","sum":"","mn":"","skip":true}
+{"w":"devonian","sum":"","mn":"","skip":true}
+{"w":"bertha","sum":"","mn":"","skip":true}
+{"w":"chrissie","sum":"","mn":"","skip":true}
+{"w":"ingres","sum":"","mn":"","skip":true}
+{"w":"clarissa","sum":"","mn":"","skip":true}
+{"w":"brutus","sum":"","mn":"","skip":true}
+{"w":"gonorrhoea","sum":"","mn":"","skip":true}
+{"w":"harlequins","sum":"","mn":"","skip":true}
+{"w":"heidi","sum":"","mn":"","skip":true}
+{"w":"wallaby","sum":"","mn":"","skip":true}
+{"w":"sparta","sum":"","mn":"","skip":true}
+{"w":"marius","sum":"","mn":"","skip":true}
+{"w":"flaubert","sum":"","mn":"","skip":true}
+{"w":"huskily","sum":"","mn":"","skip":true}
+{"w":"hellenistic","sum":"","mn":"","skip":true}
+{"w":"sharif","sum":"","mn":"","skip":true}
+{"w":"mogadishu","sum":"","mn":"","skip":true}
+{"w":"intifada","sum":"","mn":"","skip":true}
+{"w":"rodrigo","sum":"","mn":"","skip":true}
+{"w":"anthea","sum":"","mn":"","skip":true}
+{"w":"ginny","sum":"","mn":"","skip":true}
+{"w":"lucinda","sum":"","mn":"","skip":true}
+{"w":"sandinista","sum":"","mn":"","skip":true}
+{"w":"stornoway","sum":"","mn":"","skip":true}
+{"w":"uzbekistan","sum":"","mn":"","skip":true}
+{"w":"marzipan","sum":"","mn":"","skip":true}
+{"w":"sabah","sum":"","mn":"","skip":true}
+{"w":"phnom","sum":"","mn":"","skip":true}
+{"w":"prestel","sum":"","mn":"","skip":true}
+{"w":"newry","sum":"","mn":"","skip":true}
+{"w":"nether","sum":"","mn":"","skip":true}
+{"w":"lizzy","sum":"","mn":"","skip":true}
+{"w":"shallot","sum":"","mn":"","skip":true}
+{"w":"dinar","sum":"","mn":"","skip":true}
+{"w":"barium","sum":"","mn":"","skip":true}
+{"w":"ballymena","sum":"","mn":"","skip":true}
+{"w":"mariana","sum":"","mn":"","skip":true}
+{"w":"hauser","sum":"","mn":"","skip":true}
+{"w":"indie","sum":"","mn":"","skip":true}
+{"w":"hezbollah","sum":"","mn":"","skip":true}
+{"w":"kruger","sum":"","mn":"","skip":true}
+{"w":"marguerite","sum":"","mn":"","skip":true}
+{"w":"dostoevsky","sum":"","mn":"","skip":true}
+{"w":"timex","sum":"","mn":"","skip":true}
+{"w":"tardis","sum":"","mn":"","skip":true}
+{"w":"heparin","sum":"","mn":"","skip":true}
+{"w":"polynomial","sum":"","mn":"","skip":true}
+{"w":"cobol","sum":"","mn":"","skip":true}
+{"w":"lisburn","sum":"","mn":"","skip":true}
+{"w":"emilia","sum":"","mn":"","skip":true}
+{"w":"barbarossa","sum":"","mn":"","skip":true}
+{"w":"machin","sum":"","mn":"","skip":true}
+{"w":"randomised","sum":"","mn":"","skip":true}
+{"w":"sheff","sum":"","mn":"","skip":true}
+{"w":"likud","sum":"","mn":"","skip":true}
+{"w":"slovene","sum":"","mn":"","skip":true}
+{"w":"galerie","sum":"","mn":"","skip":true}
+{"w":"fundholding","sum":"","mn":"","skip":true}
+{"w":"questioner","sum":"questi(询问) + -ion(名词后缀) + -er(人)","mn":"quest(寻求)衍生出question(问题)，加上-er指代发问的人。","rk":"quer","cog":["question","request","inquire"]}
+{"w":"partake","sum":"part(部分) + take(拿)","mn":"拿取其中的一部分，即参与、分担或分享。","rk":"part","cog":["partial","participant","particle"]}
+{"w":"intolerant","sum":"in-(不) + toler(忍受) + -ant(形容词后缀)","mn":"无法忍受异己的，即不容忍的、偏狭的。","rk":"toler","cog":["tolerate","tolerance","tolerable"]}
+{"w":"inbuilt","sum":"in-(在内) + built(建造)","mn":"在内部建造好的，即内藏的、内置的。","rk":"build","cog":["build","builder","building"]}
+{"w":"foolhardy","sum":"fool(傻子) + hardy(大胆的)","mn":"像傻子一样盲目大胆，即愚勇的、有勇无谋的。","rk":"hard","cog":["fool","hardy","hardiness"]}
+{"w":"expectant","sum":"ex-(出/向外) + spect(看) + -ant(...的)","mn":"向外张望等待的，即期盼的、期待的。","rk":"spect","cog":["expect","spectator","aspect"]}
+{"w":"demonstrably","sum":"de-(加强) + monstr(显示) + -ably(副词后缀)","mn":"能够被彻底显示出来的，即明显地、可论证地。","rk":"monstr","cog":["demonstrate","demonstration","remonstrate"]}
+{"w":"wearer","sum":"wear(穿) + -er(人)","mn":"穿衣服或佩戴饰品的人。","rk":"wear","cog":["wear","wearable"]}
+{"w":"unsurprisingly","sum":"un-(不) + sur-(超) + pris(抓) + -ingly(副词后缀)","mn":"没有超出意料抓取眼球的，即不出所料地。","rk":"pris","cog":["surprise","surprised"]}
+{"w":"unsupported","sum":"un-(不) + support(支持) + -ed(形容词后缀)","mn":"没有受到下方支撑的，即未经证实的、无支持的。","rk":"port","cog":["support","portable","transport"]}
+{"w":"uneducated","sum":"un-(不) + educ(引出/教育) + -ated(形容词后缀)","mn":"没有被引导接受教育的，即无知的。","rk":"duc","cog":["educate","education","educator"]}
+{"w":"stunted","sum":"stunt(阻碍生长) + -ed(形容词后缀)","mn":"生长受到阻碍的，即发育不良的。","rk":"stunt","cog":["stunt"]}
+{"w":"rheumatism","sum":"rheum(流动的体液) + -ism(疾病名词后缀)","mn":"古希腊医学认为由体内有害液体流注引起的疾病，即风湿病。","rk":"rheum","cog":["rheumatic"]}
+{"w":"restful","sum":"rest(休息) + -ful(充满...的)","mn":"充满休息氛围的，即给人休息的、安静舒适的。","rk":"rest","cog":["rest","restless"]}
+{"w":"replant","sum":"re-(重新) + plant(种植)","mn":"重新进行种植，即移栽、改种。","rk":"plant","cog":["plant","plantation","implant"]}
+{"w":"relieving","sum":"re-(回/重新) + liev(减轻) + -ing(形容词后缀)","mn":"减轻负担或痛苦的，即救助的、解围的。","rk":"lev","cog":["relieve","relief","elevate"]}
+{"w":"outbuilding","sum":"out-(外部) + building(建筑)","mn":"主建筑外围的附属小屋，即外屋。","rk":"build","cog":["build","building"]}
+{"w":"narrowness","sum":"narrow(狭窄的) + -ness(名词后缀)","mn":"狭窄的状态，即狭小、小气。","rk":"narrow","cog":["narrow"]}
+{"w":"merging","sum":"merg(沉没/融合) + -ing(名词后缀)","mn":"融为一体的过程，即合并、结合。","rk":"merg","cog":["merge","submerge","emergency"]}
+{"w":"mercilessly","sum":"merci(怜悯) + -less(无) + -ly(副词后缀)","mn":"没有任何怜悯心地，即无情地、残忍地。","rk":"mercy","cog":["mercy","merciful"]}
+{"w":"impeccably","sum":"im-(不) + pecc(犯错) + -ably(副词后缀)","mn":"没有犯错余地的，即完美无瑕地。","rk":"pecc","cog":["peccadillo","impeccable"]}
+{"w":"crusty","sum":"crust(外壳) + -y(形容词后缀)","mn":"带有硬壳的，引申为脾气硬而易怒的。","rk":"crust","cog":["crust"]}
+{"w":"changeover","sum":"change(改变) + over(过/转换)","mn":"从一种状态转到另一种状态，即转换、逆转。","rk":"change","cog":["change","exchange"]}
+{"w":"vertebra","sum":"vert(转动) + -ebra(名词后缀)","mn":"使身体能够灵活转动的骨骼，即脊椎、椎骨。","rk":"vert","cog":["vertebrate","vertical","convert"]}
+{"w":"thrusting","sum":"thrust(猛推) + -ing(形容词后缀)","mn":"具有强烈向前推进力的。","rk":"thrust","cog":["thrust"]}
+{"w":"omnibus","sum":"omni-(全/所有) + -bus(词尾，源自for all)","mn":"搭载所有人的公共交通工具，或收录全部作品的合集。","rk":"omni","cog":["omnipresent","omnipotent"]}
+{"w":"doggedly","sum":"dog(狗) + -ed(形容词后缀) + -ly(副词后缀)","mn":"像狗咬住猎物一样死不松口的，即顽强地、固执地。","rk":"dog","cog":["dogged"]}
+{"w":"crashing","sum":"crash(猛撞) + -ing(形容词后缀)","mn":"发生猛烈撞击的，引申为彻底的、极度的。","rk":"crash","cog":["crash"]}
+{"w":"vanishing","sum":"vanish(消失) + -ing(形容词后缀)","mn":"正在逐渐消失的。","rk":"vanish","cog":["vanish","evanescent"]}
+{"w":"optician","sum":"opti(视力/光学) + -ician(专业人员)","mn":"从事光学仪器或眼镜验配的专业人员。","rk":"opt","cog":["optic","optics"]}
+{"w":"meaningfully","sum":"mean(意指) + -ing(名词后缀) + -ful(充满) + -ly(副词后缀)","mn":"充满意义和意图地，即意味深长地。","rk":"mean","cog":["mean","meaning","meaningless"]}
+{"w":"humbly","sum":"humbl(谦卑的) + -ly(副词后缀)","mn":"以低姿态、谦卑地。","rk":"hum","cog":["humble","humidity"]}
+{"w":"craggy","sum":"crag(粗糙的峭壁) + -y(形容词后缀)","mn":"多峭壁和岩石的，即崎岖的。","rk":"crag","cog":["crag"]}
+{"w":"constructively","sum":"con-(共同) + struct(建造) + -ive(形容词) + -ly(副词)","mn":"以共同建造而非破坏的方式，即建设性地。","rk":"struct","cog":["construct","structure","destroy"]}
+{"w":"adoration","sum":"ad-(向) + or(祈祷/说话) + -ation(名词后缀)","mn":"向神明或崇拜对象祈祷表达爱慕，即崇拜。","rk":"or","cog":["adore","adorable","oration"]}
+{"w":"battleship","sum":"battle(战斗) + ship(船)","mn":"用于主力海战的大型军舰，即战列舰。","rk":"battle","cog":["battle","battalion"]}
+{"w":"teasing","sum":"tease(戏弄) + -ing(形容词后缀)","mn":"带有戏弄、取笑意味的。","rk":"tease","cog":["tease"]}
+{"w":"fiftieth","sum":"fifty(五十) + -th(序数词后缀)","mn":"第五十个或五十分之一。","rk":"five","cog":["five","fifty"]}
+{"w":"mutilation","sum":"mutil(残缺) + -ation(名词后缀)","mn":"使身体严重残缺、切断肢体的行为，即毁损。","rk":"mutil","cog":["mutilate"]}
+{"w":"princely","sum":"prince(王子) + -ly(形容词后缀)","mn":"像王子般尊贵豪华的，即豪华的、威严的。","rk":"prince","cog":["prince","princess"]}
+{"w":"indestructible","sum":"in-(不) + de-(向下/毁坏) + struct(建造) + -ible(可...的)","mn":"无法被拆毁破坏的，即不可毁灭的。","rk":"struct","cog":["destroy","structure","construction"]}
+{"w":"godsend","sum":"god(神) + send(派遣/送达)","mn":"由神明直接送来的好东西，即天赐的意外之福。","rk":"send","cog":["god","send"]}
+{"w":"yawning","sum":"yawn(哈欠) + -ing(形容词后缀)","mn":"张大嘴巴打哈欠的，引申为裂开巨大口子的。","rk":"yawn","cog":["yawn"]}
+{"w":"weakened","sum":"weak(虚弱的) + -en(使...) + -ed(形容词后缀)","mn":"被使之变弱的，即虚弱的。","rk":"weak","cog":["weak","weakness"]}
+{"w":"tightrope","sum":"tight(拉紧的) + rope(绳索)","mn":"拉得很紧的杂技绳索。","rk":"rope","cog":["tight","rope"]}
+{"w":"incensed","sum":"in-(进入/使) + cens(燃烧/发怒) + -ed(形容词后缀)","mn":"内心像点燃熏香或怒火一样被激怒的。","rk":"cense","cog":["incense"]}
+{"w":"futuristic","sum":"future(未来) + -istic(形容词后缀)","mn":"带有对未来幻想色彩的，即未来派的。","rk":"futur","cog":["future"]}
+{"w":"flowery","sum":"flower(花) + -y(形容词后缀)","mn":"布满鲜花的，引申为辞藻华丽的。","rk":"flower","cog":["flower","flourish"]}
+{"w":"commandeer","sum":"command(命令) + -eer(名词/动词后缀表从事)","mn":"以军事命令强制征用物资或房屋。","rk":"mand","cog":["command","demand","mandate"]}
+{"w":"coincidental","sum":"co-(共同) + in-(在内) + cad(落下) + -ental(形容词后缀)","mn":"多件事情在同一时刻巧合降临的。","rk":"cad","cog":["coincide","incidence","accident"]}
+{"w":"arranged","sum":"ar-(向) + rang(排列) + -ed(形容词后缀)","mn":"被妥善排列和部署好的。","rk":"range","cog":["arrange","arrangement","range"]}
+{"w":"vagueness","sum":"vague(模糊的) + -ness(名词后缀)","mn":"轮廓不清的状态，即含糊、暧昧。","rk":"vague","cog":["vague"]}
+{"w":"uneventful","sum":"un-(无) + event(事件) + -ful(充满)","mn":"没有发生什么重大事件的，即平静无事的。","rk":"vent","cog":["event","eventual","prevent"]}
+{"w":"unconsciousness","sum":"un-(不) + conscious(有意识的) + -ness(名词后缀)","mn":"失去知觉和觉察能力的状态，即无意识。","rk":"sci","cog":["conscious","science","conscience"]}
+{"w":"swirling","sum":"swirl(盘旋) + -ing(名词后缀)","mn":"液体或气体旋转打转形成的涡流。","rk":"swirl","cog":["swirl"]}
+{"w":"roving","sum":"rove(漫游) + -ing(形容词后缀)","mn":"四处游荡、流动的。","rk":"rove","cog":["rove","rover"]}
+{"w":"retrain","sum":"re-(重新) + train(训练)","mn":"对某人进行重新培训。","rk":"train","cog":["train","trainer","retraining"]}
+{"w":"quirky","sum":"quirk(怪癖) + -y(形容词后缀)","mn":"充满古怪癖好和离奇特征的。","rk":"quirk","cog":["quirk"]}
+{"w":"militate","sum":"milit(兵/作战) + -ate(动词后缀)","mn":"像军队作战一样发挥排挤或反对的作用。","rk":"milit","cog":["military","militant","militia"]}
+{"w":"foaming","sum":"foam(泡沫) + -ing(形容词后缀)","mn":"产生大量泡沫的。","rk":"foam","cog":["foam","foamy"]}
+{"w":"featureless","sum":"feature(特色) + -less(无)","mn":"没有任何鲜明面貌或特雷的，即平庸的。","rk":"feat","cog":["feature"]}
+{"w":"curling","sum":"curl(卷曲) + -ing(名词后缀)","mn":"使卷曲的动作，或指冰上溜石游戏（因石块旋转滑行得名）。","rk":"curl","cog":["curl","curly"]}
+{"w":"checking","sum":"check(检查) + -ing(名词后缀)","mn":"核对、检验的动作。","rk":"check","cog":["check"]}
+{"w":"candlestick","sum":"candle(蜡烛) + stick(棍/架子)","mn":"用来插蜡烛的底座或支架。","rk":"stick","cog":["candle","stick"]}
+{"w":"unworkable","sum":"un-(不能) + work(工作/运转) + -able(可...的)","mn":"无法正常运转或付诸实践的。","rk":"work","cog":["work","worker","workable"]}
+{"w":"undamaged","sum":"un-(未) + damag(损害) + -ed(形容词后缀)","mn":"没有受到任何损害和破坏的。","rk":"damage","cog":["damage"]}
+{"w":"thereabouts","sum":"there(那里) + about(大约) + -s(副词后缀)","mn":"在那个数字或地点周围的附近。","rk":"there","cog":["there","about"]}
+{"w":"tasteful","sum":"taste(品味) + -ful(充满)","mn":"充满良好审美和高雅趣味的。","rk":"taste","cog":["taste","tasty","distaste"]}
+{"w":"strangeness","sum":"strange(奇怪的) + -ness(名词后缀)","mn":"令人感到陌生和奇妙的性质。","rk":"strange","cog":["strange","stranger"]}
+{"w":"refurbished","sum":"re-(重新) + furb(擦亮/翻新) + -ished(形容词后缀)","mn":"重新擦拭修缮一新的。","rk":"furb","cog":["refurbish"]}
+{"w":"preventative","sum":"pre-(在前) + vent(来) + -ative(形容词后缀)","mn":"赶在风险到来之前进行拦截阻挡的。","rk":"vent","cog":["prevent","prevention","convention"]}
+{"w":"famously","sum":"fam(名声) + -ous(形容词) + -ly(副词后缀)","mn":"以极好的、出名的方式，即极好地。","rk":"fam","cog":["fame","famous","infamy"]}
+{"w":"exasperated","sum":"ex-(加强) + asper(粗糙/严厉) + -ated(形容词后缀)","mn":"被逼得脾气变得粗暴烦躁的，即被激怒的。","rk":"asper","cog":["exasperate","asperity"]}
+{"w":"comfy","sum":"comf(舒适，来自comfort) + -y(形容词后缀)","mn":"让人感觉舒适放松的俚语说法。","rk":"fort","cog":["comfort","comfortable"]}
+{"w":"blurred","sum":"blur(污迹/使模糊) + -ed(形容词后缀)","mn":"像被污迹弄脏一样看不清的。","rk":"blur","cog":["blur","blurry"]}
+{"w":"blistering","sum":"blister(水疱) + -ing(形容词后缀)","mn":"像起水疱一样酷热猛烈的。","rk":"blister","cog":["blister"]}
+{"w":"whistling","sum":"whistle(吹口哨) + -ing(名词后缀)","mn":"吹奏口哨的声音。","rk":"whistle","cog":["whistle"]}
+{"w":"severed","sum":"sever(切断) + -ed(形容词后缀)","mn":"被强行从中间切断分离的。","rk":"sever","cog":["sever","several"]}
+{"w":"restlessness","sum":"rest(休息) + -less(无) + -ness(名词后缀)","mn":"无法安静休息的烦躁不安状态。","rk":"rest","cog":["rest","restful"]}
+{"w":"repeating","sum":"re-(重新) + peat(寻求/做) + -ing(形容词后缀)","mn":"一遍又一遍重新去做的。","rk":"peat","cog":["repeat","repetition"]}
+{"w":"renegotiate","sum":"re-(重新) + negotiate(谈判)","mn":"双方坐下来重新进行条款谈判。","rk":"negoti","cog":["negotiate","negotiation"]}
+{"w":"ransack","sum":"ran-(反/向上，源自hrings) + sack(劫掠)","mn":"把屋里屋外翻个底朝天地到处搜寻掠夺。","rk":"sack","cog":["sack"]}
+{"w":"inlaid","sum":"in-(在内) + laid(放置/铺)","mn":"把材料嵌放置在表面之中的。","rk":"lay","cog":["inlay","lay","overlay"]}
+{"w":"unsolicited","sum":"un-(不) + solicit(恳求/索取) + -ed(形容词后缀)","mn":"并非应别人恳求而主动提供的。","rk":"solicit","cog":["solicit","solicitation"]}
+{"w":"officialdom","sum":"official(官员) + -dom(领域/群体后缀)","mn":"官员们组成的整个阶层和官场。","rk":"fice","cog":["office","official"]}
+{"w":"enchanted","sum":"en-(使) + chant(唱歌/咒语) + -ed(形容词后缀)","mn":"被美妙歌声或魔法咒语迷住的，即着魔的。","rk":"chant","cog":["enchant","chant","recant"]}
+{"w":"calming","sum":"calm(平静) + -ing(形容词后缀)","mn":"具有让情绪平复作用的。","rk":"calm","cog":["calm"]}
+{"w":"upgrading","sum":"up-(向上) + grad(级别) + -ing(名词后缀)","mn":"将档次或系统提升到更高阶别的过程。","rk":"grad","cog":["upgrade","grade","gradual"]}
+{"w":"spaniel","sum":"spani(西班牙) + -el(指小后缀)","mn":"原产自西班牙的长毛垂耳猎犬。","rk":"spani"}
+{"w":"causeway","sum":"cause(夯实的路，源自calx石灰) + way(路)","mn":"用石头夯筑在水面或湿地上的高起的堤道。","rk":"way","cog":["cause","way"]}
+{"w":"magically","sum":"magic(魔法) + -al(形容词) + -ly(副词后缀)","mn":"像施了魔法一样奇迹般地。","rk":"magic","cog":["magic","magical"]}
+{"w":"unending","sum":"un-(不) + end(结束) + -ing(形容词后缀)","mn":"永远不会走到头、没有尽头的。","rk":"end","cog":["end","endless"]}
+{"w":"incalculable","sum":"in-(不) + calcul(计算) + -able(可...的)","mn":"大到根本无法用数字去计算的。","rk":"calcul","cog":["calculate","calculation"]}
+{"w":"disparaging","sum":"dis-(向下) + par(平等/价值) + -aging(形容词后缀)","mn":"把别人的价值往下贬低的，即蔑视的。","rk":"par","cog":["disparage","peer","parity"]}
+{"w":"withering","sum":"wither(枯萎) + -ing(形容词后缀)","mn":"使植物干枯或使人泄气的。","rk":"wither","cog":["wither"]}
+{"w":"undignified","sum":"un-(不) + dign(尊严) + -ified(形容词后缀)","mn":"失去尊严、有失体面的。","rk":"dign","cog":["dignify","dignity","indignant"]}
+{"w":"pitched","sum":"pitch(搭帐篷/倾斜) + -ed(形容词后缀)","mn":"呈斜坡状或搭好营地的。","rk":"pitch","cog":["pitch"]}
+{"w":"overseen","sum":"over-(在...上方) + seen(看，see的过去分词)","mn":"从高处向下进行监督和管理的。","rk":"see","cog":["oversee","supervisor"]}
+{"w":"imperceptible","sum":"im-(不) + per-(彻底) + cept(抓/感知) + -ible(可...的)","mn":"细微到无法用感官捕捉到的，即察觉不到的。","rk":"cept","cog":["perceive","concept","accept"]}
+{"w":"manoeuvring","sum":"","mn":"","skip":true}
+{"w":"smoulder","sum":"","mn":"","skip":true}
+{"w":"highest","sum":"","mn":"","skip":true}
+{"w":"smouldering","sum":"","mn":"","skip":true}
+{"w":"shouting","sum":"","mn":"","skip":true}
+{"w":"paved","sum":"","mn":"","skip":true}
+{"w":"bullshit","sum":"","mn":"","skip":true}
+{"w":"missed","sum":"","mn":"","skip":true}
+{"w":"dutchman","sum":"","mn":"","skip":true}
+{"w":"blocked","sum":"","mn":"","skip":true}
+{"w":"sought","sum":"","mn":"","skip":true}
+{"w":"whack","sum":"","mn":"","skip":true}
+{"w":"galore","sum":"","mn":"","skip":true}
+{"w":"spiralling","sum":"","mn":"","skip":true}
+{"w":"dante","sum":"","mn":"","skip":true}
+{"w":"postpon","sum":"","mn":"","skip":true}
+{"w":"barbarism","sum":"barbar-(野蛮) + -ism(名词后缀)","mn":"来自希腊语barbaros（指外族人说话叽里呱啦像bar-bar），演变为野蛮状态。","rk":"barbar","cog":["barbarian","barbaric"]}
+{"w":"unreadable","sum":"un-(不) + read(读) + -able(可...的)","mn":"无法阅读的，枯燥无味到读不下去的。","rk":"read","cog":["reader","readable","reading"]}
+{"w":"providence","sum":"pro-(向前) + vid-(看) + -ence(名词后缀)","mn":"向前看得远，即深谋远虑或上天的天意护佑。","rk":"vid","cog":["provide","provider","evident"]}
+{"w":"improperly","sum":"im-(不) + pro-(好) + per-(完成) + -ly(副词后缀)","mn":"不恰当地，不符合正确标准地。","rk":"propr","cog":["proper","property","improper"]}
+{"w":"footbridge","sum":"foot(脚/步行) + bridge(桥)","mn":"专门供行人步行过往的桥。","rk":"bridge","cog":["foot","bridge","footpath"]}
+{"w":"nakedness","sum":"naked(裸露的) + -ness(名词后缀)","mn":"赤身裸体，毫无遮掩的状态。","rk":"naked","cog":["naked"]}
+{"w":"decker","sum":"deck(甲板/层) + -er(名词后缀，表物或人)","mn":"指带有特定层数甲板的船只或装饰者。","rk":"deck","cog":["deck"]}
+{"w":"plausibility","sum":"plaus-(赞许/可信) + -ibility(能力/性质)","mn":"值得喝彩、貌似有理可信的性质。","rk":"plaud","cog":["plausible","plaudit"]}
+{"w":"heartbreak","sum":"heart(心) + break(碎)","mn":"心碎，极度悲伤。","rk":"break","cog":["heartache","heartbroken"]}
+{"w":"behead","sum":"be-(使...) + head(头)","mn":"把头从身体上移开，即斩首。","rk":"head","cog":["ahead","header"]}
+{"w":"preparedness","sum":"pre-(预先) + par-(准备) + -ed + -ness(名词后缀)","mn":"预先做好准备的状态，战备状态。","rk":"par","cog":["prepare","preparation","repair"]}
+{"w":"variegated","sum":"vari-(变化) + egat-(驱动/做) + -ed(形容词后缀)","mn":"呈现出多种不同颜色变化的，斑驳的。","rk":"vari","cog":["variety","various","vary"]}
+{"w":"uninspiring","sum":"un-(不) + in-(向内) + spir-(呼吸/赋予灵气) + -ing","mn":"无法向人注入灵气或激起兴趣的。","rk":"spir","cog":["inspire","expire","spirit"]}
+{"w":"unhindered","sum":"un-(不) + hinder(阻碍) + -ed(形容词后缀)","mn":"没有受到任何阻碍的。","rk":"hinder","cog":["hinder","hindrance"]}
+{"w":"undiminished","sum":"un-(不) + de-(向下/变小) + min-(小) + -ished","mn":"没有被减小或降低的，保持原样的。","rk":"min","cog":["diminish","miniature","minor"]}
+{"w":"plaything","sum":"play(玩) + thing(物)","mn":"供人玩耍的玩具或玩物。","rk":"play","cog":["play","playful"]}
+{"w":"perusal","sum":"per-(彻底) + us-(使用/利用) + -al(名词后缀)","mn":"把书本内容彻底过一遍，即精读、细读。","rk":"us","cog":["use","peruse","usual"]}
+{"w":"immobilise","sum":"im-(不/无) + mobil-(移动) + -ise(动词后缀)","mn":"使不能移动，固定住。","rk":"mob","cog":["mobile","mobility","automobile"]}
+{"w":"ferociously","sum":"feroc-(凶猛的) + -ious(形容词后缀) + -ly(副词后缀)","mn":"以凶猛、野蛮、残忍的方式。","rk":"ferox","cog":["ferocious","ferocity"]}
+{"w":"unwisely","sum":"un-(不) + wise(明智的) + -ly(副词后缀)","mn":"不明智地，愚笨地。","rk":"wise","cog":["wisdom","wise"]}
+{"w":"unsigned","sum":"un-(无) + sign(签名) + -ed(形容词后缀)","mn":"没有签上名字的，无署名的。","rk":"sign","cog":["signal","signature","resign"]}
+{"w":"unethical","sum":"un-(不) + ethic(伦理/道德) + -al(形容词后缀)","mn":"违背道德伦理的，不道德的。","rk":"ethos","cog":["ethics","ethical"]}
+{"w":"sympathiser","sum":"sym-(共同) + path-(感情) + -is + -er(人)","mn":"感同身受、持相同情感与立场的人，同情支持者。","rk":"path","cog":["sympathy","empathy","pathetic"]}
+{"w":"reborn","sum":"re-(再次) + born(出生)","mn":"再次出生的，重生的，更新的。","rk":"bor","cog":["birth","born","bearer"]}
+{"w":"lunacy","sum":"lun-(月亮) + -acy(名词后缀)","mn":"古人认为精神失常受月相盈亏影响，即疯狂。","rk":"luna","cog":["lunar","lunatic"]}
+{"w":"groundless","sum":"ground(地基/根据) + -less(无)","mn":"没有地基支撑的，即毫无根据的。","rk":"ground","cog":["ground","underground"]}
+{"w":"galvanise","sum":"Galvani(伽伐尼，意面科学家) + -ise(动词后缀)","mn":"因发现生物电流的Galvani而得名，指通电刺激或使人振奋。","rk":"galvani"}
+{"w":"erroneously","sum":"err-(漫游/错误) + -oneous(形容词后缀) + -ly","mn":"带有偏差和错误地，不正确地。","rk":"err","cog":["error","errant","erratic"]}
+{"w":"confidentially","sum":"con-(共同) + fid-(信任) + -ential + -ly","mn":"基于绝对信任、作为秘密心腹话地。","rk":"fid","cog":["confident","fidelity","confide"]}
+{"w":"competently","sum":"com-(共同) + pet-(追求/竞争) + -ent + -ly","mn":"能够胜任、达到标准地。","rk":"pet","cog":["competent","competition","compete"]}
+{"w":"abominable","sum":"ab-(远离) + omin-(凶兆) + -able(可...的)","mn":"让人想因不祥凶兆而远离的，极其可憎的。","rk":"omen","cog":["abominate","omen","ominous"]}
+{"w":"urinate","sum":"urin-(尿) + -ate(动词后缀)","mn":"排出尿液，小便。","rk":"ur","cog":["urine","urinal"]}
+{"w":"unmanageable","sum":"un-(不) + man-(手/处理) + -age + -able","mn":"无法用手去操作控制的，难管理的。","rk":"man","cog":["manage","manager","manual"]}
+{"w":"undisciplined","sum":"un-(不) + disciplin-(训练/纪律) + -ed","mn":"未接受过严格训练和管束的，缺乏纪律的。","rk":"disciple","cog":["discipline","disciple"]}
+{"w":"newness","sum":"new(新的) + -ness(名词后缀)","mn":"崭新，新奇的状态。","rk":"new","cog":["renew","news"]}
+{"w":"immovable","sum":"im-(不) + mov-(移动) + -able(可...的)","mn":"无法被移动的，固定的。","rk":"mov","cog":["move","remove","mobile"]}
+{"w":"identified","sum":"i-(同一) + dent-(牙齿/特征) + -ify + -ed","mn":"被认定为具有同一特征的，经验证识别的。","rk":"dent","cog":["identity","identify","identical"]}
+{"w":"hypothermia","sum":"hypo-(低于) + therm-(热/温) + -ia(病症)","mn":"体温低于正常标准的状态，即低体温症。","rk":"therm","cog":["thermometer","thermal","hypodermic"]}
+{"w":"heartache","sum":"heart(心) + ache(痛)","mn":"心脏隐隐作痛，引申为内心悲伤痛苦。","rk":"ache","cog":["headache","toothache"]}
+{"w":"handover","sum":"hand(手) + over(越过)","mn":"从一人手中转交给另一人，即移交。","rk":"hand","cog":["hand","handle"]}
+{"w":"feathered","sum":"feather(羽毛) + -ed(形容词后缀)","mn":"长有羽毛的，被羽毛覆盖的。","rk":"feather","cog":["feather"]}
+{"w":"extortion","sum":"ex-(出) + tort-(扭曲/拧) + -ion(名词后缀)","mn":"强行把别人的财物给“拧”出来，即敲诈勒索。","rk":"tort","cog":["torture","distort","retort"]}
+{"w":"cheapness","sum":"cheap(便宜的) + -ness(名词后缀)","mn":"价格低廉，廉价的性质。","rk":"cheap","cog":["cheap"]}
+{"w":"banality","sum":"banal(陈腐的) + -ity(名词后缀)","mn":"陈腐平常、毫无新意的言行或性质。","rk":"banal","cog":["banal"]}
+{"w":"adjudge","sum":"ad-(向/去) + judg-(判断/审判)","mn":"经法庭或权威正式审判并裁定。","rk":"judg","cog":["judge","judgment","judiciary"]}
+{"w":"yellowish","sum":"yellow(黄色) + -ish(带...色彩的)","mn":"略微带点黄色的，微黄的。","rk":"yellow","cog":["yellow"]}
+{"w":"unseat","sum":"un-(剥夺/反向) + seat(座位)","mn":"从座位上拉下来，即剥夺席位、罢免。","rk":"seat","cog":["seat"]}
+{"w":"unfocused","sum":"un-(不) + focus(焦距) + -ed(形容词后缀)","mn":"没有聚焦到一点的，注意力不集中的。","rk":"focus","cog":["focus","focal"]}
+{"w":"uncritically","sum":"un-(不) + critic(批评) + -al + -ly","mn":"不加思考批评与辨别地接受。","rk":"crit","cog":["critic","critical","criticism"]}
+{"w":"southerner","sum":"south(南方) + -ern(方位后缀) + -er(人)","mn":"出生或居住在南部地区的人。","rk":"south","cog":["south","northern","eastern"]}
+{"w":"roomy","sum":"room(空间) + -y(形容词后缀)","mn":"充满空间的，宽敞大方的。","rk":"room","cog":["room","bedroom"]}
+{"w":"penthouse","sum":"pent-(悬挂/附着) + house(房屋)","mn":"原指依附在大建筑旁的小屋，现指顶层公寓。","rk":"house","cog":["house","pentagon"]}
+{"w":"noticeboard","sum":"notice(通告) + board(板)","mn":"张贴通知通告的板子，布告牌。","rk":"board","cog":["notice","board"]}
+{"w":"headless","sum":"head(头) + -less(无)","mn":"没有头的，或无领导无核心的。","rk":"head","cog":["head","headlong"]}
+{"w":"embattled","sum":"em-(使处于) + battl-(战斗) + -ed","mn":"布满防御工事、处于四面楚歌交战中的。","rk":"batt","cog":["battle","combat"]}
+{"w":"degraded","sum":"de-(向下) + grad-(级/阶梯) + -ed","mn":"从高等级跌落下来的，降级的、退化的。","rk":"grad","cog":["grade","gradual","upgrade"]}
+{"w":"branded","sum":"brand(烙印/品牌) + -ed(形容词后缀)","mn":"打上烧灼烙印的，或属于名牌商标的。","rk":"brand","cog":["brand","branding"]}
+{"w":"toaster","sum":"toast(烤面包) + -er(名词后缀，具象物)","mn":"用来加热烘烤面包的机器。","rk":"toast","cog":["toast"]}
+{"w":"rearing","sum":"rear(抚养/后部) + -ing(名词后缀)","mn":"对下一代的悉心饲养与抚育。","rk":"rear","cog":["rear"]}
+{"w":"numbering","sum":"number(数字/编号) + -ing(名词后缀)","mn":"对物品或条目进行编号的方式。","rk":"number","cog":["number","numeral"]}
+{"w":"constriction","sum":"con-(加强) + strict-(拉紧/压缩) + -ion(名词后缀)","mn":"内部肌肉或通道的收缩、紧压感。","rk":"string","cog":["strict","restrict","stringent"]}
+{"w":"bouncy","sum":"bounce(弹跳) + -y(形容词后缀)","mn":"充满弹力的，精神抖擞活泼的。","rk":"bounce","cog":["bounce"]}
+{"w":"blurring","sum":"","mn":"","skip":true}
+{"w":"dracula","sum":"","mn":"","skip":true}
+{"w":"trojan","sum":"","mn":"","skip":true}
+{"w":"roasting","sum":"","mn":"","skip":true}
+{"w":"glistening","sum":"","mn":"","skip":true}
+{"w":"fastest","sum":"","mn":"","skip":true}
+{"w":"cocky","sum":"","mn":"","skip":true}
+{"w":"ripper","sum":"","mn":"","skip":true}
+{"w":"matched","sum":"","mn":"","skip":true}
+{"w":"fleetingly","sum":"","mn":"","skip":true}
+{"w":"churlish","sum":"","mn":"","skip":true}
+{"w":"balkan","sum":"","mn":"","skip":true}
+{"w":"marylebone","sum":"","mn":"","skip":true}
+{"w":"mugger","sum":"","mn":"","skip":true}
+{"w":"brecon","sum":"","mn":"","skip":true}
+{"w":"lacey","sum":"","mn":"","skip":true}
+{"w":"unacceptably","sum":"","mn":"","skip":true}
+{"w":"pitifully","sum":"","mn":"","skip":true}
+{"w":"fluted","sum":"","mn":"","skip":true}
+{"w":"delaying","sum":"","mn":"","skip":true}
+{"w":"tumbling","sum":"","mn":"","skip":true}
+{"w":"toasted","sum":"","mn":"","skip":true}
+{"w":"sweating","sum":"","mn":"","skip":true}
+{"w":"snugly","sum":"","mn":"","skip":true}
+{"w":"offing","sum":"","mn":"","skip":true}
+{"w":"merged","sum":"","mn":"","skip":true}
+{"w":"jerky","sum":"","mn":"","skip":true}
+{"w":"dripping","sum":"","mn":"","skip":true}
+{"w":"disorientated","sum":"","mn":"","skip":true}
+{"w":"blown","sum":"","mn":"","skip":true}
+{"w":"balding","sum":"","mn":"","skip":true}
+{"w":"tweak","sum":"","mn":"","skip":true}
+{"w":"smock","sum":"","mn":"","skip":true}
+{"w":"pushy","sum":"","mn":"","skip":true}
+{"w":"gaming","sum":"","mn":"","skip":true}
+{"w":"departed","sum":"","mn":"","skip":true}
+{"w":"curving","sum":"","mn":"","skip":true}
+{"w":"bespectacled","sum":"","mn":"","skip":true}
+{"w":"squawk","sum":"","mn":"","skip":true}
+{"w":"springy","sum":"","mn":"","skip":true}
+{"w":"plaid","sum":"","mn":"","skip":true}
+{"w":"kiddy","sum":"","mn":"","skip":true}
+{"w":"dotty","sum":"","mn":"","skip":true}
+{"w":"banger","sum":"","mn":"","skip":true}
+{"w":"anglo","sum":"","mn":"","skip":true}
+{"w":"unceremoniously","sum":"","mn":"","skip":true}
+{"w":"twirl","sum":"","mn":"","skip":true}
+{"w":"siphon","sum":"","mn":"","skip":true}
+{"w":"haddock","sum":"","mn":"","skip":true}
+{"w":"highgate","sum":"","mn":"","skip":true}
+{"w":"forrest","sum":"","mn":"","skip":true}
+{"w":"baltimore","sum":"","mn":"","skip":true}
+{"w":"achilles","sum":"","mn":"","skip":true}
+{"w":"inaudible","sum":"in-(不) + aud(听) + -ible(可…的)","mn":"in-不 + aud听 + -ible可…的：听不见的","rk":"aud","cog":["audio","audible","audience"]}
+{"w":"humiliated","sum":"humil(低/谦卑) + -ate(使…) + -ed(表形容词)","mn":"humil低 + -ate使…：使人格变低，感到羞辱的","rk":"humil","cog":["humiliate","humility","humble"]}
+{"w":"clipped","sum":"clip(修剪) + -ed(表过去分词)","mn":"clip剪切 + -ed：被修剪过或精简的","rk":"clip","cog":["clip","clipper"]}
+{"w":"authoritarianism","sum":"author(权力/创始人) + -itarian(主义者) + -ism(主义)","mn":"author权威 + -itarian…的 + -ism主义：独裁主义","rk":"author","cog":["authoritative","authority","author"]}
+{"w":"alienated","sum":"alilen(他人的/异) + -ate(使…) + -ed(表形容词)","mn":"alien异国/他人 + -ate使…：使疏远的","rk":"alien","cog":["alien","alienate","alienation"]}
+{"w":"airwave","sum":"air(空气) + wave(波)","mn":"air空气 + wave波：通过空气传播的电波","rk":"wave","cog":["air","wave","microwave"]}
+{"w":"unreservedly","sum":"un-(不) + re-(回) + serv(保留) + -edly(副词后缀)","mn":"un-不 + re-回 + serv保留：毫无保留地，坦率地","rk":"serv","cog":["reserve","reservation","preserve"]}
+{"w":"undisguised","sum":"un-(不) + dis-(否定) + guis(装扮) + -ed(形容词后缀)","mn":"un-不 + dis-不 + guis伪装：没有伪装的，公开的","rk":"guise","cog":["disguise","guise"]}
+{"w":"stabilising","sum":"stabil(稳定) + -is(e)(使…) + -ing(现在分词后缀)","mn":"stabil稳定 + -ise使…：使稳定和安定的","rk":"stabil","cog":["stable","stabilize","stability"]}
+{"w":"ritualistic","sum":"ritu(仪式) + -al(形容词后缀) + -istic(…的)","mn":"ritu仪式 + -al + -istic：形式主义的，仪式的","rk":"rite","cog":["rite","ritual","routine"]}
+{"w":"rioter","sum":"riot(暴动) + -er(名词后缀，人)","mn":"riot暴动 + -er人：参与暴动的人，暴徒","rk":"riot","cog":["riot","rioting"]}
+{"w":"playfully","sum":"play(玩耍) + -ful(充满…) + -ly(副词后缀)","mn":"play玩 + -ful充满 + -ly：开玩笑地，嬉戏地","rk":"play","cog":["play","playful","player"]}
+{"w":"outsize","sum":"out-(超) + size(尺寸)","mn":"out超出 + size尺寸：超出常规尺码的，特大的","rk":"size","cog":["oversize"]}
+{"w":"ordinariness","sum":"ordin(正常/通常) + -ary(形容词后缀) + -ness(名词后缀)","mn":"ordin通常 + -ariness：寻常，平凡","rk":"ordin","cog":["ordinary","extraordinary","coordinate"]}
+{"w":"mobilisation","sum":"mobil(运动/移动) + -is(e)(动词后缀) + -ation(名词后缀)","mn":"mobil活动 + -isation：使动员起来","rk":"mobil","cog":["mobile","mobilize","mobility"]}
+{"w":"menacingly","sum":"menac(威胁) + -ingly(副词后缀)","mn":"menac威胁 + -ingly：充满威胁地","rk":"menac","cog":["menace","menacing"]}
+{"w":"inscribed","sum":"in-(进入/在…上) + scrib(写/刻) + -ed(形容词后缀)","mn":"in在…上 + scrib写/刻：刻有铭文的，内切的","rk":"scrib","cog":["scribe","script","describe","inscribe"]}
+{"w":"handlebar","sum":"handle(把手) + bar(杆)","mn":"handle把手 + bar杆：自行车等的手把","rk":"bar","cog":["handle","bar","hardware"]}
+{"w":"ethnically","sum":"ethnic(种族的) + -ally(副词后缀)","mn":"ethnic种族的 + -ally：在人种上，在民族上","rk":"ethno","cog":["ethnic","ethnicity"]}
+{"w":"enquirer","sum":"en-(加强) + quir(寻找/询问) + -er(名词后缀)","mn":"en-加强 + quir寻找 + -er人：询问者，调查者","rk":"quir","cog":["inquire","query","inquest"]}
+{"w":"doubter","sum":"doubt(怀疑) + -er(名词后缀)","mn":"doubt怀疑 + -er人：怀疑论者，不信者","rk":"doubt","cog":["doubt","doubtful","indubitable"]}
+{"w":"cockerel","sum":"cock(公鸡) + -erel(指小后缀)","mn":"cock公鸡 + -erel小：小公鸡","rk":"cock","cog":["cock"]}
+{"w":"claustrophobia","sum":"claustro(关闭) + phobia(恐惧症)","mn":"claustro关闭 + phobia恐惧：幽闭恐怖症","rk":"phobia","cog":["claustrophobic","phobia"]}
+{"w":"casement","sum":"case(框/罩) + -ment(名词后缀)","mn":"case框 + -ment名词：窗框，玻璃窗","rk":"case","cog":["case","encase"]}
+{"w":"alsatian","sum":"Alsace(阿尔萨斯) + -ian(人/的)","mn":"Alsace地名 + -ian来自…的：阿尔萨斯的","rk":"alsace"}
+{"w":"uninvited","sum":"un-(不) + invit(邀请) + -ed(形容词后缀)","mn":"un-不 + invit邀请 + -ed：未被邀请的","rk":"vit","cog":["invite","invitation"]}
+{"w":"monopolistic","sum":"mono-(单独/垄断) + pol(卖) + -istic(形容词后缀)","mn":"mono单一 + pol卖 + -istic：独占的，垄断的","rk":"polein","cog":["monopoly","monopolize","oligopoly"]}
+{"w":"lookalike","sum":"look(看/外表) + alike(相像的)","mn":"look外表 + alike相像：长相酷似的人","rk":"like","cog":["look","alike","likeness"]}
+{"w":"ineffectiveness","sum":"in-(不) + effect(效果) + -ive(形容词) + -ness(名词)","mn":"in-不 + effect效果 + -iveness名词：无效，无能","rk":"fect","cog":["effect","effective","defect"]}
+{"w":"finder","sum":"find(找到) + -er(名词后缀)","mn":"find寻找 + -er人：发现者","rk":"find","cog":["find","finding"]}
+{"w":"chopping","sum":"chop(砍切) + -ing(名词/动名词后缀)","mn":"chop砍 + -ing：砍，切碎","rk":"chop","cog":["chop","chopper"]}
+{"w":"bending","sum":"bend(弯曲) + -ing(名词/动名词后缀)","mn":"bend弯曲 + -ing：弯曲，弯曲处","rk":"bend","cog":["bend","bent"]}
+{"w":"addressed","sum":"ad-(向) + dress(管理/排列/准备) + -ed(形容词后缀)","mn":"ad向 + dress整理/写地址 + -ed：已写地址的，已处理的","rk":"dress","cog":["address","redress"]}
+{"w":"typescript","sum":"type(打字) + script(手稿/文字)","mn":"type打字 + script文字：打字机打印的文件","rk":"script","cog":["type","script","transcript"]}
+{"w":"tendril","sum":"tend(伸展) + -ril(指小后缀)","mn":"tend伸展 + -ril小：植物细长的卷须","rk":"tend","cog":["tend","tendency","tension"]}
+{"w":"railwayman","sum":"railway(铁路) + man(人)","mn":"railway铁路 + man人：铁路职工","rk":"man","cog":["railway","rail"]}
+{"w":"paternalism","sum":"patern(父亲) + -al(形容词) + -ism(主义)","mn":"patern父亲 + -al + -ism主义：家长式作风","rk":"pater","cog":["paternal","fraternal","paternity"]}
+{"w":"indoctrination","sum":"in-(进入) + doctrin(教义) + -ation(名词后缀)","mn":"in进入 + doctrin教义 + -ation：灌输，教化","rk":"doc","cog":["doctrine","doctor","document"]}
+{"w":"fishmonger","sum":"fish(鱼) + monger(贩子)","mn":"fish鱼 + monger小贩：鱼贩，鱼商","rk":"monger","cog":["ironmonger"]}
+{"w":"examining","sum":"ex-(出) + amin(测量/权衡) + -ing(现在分词后缀)","mn":"ex出 + amin测量 + -ing：检查的，审查的","rk":"amin","cog":["examine","examination"]}
+{"w":"steelwork","sum":"steel(钢铁) + work(工程/工作)","mn":"steel钢 + work工程：钢铁工程，钢结构","rk":"work","cog":["steel","work","framework"]}
+{"w":"rhyming","sum":"rhym(押韵) + -ing(名词后缀)","mn":"rhyme押韵 + -ing：押韵，韵脚","rk":"rhyme","cog":["rhyme","rhythm"]}
+{"w":"ploughman","sum":"plough(犁) + man(人)","mn":"plough犁 + man人：农夫，庄稼汉","rk":"man","cog":["plough","plow"]}
+{"w":"mainline","sum":"main(主要的) + line(线)","mn":"main主要的 + line线：主线，干线","rk":"line","cog":["main","line","airline"]}
+{"w":"informational","sum":"in-(进入) + form(形成) + -ation(名词) + -al(形容词)","mn":"in + form形成 + -ation + -al：信息的，提供情报的","rk":"form","cog":["inform","information","format"]}
+{"w":"crossover","sum":"cross(交叉) + over(越过)","mn":"cross交叉 + over越过：交叉点，转到另一方","rk":"cross","cog":["cross","over","passover"]}
+{"w":"battlement","sum":"battle(战斗) + -ment(名词后缀)","mn":"battle战斗 + -ment：城墙上的城垛，雉堞","rk":"battle","cog":["battle","combat"]}
+{"w":"attender","sum":"at-(向) + tend(照料/出席) + -er(名词后缀)","mn":"at向 + tend照料/出席 + -er人：出席者，常客","rk":"tend","cog":["attend","attention","attendant"]}
+{"w":"amazonian","sum":"Amazon(亚马逊) + -ian(形容词后缀)","mn":"Amazon亚马逊 + -ian：亚马逊河的，强壮如男人的","rk":"amazon","cog":["amazon"]}
+{"w":"sociability","sum":"soci(同伴/社会) + -ability(能力)","mn":"soci社会 + -ability能力：善于交际，社交能力","rk":"soci","cog":["social","society","associate"]}
+{"w":"slaughterhouse","sum":"slaughter(屠杀) + house(房子)","mn":"slaughter屠杀 + house房子：屠宰场","rk":"house","cog":["slaughter","house"]}
+{"w":"inhalation","sum":"in-(进入) + hal(呼吸) + -ation(名词后缀)","mn":"in进入 + hal呼吸 + -ation名词：吸入，吸气","rk":"hal","cog":["inhale","exhale"]}
+{"w":"inadmissible","sum":"in-(不) + ad-(向) + miss(送/允许) + -ible(可…的)","mn":"in-不 + ad向 + miss允许 + -ible：不能承认的，不许可的","rk":"miss","cog":["admit","mission","dismiss"]}
+{"w":"grapefruit","sum":"grape(葡萄) + fruit(水果)","mn":"grape葡萄 + fruit果实：西柚，葡萄柚","rk":"fruit","cog":["grape","fruit"]}
+{"w":"engineered","sum":"engin(引擎/机智) + -eer(从事…的人) + -ed(形容词)","mn":"engine工程 + -eer + -ed：经过设计的，工程处理的","rk":"engin","cog":["engine","engineer","engineering"]}
+{"w":"antelope","sum":"anthos(花) + ops(眼睛/面孔) -> antelope","mn":"源自古希腊语，指眼大而美丽的羚羊","rk":"ops"}
+{"w":"amalgamated","sum":"a-(表加强) + malgam(软金属/汞合金) + -ated(形容词)","mn":"a-加强 + amalgam汞合金 + -ed：合并的，混合的","rk":"amalgam","cog":["amalgam","amalgamate","amalgamation"]}
+{"w":"disappeared","sum":"dis-(不/消失) + ap-(向) + pear(出现) + -ed(过去分词)","mn":"dis-不 + appear出现 + -ed：消失了的","rk":"par","cog":["appear","disappear","transparent"]}
+{"w":"conglomeration","sum":"con-(共同) + glomer(球团) + -ation(名词后缀)","mn":"con共同 + glomer成团 + -ation：团块，混合物","rk":"glomer","cog":["conglomerate"]}
+{"w":"menstrual","sum":"menstr(月) + -ual(形容词后缀)","mn":"menstr月 + -ual：每月一次的，月经的","rk":"mensis","cog":["menstruation"]}
+{"w":"maltese","sum":"Malta(马耳他) + -ese(人/的)","mn":"Malta马耳他 + -ese：马耳他的，马耳他人","rk":"malta"}
+{"w":"seaward","sum":"sea(海) + -ward(向…方向)","mn":"sea海 + -ward向…：面向大海的，朝海的","rk":"ward","cog":["sea","forward","homeward"]}
+{"w":"abscess","sum":"ab-(离开) + ced(走) -> abscess(脓肿)","mn":"ab离开 + ced走：体液聚集成脓包，脓肿","rk":"ced","cog":["accede","secede"]}
+{"w":"salmonella","sum":"Salmon(人名) + -ella(微小/细菌后缀)","mn":"Salmon科学家名 + -ella小：沙门氏菌","rk":"salmon"}
+{"w":"smallholding","sum":"small(小的) + holding(拥有的小块地产)","mn":"small小 + holding持有地：小农场，小块农田","rk":"hold","cog":["small","hold"]}
+{"w":"evacuee","sum":"e-(出) + vacu(空) + -ee(被动受动者)","mn":"e出 + vacu空 + -ee被动者：被撤离、疏散的人","rk":"vacu","cog":["evacuate","vacant","vacuum"]}
+{"w":"slimming","sum":"slim(苗条/变细) + -ing(名词后缀)","mn":"slim苗条 + -ing：减肥，减轻体重","rk":"slim","cog":["slim","slender"]}
+{"w":"strengthened","sum":"strength(力量) + -en(使…) + -ed(过去分词)","mn":"strength力量 + -en使… + -ed：被加强的，巩固的","rk":"strong","cog":["strong","strength","strengthen"]}
+{"w":"smarten","sum":"smart(精明/时髦) + -en(使动后缀)","mn":"smart时髦 + -en使…：使整洁，使潇洒","rk":"smart","cog":["smart"]}
+{"w":"shamelessly","sum":"shame(羞耻) + -less(无) + -ly(副词后缀)","mn":"shame羞耻 + -less无 + -ly：不知羞耻地","rk":"shame","cog":["shame","shameless","ashamed"]}
+{"w":"reiteration","sum":"re-(再次) + iter(重复) + -ation(名词后缀)","mn":"re再次 + iter重复 + -ation：反复重申，重复","rk":"iter","cog":["iterate","reiterate","iteration"]}
+{"w":"lifeblood","sum":"life(生命) + blood(血)","mn":"life生命 + blood血液：生命的源泉，鲜血","rk":"blood","cog":["life","blood","lifeline"]}
+{"w":"credulity","sum":"cred(相信) + -ulity(名词后缀)","mn":"cred相信 + -ulity：轻信，易受骗","rk":"cred","cog":["credit","creed","credulous"]}
+{"w":"copiously","sum":"copi(丰富) + -ous(形容词) + -ly(副词后缀)","mn":"copi丰富 + -ous + -ly：丰富地，充裕地","rk":"copi","cog":["copious","cornucopia"]}
+{"w":"bickering","sum":"bicker(争吵) + -ing(名词/动名词)","mn":"bicker争吵 + -ing：口角，争吵","rk":"bicker","cog":["bicker"]}
+{"w":"velvety","sum":"velvet(天鹅绒) + -y(形容词后缀)","mn":"velvet天鹅绒 + -y：像天鹅绒般平滑的","rk":"velvet","cog":["velvet"]}
+{"w":"unscheduled","sum":"un-(不) + schedul(时间表) + -ed(形容词)","mn":"un-不 + schedul时间表 + -ed：未预定的，不定期的","rk":"schedule","cog":["schedule","scheduled"]}
+{"w":"unmanned","sum":"un-(无) + man(人) + -ed(形容词后缀)","mn":"un无 + man人 + -ed：无人的，无人操纵的","rk":"man","cog":["man","manned"]}
+{"w":"unflattering","sum":"un-(不) + flatter(奉承) + -ing(形容词后缀)","mn":"un-不 + flatter奉承 + -ing：不奉承的，指出缺点的","rk":"flatter","cog":["flatter","flattering"]}
+{"w":"tarnished","sum":"tarnish(玷污/生锈) + -ed(形容词后缀)","mn":"tarnish生锈 + -ed：失去光泽的，生锈的","rk":"tarnish","cog":["tarnish"]}
+{"w":"suntan","sum":"sun(太阳) + tan(晒黑)","mn":"sun太阳 + tan晒黑：皮肤晒黑","rk":"sun","cog":["sun","tan"]}
+{"w":"scavenge","sum":"scaveng(清理垃圾) + -e(动词后缀)","mn":"scavenger清洁工的动词形式：打扫，寻觅废品","rk":"scavenge","cog":["scavenger"]}
+{"w":"mistreat","sum":"mis-(错误/坏) + treat(对待)","mn":"mis坏 + treat对待：虐待，粗暴对待","rk":"treat","cog":["treat","mistreatment","maltreat"]}
+{"w":"marooned","sum":"maroon(流放/孤立) + -ed(形容词后缀)","mn":"maroon孤立 + -ed：被困住的，孤立无援的","rk":"maroon","cog":["maroon"]}
+{"w":"interrogator","sum":"inter-(在…之间/相互) + rog(询问) + -ator(名词后缀)","mn":"inter在其中 + rog询问 + -ator人：审问者，质问者","rk":"rog","cog":["interrogate","interrogation","surrogate"]}
+{"w":"insistently","sum":"in-(加强) + sist(站立) + -ent(形容词) + -ly(副词)","mn":"in加强 + sist站立 + -ently：坚持地，强求地","rk":"sist","cog":["insist","persist","consist"]}
+{"w":"humourless","sum":"humour(幽默) + -less(无)","mn":"humour幽默 + -less无：缺乏幽默感的","rk":"humour","cog":["humour","humorous"]}
+{"w":"hothouse","sum":"hot(热的) + house(房子)","mn":"hot热 + house房子：温室，温床","rk":"house","cog":["hot","house","greenhouse"]}
+{"w":"knotted","sum":"","mn":"","skip":true}
+{"w":"ketchup","sum":"","mn":"","skip":true}
+{"w":"hither","sum":"","mn":"","skip":true}
+{"w":"bulging","sum":"","mn":"","skip":true}
+{"w":"stubby","sum":"","mn":"","skip":true}
+{"w":"heathen","sum":"","mn":"","skip":true}
+{"w":"guardsman","sum":"","mn":"","skip":true}
+{"w":"frilly","sum":"","mn":"","skip":true}
+{"w":"flagstone","sum":"","mn":"","skip":true}
+{"w":"drowned","sum":"","mn":"","skip":true}
+{"w":"puffy","sum":"","mn":"","skip":true}
+{"w":"moonlit","sum":"","mn":"","skip":true}
+{"w":"collie","sum":"","mn":"","skip":true}
+{"w":"tasmania","sum":"","mn":"","skip":true}
+{"w":"stonehenge","sum":"","mn":"","skip":true}
+{"w":"stepney","sum":"","mn":"","skip":true}
+{"w":"dartmouth","sum":"","mn":"","skip":true}
+{"w":"forcep","sum":"","mn":"","skip":true}
+{"w":"davey","sum":"","mn":"","skip":true}
+{"w":"osaka","sum":"","mn":"","skip":true}
+{"w":"goethe","sum":"","mn":"","skip":true}
+{"w":"falmouth","sum":"","mn":"","skip":true}
+{"w":"meant","sum":"","mn":"","skip":true}
+{"w":"truffle","sum":"","mn":"","skip":true}
+{"w":"lowry","sum":"","mn":"","skip":true}
+{"w":"outdone","sum":"","mn":"","skip":true}
+{"w":"fillip","sum":"","mn":"","skip":true}
+{"w":"townscape","sum":"town(城镇) + scape(风景)","mn":"town (城镇)与 scape (风景后缀)组合，指城镇风光。","rk":"scape","cog":["landscape","seascape"]}
+{"w":"shadowed","sum":"shadow(阴影) + -ed(形容词后缀)","mn":"shadow (阴影)加上形容词后缀 -ed，表示附有阴影的。","rk":"shadow","cog":["shadow","shadowy","overshadow"]}
+{"w":"miscarry","sum":"mis-(错误) + carry(运送/举止)","mn":"mis- (错误) + carry (运送)，运送出错即为失败、误送或流产。","rk":"carry","cog":["carry","misbehavior","mistake"]}
+{"w":"middling","sum":"middle(中间) + -ing(形容词后缀)","mn":"middle (中间)衍生出的形容词，意为中等的、普通的。","rk":"middle","cog":["middle","midst","midnight"]}
+{"w":"majestically","sum":"majestic(宏伟的) + -ly(副词后缀)","mn":"majestic (宏伟的)加副词后缀 -ly，表示雄伟地、庄重地。","rk":"major","cog":["majesty","majestic","major"]}
+{"w":"kinky","sum":"kink(卷曲/怪癖) + -y(形容词后缀)","mn":"kink (卷曲、怪癖)加 -y，形容弯曲的或古怪的。","rk":"kink","cog":["kink"]}
+{"w":"flashpoint","sum":"flash(闪光/爆发) + point(点)","mn":"flash (闪光、爆发)与 point (点)结合，指爆发点或危险地区。","rk":"flash","cog":["flash","flashy","checkpoint"]}
+{"w":"fantasize","sum":"fantasy(幻想) + -ize(动词后缀)","mn":"fantasy (幻想)加动词后缀 -ize，意为想象、产生幻想。","rk":"phant","cog":["fantasy","fantastic","phantom"]}
+{"w":"extortionate","sum":"ex-(出) + tort(扭曲) + -ion(名词) + -ate(形容词)","mn":"ex- (出) + tort (扭曲，强夺) + -ate，强行扭出利益即为敲诈的、过度的。","rk":"tort","cog":["extortion","torture","distort"]}
+{"w":"daydream","sum":"day(白天) + dream(做梦)","mn":"day (白天)与 dream (做梦)组合，指白日梦。","rk":"dream","cog":["dream","daytime","dreamer"]}
+{"w":"crispy","sum":"crisp(脆的) + -y(形容词后缀)","mn":"crisp (脆的)加后缀 -y，意为松脆的、干脆的。","rk":"crisp","cog":["crisp","crisply"]}
+{"w":"brunette","sum":"brun(褐色) + -ette(小/女性后缀)","mn":"brun (褐色)加上指小或阴性后缀 -ette，指深褐色头发或皮肤的女性。","rk":"brun","cog":["brown"]}
+{"w":"anaesthetist","sum":"an-(无) + aesthet(感觉) + -ist(人)","mn":"an- (无) + aesthet (感觉) + -ist (专业人员)，使失去感觉的人即麻醉师。","rk":"aesthet","cog":["anaesthetic","aesthetic","aesthetics"]}
+{"w":"widowhood","sum":"widow(寡妇) + -hood(状态)","mn":"widow (寡妇)加名词后缀 -hood (时期/状态)，指寡妇身份或守寡状态。","rk":"widow","cog":["widow","widower","brotherhood"]}
+{"w":"slyly","sum":"sly(狡猾的) + -ly(副词后缀)","mn":"sly (狡猾的)加副词后缀 -ly，表示狡猾地、偷偷地。","rk":"sly","cog":["sly"]}
+{"w":"sheepdog","sum":"sheep(羊) + dog(狗)","mn":"sheep (羊)与 dog (狗)复合，指牧羊犬。","rk":"dog","cog":["sheep","dog","bulldog"]}
+{"w":"risen","sum":"rise(升起) + -en(过去分词后缀)","mn":"rise (升起)的过去分词形式，意为升起的、复活的。","rk":"rise","cog":["rise","arise","riser"]}
+{"w":"ringer","sum":"ring(按铃/套环) + -er(名词后缀)","mn":"ring (按铃、套环)加名词后缀 -er，指敲钟者或套环者。","rk":"ring","cog":["ring"]}
+{"w":"reclaimed","sum":"re-(重新) + claim(叫喊/索取) + -ed(形容词)","mn":"re- (重新) + claim (索取、开垦) + -ed，表示被回收的或开垦再造的。","rk":"claim","cog":["claim","reclaim","exclaim"]}
+{"w":"pallor","sum":"pall(变苍白) + -or(名词后缀)","mn":"pall (变苍白，源自 pallidus)加名词后缀 -or，指苍白、青白。","rk":"pall","cog":["pallid","appall"]}
+{"w":"oversimplification","sum":"over-(过度) + simple(简单) + -fy(化) + -cation(名词)","mn":"over- (过度) + simpl(i) (简单) + -fication (化名词)，指过分简单化。","rk":"plex","cog":["simple","simplify","complexity"]}
+{"w":"lashing","sum":"lash(鞭打) + -ing(名词后缀)","mn":"lash (鞭打)加名词后缀 -ing，指鞭打、痛骂。","rk":"lash","cog":["lash"]}
+{"w":"informing","sum":"in-(进入/使) + form(形状/形成) + -ing(形容词)","mn":"in- (进入) + form (形成观念) + -ing，指提供情报的、增长见闻的。","rk":"form","cog":["inform","information","form"]}
+{"w":"educationist","sum":"educat(教育) + -ion(名词) + -ist(人)","mn":"educat (教育) + -ion + -ist (人)，指教育家或教育理论家。","rk":"duc","cog":["educate","education","educator"]}
+{"w":"discernment","sum":"dis-(分开) + cern(筛选/辨别) + -ment(名词)","mn":"dis- (分开) + cern (辨别) + -ment (名词后缀)，指识别力、洞察力。","rk":"cern","cog":["discern","concerned"]}
+{"w":"deputise","sum":"de-(向下/代理) + put(放置/委派) + -ise(动词)","mn":"deputy的动词形式，put (委派)衍生，意为委为代表、担任代表。","rk":"put","cog":["deputy","put","input"]}
+{"w":"decentralised","sum":"de-(去除/向下) + center(中心) + -alis(形容词) + -ed(过去分词)","mn":"de- (去除) + center (中心) + -ised，指去中心化的、分散的。","rk":"center","cog":["center","central","decentralize"]}
+{"w":"cataloguing","sum":"cata-(向下) + log(言语/目录) + -ing(动名词)","mn":"cata- (向下/完整) + log (话语、目录) + -ing，指为……编目录。","rk":"log","cog":["catalogue","dialogue","prologue"]}
+{"w":"burgher","sum":"burgh(城镇) + -er(人)","mn":"burgh (中世纪城堡或城镇)加 -er (人)，指城镇公民、市民。","rk":"burg","cog":["borough","burgess"]}
+{"w":"telepathy","sum":"tele-(远距离) + path(感觉/情感) + -y(名词)","mn":"tele- (远距离) + path (感受) + -y，指远距离的心灵感应、传心术。","rk":"path","cog":["telephone","sympathy","pathos"]}
+{"w":"sweetie","sum":"sweet(甜的/亲爱的) + -ie(爱称后缀)","mn":"sweet (甜的)加爱称后缀 -ie，指情人、爱人、甜心。","rk":"sweet","cog":["sweet","sweetness","sweeten"]}
+{"w":"sceptically","sum":"sceptic(怀疑者) + -al(形容词) + -ly(副词)","mn":"sceptic (怀疑论者)加 -al 和 -ly，意为怀疑地。","rk":"scept","cog":["sceptic","scepticism","empirical"]}
+{"w":"plasterwork","sum":"plaster(石膏) + work(工作)","mn":"plaster (石膏、灰泥)与 work (工作)组合，指抹灰工作、灰泥饰面。","rk":"work","cog":["plaster","work","network"]}
+{"w":"greenfield","sum":"green(绿色/未开发的) + field(田野)","mn":"green (绿色天然的)与 field (田野)组合，指未开发地区的、待开发地区的。","rk":"field","cog":["green","field","greenhouse"]}
+{"w":"duality","sum":"du-(二) + -al(形容词) + -ity(名词)","mn":"du- (二) + -al + -ity (名词后缀)，指二元性、双重性。","rk":"du","cog":["dual","duet","dozen"]}
+{"w":"dandruff","sum":"dand(源自dandpatx/头皮屑) + ruff(鳞屑/粗糙)","mn":"古英语词源组合，指头皮脱落的皮屑（dandruff）。","rk":"dand"}
+{"w":"vexatious","sum":"vex(使烦恼) + -atious(形容词后缀)","mn":"vex (使烦恼)加形容词后缀 -atious，意为叫人发急的、使人为难的。","rk":"vex","cog":["vex","vexation"]}
+{"w":"testable","sum":"test(测试) + -able(可……的)","mn":"test (测试)加后缀 -able，意为可试验的、可检验的。","rk":"test","cog":["test","attest","contest"]}
+{"w":"shamrock","sum":"sham(三叶草盖) + rock(小草/盖)","mn":"盖尔语借词，指象征爱尔兰的三叶草（白车轴草）。","rk":"sham"}
+{"w":"seatbelt","sum":"seat(座位) + belt(带子)","mn":"seat (座位)与 belt (皮带)组合，指座位安全带。","rk":"belt","cog":["seat","belt"]}
+{"w":"lamely","sum":"lame(跛的/不完全的) + -ly(副词后缀)","mn":"lame (跛的)加副词后缀 -ly，意为一瘸一拐地、不完全地。","rk":"lame","cog":["lame"]}
+{"w":"arrogantly","sum":"ad-(向) + rog(要求/寻求) + -ant(形容词) + -ly(副词)","mn":"arrogant (傲慢的，向外索求过多)加 -ly，意为傲慢地、自大地。","rk":"rog","cog":["arrogant","arrogance","interrogate"]}
+{"w":"prejudge","sum":"pre-(预先) + judge(判断)","mn":"pre- (预先) + judge (判断)，指预先判断、主观臆断。","rk":"jud","cog":["judge","judgment","prejudice"]}
+{"w":"crotch","sum":"crot(叉) + -ch(名词后缀)","mn":"源自日耳曼语源，指树枝分叉处或人体的胯部。","rk":"crot"}
+{"w":"cropping","sum":"crop(庄稼/修剪) + -ing(动名词)","mn":"crop (修剪、裁剪)加 -ing，指裁剪、修剪的过程。","rk":"crop","cog":["crop","dropper"]}
+{"w":"caveman","sum":"cave(洞穴) + man(人)","mn":"cave (洞穴)与 man (人)组合，指居住在洞穴中的穴居人。","rk":"cave","cog":["cave","concave","excavate"]}
+{"w":"catchphrase","sum":"catch(抓住) + phrase(短语/习语)","mn":"catch (吸引、抓住)与 phrase (短语)组合，指吸引注意力的流行语、警句。","rk":"phrase","cog":["catch","phrase","paraphrase"]}
+{"w":"bronzed","sum":"bronze(青铜) + -ed(形容词后缀)","mn":"bronze (青铜)加形容词后缀 -ed，意为青铜色的、晒黑的。","rk":"bronze","cog":["bronze"]}
+{"w":"beefy","sum":"beef(牛肉) + -y(形容词后缀)","mn":"beef (牛肉)加形容词后缀 -y，意为多肉的、结实的、粗壮的。","rk":"beef","cog":["beef"]}
+{"w":"teaspoonful","sum":"teaspoon(茶匙) + -ful(满)","mn":"teaspoon (茶匙)加后缀 -ful (充满)，指一茶匙的容量。","rk":"spoon","cog":["spoon","teaspoon","handful"]}
+{"w":"polyurethane","sum":"poly-(多) + urethane(氨基甲酸酯)","mn":"poly- (多) + urethane (聚氨酯基团)，指高分子材料聚氨酯。","rk":"poly","cog":["polygon"]}
+{"w":"pillowcase","sum":"pillow(枕头) + case(套/盒)","mn":"pillow (枕头)与 case (套子)组合，指枕套。","rk":"case","cog":["pillow","suitcase","briefcase"]}
+{"w":"normalise","sum":"norm(标准) + -al(形容词) + -ise(动词)","mn":"norm (标准) + -al + -ise (使……)，意为使正常化、标准化。","rk":"norm","cog":["normal","norm","abnormal"]}
+{"w":"landfall","sum":"land(陆地) + fall(落下/到达)","mn":"land (陆地)与 fall (落下、抵达)组合，指初见陆地、着陆。","rk":"fall","cog":["land","fall","waterfall"]}
+{"w":"frontispiece","sum":"front(前面) + -i- + piece(部分/画页)","mn":"front (前面) + piece (页、画)，指书籍正文前的卷头插画或标题页。","rk":"front","cog":["front","piece","frontier"]}
+{"w":"crested","sum":"crest(冠/顶饰) + -ed(形容词后缀)","mn":"crest (冠毛、顶饰)加形容词后缀 -ed，意为有顶饰的、有冠毛的。","rk":"crest","cog":["crest","crestfallen"]}
+{"w":"boudoir","sum":"bouder(生气/生闷气) + -oir(场所后缀)","mn":"源自法语 bouder (生闷气、退居私室)，指女性的闺房。","rk":"boud"}
+{"w":"redeemable","sum":"re-(回) + deem(买/赎) + -able(可……的)","mn":"re- (回) + deem (买赎，源自emptere) + -able，指可赎回的、可挽救的。","rk":"empt","cog":["redeem","redemption","exempt"]}
+{"w":"lordly","sum":"lord(领主/贵族) + -ly(形容词后缀)","mn":"lord (领主)加后缀 -ly，意为有威严的、贵族似的、高傲的。","rk":"lord","cog":["lord","lordship"]}
+{"w":"iberian","sum":"iber(伊比利亚) + -ian(形容词后缀)","mn":"Iber (伊比利亚半岛)加 -ian，指伊比利亚的、伊比利亚人。","rk":"iber"}
+{"w":"handbrake","sum":"hand(手) + brake(刹车)","mn":"hand (手)与 brake (刹车)组合，指手刹车。","rk":"brake","cog":["hand","brake"]}
+{"w":"formalism","sum":"form(形式) + -al(形容词) + -ism(主义)","mn":"form (形式) + -al + -ism (主义)，指拘泥形式、形式主义。","rk":"form","cog":["form","formal","format"]}
+{"w":"distributive","sum":"dis-(分散) + trib(分派) + -ive(形容词后缀)","mn":"dis- (分开) + trib (分发) + -ive，指分发的、分配的。","rk":"trib","cog":["distribute","contribution","tribute"]}
+{"w":"deconstruction","sum":"de-(下/反) + con-(共同) + struct(建造) + -ion(名词)","mn":"de- (反向) + struct (建造) + -ion，把构建的东西拆解，即解构。","rk":"struct","cog":["construct","structure"]}
+{"w":"wrongfully","sum":"wrong(错误的) + -ful(充满) + -ly(副词)","mn":"wrong (错误、不正当) + -ful + -ly，指不正当地、不妥地。","rk":"wrong","cog":["wrong","wrongful"]}
+{"w":"washable","sum":"wash(洗) + -able(可……的)","mn":"wash (洗)加后缀 -able，意为可洗的、耐洗的。","rk":"wash","cog":["wash","washer","washbasin"]}
+{"w":"sedation","sum":"sed(坐/安静) + -ation(名词后缀)","mn":"sed (安静、坐定)加名词后缀 -ation，指镇静、镇静状态。","rk":"sed","cog":["sedative","sedentary","supersede"]}
+{"w":"internationalism","sum":"inter-(之间) + nation(国家) + -al(形容词) + -ism(主义)","mn":"inter- (在……之间) + nation (国家) + -al + -ism，指国际主义。","rk":"nat","cog":["nation","international","nationalism"]}
+{"w":"tiara","sum":"","mn":"","skip":true}
+{"w":"thyself","sum":"","mn":"","skip":true}
+{"w":"larch","sum":"","mn":"","skip":true}
+{"w":"hippo","sum":"","mn":"","skip":true}
+{"w":"fiance","sum":"","mn":"","skip":true}
+{"w":"titus","sum":"","mn":"","skip":true}
+{"w":"braille","sum":"","mn":"","skip":true}
+{"w":"tousled","sum":"","mn":"","skip":true}
+{"w":"smelt","sum":"","mn":"","skip":true}
+{"w":"greyness","sum":"","mn":"","skip":true}
+{"w":"heidelberg","sum":"","mn":"","skip":true}
+{"w":"grandee","sum":"","mn":"","skip":true}
+{"w":"mesopotamia","sum":"","mn":"","skip":true}
+{"w":"lumpur","sum":"","mn":"","skip":true}
+{"w":"harwood","sum":"","mn":"","skip":true}
+{"w":"gravesend","sum":"","mn":"","skip":true}
+{"w":"tunnelling","sum":"","mn":"","skip":true}
+{"w":"conker","sum":"","mn":"","skip":true}
+{"w":"krishna","sum":"","mn":"","skip":true}
+{"w":"harare","sum":"","mn":"","skip":true}
+{"w":"astor","sum":"","mn":"","skip":true}
+{"w":"jukebox","sum":"","mn":"","skip":true}
+{"w":"benetton","sum":"","mn":"","skip":true}
+{"w":"artichoke","sum":"","mn":"","skip":true}
+{"w":"adder","sum":"","mn":"","skip":true}
+{"w":"thunderbird","sum":"","mn":"","skip":true}
+{"w":"lansdowne","sum":"","mn":"","skip":true}
+{"w":"hades","sum":"","mn":"","skip":true}
+{"w":"courtenay","sum":"","mn":"","skip":true}
+{"w":"redgrave","sum":"","mn":"","skip":true}
+{"w":"ramsgate","sum":"","mn":"","skip":true}
+{"w":"mullins","sum":"","mn":"","skip":true}
+{"w":"arcadia","sum":"","mn":"","skip":true}
+{"w":"alamein","sum":"","mn":"","skip":true}
+{"w":"derisive","sum":"","mn":"","skip":true}
+{"w":"kafka","sum":"","mn":"","skip":true}
+{"w":"peseta","sum":"","mn":"","skip":true}
+{"w":"warhol","sum":"","mn":"","skip":true}
+{"w":"unicef","sum":"","mn":"","skip":true}
+{"w":"capricorn","sum":"","mn":"","skip":true}
+{"w":"sketchbook","sum":"","mn":"","skip":true}
+{"w":"riser","sum":"","mn":"","skip":true}
+{"w":"cartesian","sum":"","mn":"","skip":true}
+{"w":"ashworth","sum":"","mn":"","skip":true}
+{"w":"masque","sum":"","mn":"","skip":true}
+{"w":"jonah","sum":"","mn":"","skip":true}
+{"w":"erica","sum":"","mn":"","skip":true}
+{"w":"marketeer","sum":"market(市场) + -eer(从事…的人)","mn":"market（市场）加后缀 -eer 表示从事市场营销或商业活动的人。","rk":"market","cog":["profiteer","pioneer","engineer"]}
+{"w":"idolise","sum":"idol(偶像) + -ise(使…)","mn":"idol（偶像）加动词后缀 -ise，意为把某人当作偶像来崇拜。","rk":"idol","cog":["idol","idolatry","equalise"]}
+{"w":"fornication","sum":"fornic(拱形/暗窑) + -ation(名词后缀)","mn":"词根源自 fornix（古罗马时妓女常呆的拱顶阴暗处），演变为通奸。","rk":"forn"}
+{"w":"dressmaking","sum":"dress(衣服) + mak(制造) + -ing(名词后缀)","mn":"dress（衣服）加 make（制作）和 -ing，构成制作衣服的裁缝行业。","rk":"make","cog":["dressmaker"]}
+{"w":"antithetical","sum":"anti-(反对/对立) + thet(放置) + -ical(形容词后缀)","mn":"anti（反）+ thet（放置，放对立面）+ -ical，意为彼此对立的。","rk":"the","cog":["thesis","antithesis","synthetic"]}
+{"w":"tangerine","sum":"Tangier(丹吉尔，摩洛哥港口) + -ine(产自…的)","mn":"原产自摩洛哥港市丹吉尔（Tangier）的柑橘类水果。","rk":"tangier"}
+{"w":"republicanism","sum":"re-(公共) + publ(人民/公众) + -ican + -ism(主义)","mn":"republic（共和国）加 -ism，指主张和拥护共和政体的思想体系。","rk":"public","cog":["republic","public","publication"]}
+{"w":"morphologically","sum":"morph(形态) + o + logy(学科) + -ic + -ally(副词后缀)","mn":"morph（形态）+ -ology（学科）+ -ically，从形态学或词法角度。","rk":"morph","cog":["morphology","metamorphosis","amorphous"]}
+{"w":"impersonality","sum":"im-(不/无) + person(人) + -ality(名词后缀)","mn":"im-（无）+ person（人）+ -ality，指失去个人情感的客观与非人格化。","rk":"person","cog":["personal","personality","interpersonal"]}
+{"w":"gregorian","sum":"gregori(格列高利，教皇名) + -an(的)","mn":"源自教皇格列高利（Gregory）的名字，指格列高利历或圣歌。","rk":"gregory"}
+{"w":"chipboard","sum":"chip(碎屑) + board(木板)","mn":"chip（木屑、碎料）与 board（板）组合，即用碎木压缩而成的刨花板。","rk":"board","cog":["keyboard","cardboard"]}
+{"w":"acidly","sum":"acid(酸的) + -ly(副词后缀)","mn":"acid（酸的）加副词后缀 -ly，引申为言语尖酸刻薄地。","rk":"acid","cog":["acidity","acid"]}
+{"w":"procurator","sum":"pro-(向前/代) + cur(照顾/管理) + -ator(者)","mn":"pro-（代表）+ cur（管理）+ -ator，指代人管理事务的代理人或检察官。","rk":"curare","cog":["procure","curator","secure"]}
+{"w":"outlawed","sum":"out-(出/外) + law(法律) + -ed(动词过去分词)","mn":"置于法律之外（out + law），即被宣布为非法或取缔的。","rk":"law","cog":["outlaw","lawful","unlawful"]}
+{"w":"bleakly","sum":"bleak(荒凉的) + -ly(副词后缀)","mn":"bleak（荒凉的、阴郁的）加副词后缀 -ly。","rk":"bleak","cog":["bleak"]}
+{"w":"revocation","sum":"re-(回) + voc(呼喊/召唤) + -ation(名词后缀)","mn":"re-（回）+ voc（召唤）+ -ation，把命令召唤回去，即废止、取消。","rk":"voc","cog":["revoke","advocate","convoke"]}
+{"w":"preferentially","sum":"pre-(在先) + fer(拿/带) + -ential + -ly(副词后缀)","mn":"pre-（前）+ fer（拿）+ -ential + -ly，带有优先权地。","rk":"fer","cog":["prefer","preference","confer"]}
+{"w":"northbound","sum":"north(北方) + bound(准备去…的)","mn":"north（北）+ bound（开往…的），意为向北行驶的。","rk":"bound","cog":["southbound","homeward"]}
+{"w":"liberalise","sum":"liber(自由) + -al + -ise(使…)","mn":"liber（自由）加后缀 -ise，意为使自由化、放宽限制。","rk":"liber","cog":["liberty","liberal","liberate"]}
+{"w":"implantation","sum":"im-(进入) + plant(种植) + -ation(名词后缀)","mn":"im-（进入）+ plant（种植）+ -ation，指将组织或观念植入体内或心中的移植、灌输。","rk":"plant","cog":["plant","implant","transplant"]}
+{"w":"fielder","sum":"field(场地) + -er(者)","mn":"field（球场）加 -er，指板球或棒球运动中的守场员。","rk":"field","cog":["fieldwork","battlefield"]}
+{"w":"causally","sum":"caus(原因) + -al + -ly(副词后缀)","mn":"caus（原因）+ -al + -ly，表示基于因果关系地。","rk":"caus","cog":["cause","causal","causation"]}
+{"w":"airflow","sum":"air(空气) + flow(流动)","mn":"air（空气）与 flow（流动）复合，指气流。","rk":"flow","cog":["overflow","flower"]}
+{"w":"varsity","sum":"universi(大学) + -ty(名词后缀，截断)","mn":"由 university 截断缩写而来，指大学或大学校队。","rk":"uni","cog":["university","universe"]}
+{"w":"undercarriage","sum":"under-(在…下方) + carriage(车厢/底盘)","mn":"under（在下方）+ carriage（车架），指车辆底盘或飞机的起落架。","rk":"carry","cog":["carriage","carry","carrier"]}
+{"w":"staffed","sum":"staff(员工/棒) + -ed(过去分词)","mn":"staff（配备员工）加 -ed，表示配有员工的。","rk":"staff","cog":["staff"]}
+{"w":"scrubber","sum":"scrub(擦洗) + -er(者)","mn":"scrub（擦洗）加 -er，指刷子、洗涤器或擦洗工。","rk":"scrub","cog":["scrub"]}
+{"w":"renegotiation","sum":"re-(重新) + negoci(谈判) + -ation(名词后缀)","mn":"re-（重新）+ negotiate（谈判）+ -ation，指重新谈判或再协商。","rk":"negoti","cog":["negotiate","negotiation"]}
+{"w":"reallocation","sum":"re-(重新) + allocat(分配) + -ion(名词后缀)","mn":"re-（重新）+ allocate（分配）+ -ion，指重新分配或再配置。","rk":"loc","cog":["allocate","local","location"]}
+{"w":"mistletoe","sum":"mistle(槲寄生) + toe(枝条/植物)","mn":"源自日耳曼语源，指寄生在树上的槲寄生。","rk":"mistle"}
+{"w":"knightly","sum":"knight(骑士) + -ly(形容词后缀)","mn":"knight（骑士）加形容词后缀 -ly，意为骑士般的、勇敢高尚的。","rk":"knight","cog":["knight","knighthood"]}
+{"w":"greaseproof","sum":"grease(油脂) + proof(防…的)","mn":"grease（油脂）+ proof（防…的），指不透油的、耐脂的纸张。","rk":"proof","cog":["waterproof","bulletproof"]}
+{"w":"democratisation","sum":"de-(使) + democrat(民主主义者) + -isation(名词后缀)","mn":"democrat（民主人士）+ -isation，指政治或社会结构的民主化过程。","rk":"cracy","cog":["democracy","democratic","autocrat"]}
+{"w":"transactional","sum":"trans-(横跨/交易) + act(行动) + -ion + -al(形容词后缀)","mn":"trans-（跨过）+ act（行动）+ -ional，指涉及交易的、事务处理的。","rk":"act","cog":["action","transact","active"]}
+{"w":"steeplechase","sum":"steeplech(教堂尖顶) + chase(追逐/赛跑)","mn":"原指骑马向远处的教堂尖顶（steeple）冲刺的越野赛马，后指障碍赛跑。","rk":"chase","cog":["chase"]}
+{"w":"sapper","sum":"sap(挖地道) + -er(者)","mn":"sap（原意为暗中挖掘地道摧毁敌防线）加 -er，指工兵、扫雷工兵。","rk":"sap","cog":["sap"]}
+{"w":"repayable","sum":"re-(回) + pay(支付) + -able(可…的)","mn":"re-（回）+ pay（支付）+ -able（可…的），意为可偿还的、应付还的。","rk":"pay","cog":["pay","payment","repay"]}
+{"w":"osteoporosis","sum":"osteo(骨头) + por(孔洞) + -osis(疾病)","mn":"osteo（骨）+ por（孔洞）+ -osis（异常病症），指骨头变疏松的骨质疏松症。","rk":"osteo","cog":["pore"]}
+{"w":"lancer","sum":"lance(长矛) + -er(者)","mn":"lance（长矛）加 -er，指手持长矛的骑兵。","rk":"lance","cog":["lance","lancet"]}
+{"w":"impassively","sum":"im-(无) + pass(感情/受苦) + -ive + -ly(副词后缀)","mn":"im-（无）+ pass（感受/激情）+ -ive + -ly，毫无表情地、冷漠地。","rk":"pass","cog":["passive","passion","impassive"]}
+{"w":"disengagement","sum":"dis-(解除) + engage(参与/结合) + -ment(名词后缀)","mn":"dis-（脱离）+ engage（契约/参与）+ -ment，指脱离、解脱、分开。","rk":"gage","cog":["engage","engagement","gauge"]}
+{"w":"barony","sum":"baron(男爵) + -y(领地/身份)","mn":"baron（男爵）加后缀 -y，指男爵的领地或男爵封号。","rk":"baron","cog":["baron","baroness"]}
+{"w":"protectorate","sum":"protect(保护) + -or + -ate(职位/政体)","mn":"protect（保护）+ -or（人）+ -ate（机构/地位），指摄政职位或受保护国的保护国制度。","rk":"tect","cog":["protect","protection","detect"]}
+{"w":"proportionality","sum":"pro-(根据) + portion(部分) + -ality(名词后缀)","mn":"pro- + portion（份额）+ -ality，指各部分之间的比例性与相称性。","rk":"port","cog":["proportion","portion","proportional"]}
+{"w":"pigtail","sum":"pig(猪) + tail(尾巴)","mn":"pig（猪）+ tail（尾巴），因发辫形状酷似小猪尾巴而得名。","rk":"tail","cog":["tailor"]}
+{"w":"hardliner","sum":"hard(硬的) + line(路线) + -er(人)","mn":"hard（强硬的）+ line（立场、路线）+ -er，指强硬路线者。","rk":"line","cog":["underline","airline","linear"]}
+{"w":"derisively","sum":"de-(向下/嘲) + ris(笑) + -ive + -ly(副词后缀)","mn":"de-（向下）+ ris（笑）+ -ive + -ly，带嘲笑地、冷嘲热讽地。","rk":"rid","cog":["deride","derision","ridiculous"]}
+{"w":"usurper","sum":"usurp(篡夺) + -er(者)","mn":"usurp（篡夺权位）加 -er，指篡夺者、强占者。","rk":"usurp","cog":["usurp","usurpation"]}
+{"w":"psalter","sum":"psalt(弹奏/圣歌) + -er(名词后缀)","mn":"源自希腊语 psalmos（弹奏诗篇），指《圣经》旧约的诗篇歌集。","rk":"psalm","cog":["psalm"]}
+{"w":"moneylender","sum":"money(钱) + lend(借出) + -er(者)","mn":"money（钱）+ lend（借出）+ -er，指放贷者、高利贷者。","rk":"lend","cog":["lend","borrow"]}
+{"w":"linearly","sum":"linear(线性的) + -ly(副词后缀)","mn":"linear（线性的）加副词后缀 -ly，呈直线地、线性地。","rk":"line","cog":["linear","line","delineate"]}
+{"w":"alaskan","sum":"alaska(阿拉斯加) + -an(的/人)","mn":"Alaska（阿拉斯加州）加后缀 -an，指阿拉斯加的或当地人。","rk":"alaska"}
+{"w":"hospitalise","sum":"hospital(医院) + -ise(使…)","mn":"hospital（医院）加动词后缀 -ise，意为使住院、送医治疗。","rk":"hospit","cog":["hospital","host","hospitality"]}
+{"w":"functionalism","sum":"function(功能) + -al + -ism(主义)","mn":"function（功能）+ -al + -ism，强调实用和效能的功能主义。","rk":"funct","cog":["function","functional","defunct"]}
+{"w":"smithsonian","sum":"smithson(史密森，人名) + -ian(形容词后缀)","mn":"源自遗赠建立博物馆的英国科学家詹姆斯·史密森（James Smithson）之姓。","rk":"smith"}
+{"w":"usurpation","sum":"usurp(篡夺) + -ation(名词后缀)","mn":"usurp（篡夺）加名词后缀 -ation，指篡夺权位、霸占行为。","rk":"usurp","cog":["usurp","usurper"]}
+{"w":"upholder","sum":"up-(向上/支持) + hold(握住/支撑) + -er(者)","mn":"up（向上）+ hold（支撑）+ -er，指坚定的支持者、拥护者。","rk":"hold","cog":["hold","withhold","behold"]}
+{"w":"subsidiarity","sum":"subsidi(辅助/补贴) + -ary + -ity(名词后缀)","mn":"subsid(y)（补贴/辅助）+ -arity，指政治学中的权力下放与自主原则。","rk":"sed","cog":["subsidy","subsidise"]}
+{"w":"stardust","sum":"star(星星) + dust(尘埃)","mn":"star（星星）与 dust（尘埃）复合，指星际尘埃或引申为梦幻般的幻觉。","rk":"star","cog":["starlight","superstar"]}
+{"w":"micron","sum":"micr(小) + -on(名词后缀)","mn":"micr-（微小）+ -on（名词后缀），指微米（百万分之一米）。","rk":"micr","cog":["microbe","microscope","macro"]}
+{"w":"methinks","sum":"me(我) + thinks(觉得/认为)","mn":"古英语语法：me（对我而言）+ thinks（似乎觉得），意为依我看。","rk":"think","cog":["think","thought"]}
+{"w":"fanzine","sum":"fan(狂热爱好者) + mag(azin)e(杂志，截断)","mn":"fan（迷）与 magazine（杂志）拼合而成的爱好者杂志（如科幻迷刊物）。","rk":"fan","cog":["fanatic","magazine"]}
+{"w":"elasticated","sum":"elastic(弹性的) + -ated(具有…的)","mn":"elastic（弹性）加动词及形容词后缀 -ated，指织入松紧带的纺织物。","rk":"elast","cog":["elastic","elasticity"]}
+{"w":"airship","sum":"air(空气) + ship(船)","mn":"air（空气）+ ship（船），在空中航行的船，即飞艇。","rk":"ship","cog":["spaceship","battleship"]}
+{"w":"interpolation","sum":"inter-(在…之间) + pol(修剪/抛光) + -ation(名词后缀)","mn":"inter-（在中间）+ pol（原意修饰、添补）+ -ation，指篡改、添写或插补。","rk":"pol","cog":["interpolate","polish"]}
+{"w":"fivefold","sum":"five(五) + -fold(倍/重)","mn":"five（五）+ -fold（倍，fold表示重叠），五重的、五倍的。","rk":"fold","cog":["manifold","twofold"]}
+{"w":"coniferous","sum":"coni(松果) + fer(携带/产生) + -ous(形容词后缀)","mn":"coni（松果）+ fer（产生）+ -ous，指结球果的松柏类植物。","rk":"fer","cog":["conifer","transfer"]}
+{"w":"admissibility","sum":"ad-(向/容许) + miss(送/放) + -ibility(可…性)","mn":"ad- + miss（允许进入）+ -ibility，指可容许性、可接纳性。","rk":"mit","cog":["admit","admission","permit"]}
+{"w":"localize","sum":"local(地方的) + -ise(使…)","mn":"local（本地的）加动词后缀 -ise，意为使地方化、局限于某地。","rk":"loc","cog":["local","location","allocate"]}
+{"w":"ethnography","sum":"ethno(人种/民族) + graph(记录/学问) + -y(名词后缀)","mn":"ethno（人种）+ graphy（记录、学），指人种志、人种学。","rk":"graph","cog":["ethnic","geography","calligraphy"]}
+{"w":"centrist","sum":"centr(中心) + -ist(…主义者/成员)","mn":"centr（中心）加后缀 -ist，指政治立场居于中间的温和派成员。","rk":"centr","cog":["center","central","decentralise"]}
+{"w":"loafer","sum":"","mn":"","skip":true}
+{"w":"glaswegian","sum":"","mn":"","skip":true}
+{"w":"florin","sum":"","mn":"","skip":true}
+{"w":"bleary","sum":"","mn":"","skip":true}
+{"w":"yorkers","sum":"","mn":"","skip":true}
+{"w":"tilbury","sum":"","mn":"","skip":true}
+{"w":"mcdonalds","sum":"","mn":"","skip":true}
+{"w":"arlington","sum":"","mn":"","skip":true}
+{"w":"tonsil","sum":"","mn":"","skip":true}
+{"w":"linesman","sum":"","mn":"","skip":true}
+{"w":"hippie","sum":"","mn":"","skip":true}
+{"w":"wanda","sum":"","mn":"","skip":true}
+{"w":"hardie","sum":"","mn":"","skip":true}
+{"w":"devizes","sum":"","mn":"","skip":true}
+{"w":"brodie","sum":"","mn":"","skip":true}
+{"w":"babel","sum":"","mn":"","skip":true}
+{"w":"rustling","sum":"","mn":"","skip":true}
+{"w":"westmorland","sum":"","mn":"","skip":true}
+{"w":"swain","sum":"","mn":"","skip":true}
+{"w":"reigate","sum":"","mn":"","skip":true}
+{"w":"lincs","sum":"","mn":"","skip":true}
+{"w":"cairngorms","sum":"","mn":"","skip":true}
+{"w":"ugandan","sum":"","mn":"","skip":true}
+{"w":"nearside","sum":"","mn":"","skip":true}
+{"w":"cypher","sum":"","mn":"","skip":true}
+{"w":"briar","sum":"","mn":"","skip":true}
+{"w":"bedroomed","sum":"","mn":"","skip":true}
+{"w":"ibiza","sum":"","mn":"","skip":true}
+{"w":"boleyn","sum":"","mn":"","skip":true}
+{"w":"aberdeenshire","sum":"","mn":"","skip":true}
+{"w":"cicada","sum":"","mn":"","skip":true}
+{"w":"zeebrugge","sum":"","mn":"","skip":true}
+{"w":"mccall","sum":"","mn":"","skip":true}
+{"w":"lauderdale","sum":"","mn":"","skip":true}
+{"w":"holyrood","sum":"","mn":"","skip":true}
+{"w":"theorizing","sum":"","mn":"","skip":true}
+{"w":"jerkin","sum":"","mn":"","skip":true}
+{"w":"gilchrist","sum":"","mn":"","skip":true}
+{"w":"dooley","sum":"","mn":"","skip":true}
+{"w":"chippenham","sum":"","mn":"","skip":true}
+{"w":"manse","sum":"","mn":"","skip":true}
+{"w":"rupee","sum":"","mn":"","skip":true}
+{"w":"gondola","sum":"","mn":"","skip":true}
+{"w":"gambia","sum":"","mn":"","skip":true}
+{"w":"temporality","sum":"tempor-(时间) + -ality(名词后缀)","mn":"tempor（时间）加 -ality 表示暂时性、俗世性。","rk":"tempor","cog":["temporary","temporal","contemporary"]}
+{"w":"arrestable","sum":"a-(向) + rrest-(停止) + -able(可...的)","mn":"ar- + -rest（停止）意为阻止，-able 表示可被逮捕的。","rk":"rest","cog":["arrest","rest","restrain"]}
+{"w":"testamentary","sum":"testament-(遗嘱) + -ary(形容词后缀)","mn":"testament（遗嘱，源自test-作证）衍生出的形容词。","rk":"test","cog":["testament","testify","testimony"]}
+{"w":"polyphonic","sum":"poly-(多) + phon-(声音) + -ic(形容词后缀)","mn":"poly（多）+ phon（声音）构成多音的、复调的。","rk":"phon","cog":["telephone","microphone","polyphony"]}
+{"w":"roundhouse","sum":"round(圆的) + house(房子)","mn":"round（圆）加 house（房），指圆形的机车库或拘留所。","rk":"house","cog":["round","house","warehouse"]}
+{"w":"legation","sum":"leg-(派遣/使节) + -ation(名词后缀)","mn":"leg（派遣，如legate使节）加 -ation 表示使团、使馆派遣。","rk":"leg","cog":["delegate","legate","legacy"]}
+{"w":"subclass","sum":"sub-(次/子) + class(类)","mn":"sub-（在下方/次级）加 class（类），指亚纲、子集。","rk":"class","cog":["class","classify","substitute"]}
+{"w":"wintering","sum":"winter(冬) + -ing(名词后缀)","mn":"winter（冬天）加 -ing 表示过冬、越冬的行为。","rk":"winter","cog":["winter"]}
+{"w":"husbandman","sum":"husband(主夫/农夫) + man(人)","mn":"husband（原意指家主、农夫）加 man 构成的农夫。","rk":"man","cog":["husband"]}
+{"w":"printable","sum":"print-(印刷) + -able(可...的)","mn":"print（印刷）加 -able 表示可印刷的、适于出版的。","rk":"print","cog":["print","printer","reprint"]}
+{"w":"transgressive","sum":"trans-(越过) + gress-(走) + -ive(形容词后缀)","mn":"trans-（穿过）+ gress（走）+ -ive，意为跨越常规的、越轨的。","rk":"gress","cog":["progress","ingress","egress"]}
+{"w":"raptor","sum":"rapt-(抓取/掠夺) + -or(名词后缀)","mn":"rapt（强夺，源自rapere）加 -or，指掠夺者或猛禽。","rk":"rap","cog":["rapture","rape","rapacious"]}
+{"w":"formalist","sum":"form-(形式) + -alist(主义者)","mn":"form（形式）加 -alist 表示形式主义者、拘泥形式者。","rk":"form","cog":["formal","formation","reform"]}
+{"w":"dyspepsia","sum":"dys-(不良) + peps-(消化) + -ia(病症后缀)","mn":"dys-（不良）+ peps（消化）+ -ia，意为消化不良。","rk":"pep","cog":["peptic"]}
+{"w":"cetacean","sum":"cete-(鲸) + -an(动物后缀)","mn":"cete（希腊语鲸）加 -an 表示鲸类动物。","rk":"cete"}
+{"w":"bivalve","sum":"bi-(两) + valve(瓣/壳)","mn":"bi-（双）+ valve（瓣，阀门），指双壳类动物。","rk":"valve","cog":["valve"]}
+{"w":"tragedian","sum":"tragedy(悲剧) + -ian(人)","mn":"tragedy 演变出的后缀 -ian，指悲剧演员或作家。","rk":"traged","cog":["tragedy","tragic"]}
+{"w":"cubist","sum":"cube(立方体) + -ist(主义者)","mn":"cube（立体）加 -ist 表示立体派画家或流派成员。","rk":"cube","cog":["cube","cubic","cubism"]}
+{"w":"dredger","sum":"dredg-(疏浚) + -er(名词后缀)","mn":"dredge（挖泥）加 -er 指挖泥船、疏浚机。","rk":"dredg","cog":["dredge"]}
+{"w":"hander","sum":"hand-(手) + -er(器具后缀)","mn":"hand（手）加 -er 指夹持器、机械手等。","rk":"hand","cog":["hand","handle","handy"]}
+{"w":"cosine","sum":"co-(余) + sine(正弦)","mn":"co-（complementary 互余）+ sine（正弦）组合为余弦。","rk":"sin","cog":["sine"]}
+{"w":"mineralogy","sum":"mineral(矿物) + -o- + -logy(学科)","mn":"mineral（矿物）+ -logy（……学），即矿物学。","rk":"log","cog":["mineral","biology","geology"]}
+{"w":"translocation","sum":"trans-(转移) + loc-(位置) + -ation(名词后缀)","mn":"trans-（跨）+ loc（地方）+ -ation，指移位、易位。","rk":"loc","cog":["locate","local","allocate"]}
+{"w":"interactionist","sum":"inter-(之间) + act-(行动) + -ion + -ist(主义者)","mn":"inter-（相互）+ act（行动）+ -ion + -ist，指相互作用论者。","rk":"act","cog":["active","action","interact"]}
+{"w":"ablation","sum":"ab-(离去) + lat-(带走) + -ion(名词后缀)","mn":"ab-（离开）+ lat（携带，源自ferre的p.p.）+ -ion，指剥蚀、切除。","rk":"lat","cog":["translate","relegate","collate"]}
+{"w":"vibrato","sum":"vibr-(颤动) + -ato(音乐后缀)","mn":"vibr（颤动，如vibrate）加意大利语音乐后缀 -ato，指颤音。","rk":"vibr","cog":["vibrate","vibration","vibrant"]}
+{"w":"superconducting","sum":"super-(超级) + con-(共同) + duct-(引导) + -ing(形容词)","mn":"super- + con- + duct（引导电流）+ -ing，指超导的。","rk":"duct","cog":["conduct","semiconductor","induction"]}
+{"w":"stylistics","sum":"styl-(文体) + -istics(学科后缀)","mn":"styl（笔格、文体）加 -istics 表示文体学。","rk":"styl","cog":["style","stylish","stylus"]}
+{"w":"antidepressant","sum":"anti-(反对/抗) + de-(向下) + press-(压) + -ant(名词/形容词)","mn":"anti-（抗）+ de-（向下）+ press（压抑）+ -ant，抗抑郁药。","rk":"press","cog":["depress","pressure","express"]}
+{"w":"joyriding","sum":"joy(快乐) + rid-(骑/乘) + -ing(名词后缀)","mn":"joy（欢乐）+ ride（兜风）+ -ing，指偷车兜风、飙车玩乐。","rk":"rid","cog":["joy","ride"]}
+{"w":"deportee","sum":"de-(离开) + port-(港口/运送) + -ee(被动受动者)","mn":"de-（驱逐）+ port（运送）+ -ee（被动者），被驱逐出境者。","rk":"port","cog":["deport","transport","export"]}
+{"w":"postmodernism","sum":"post-(后) + modern(现代的) + -ism(主义)","mn":"post-（后）+ modern（现代）+ -ism，后现代主义。","rk":"modern","cog":["modern","modernity","postmodern"]}
+{"w":"midshipman","sum":"mid-(中间) + ship(船) + man(人)","mn":"mid（中）+ ship（船）+ man，海军军官候补生（原指站岗在船中段的人）。","rk":"ship","cog":["mid","ship","shipmate"]}
+{"w":"hydrological","sum":"hydro-(水) + -log-(学科) + -ical(形容词后缀)","mn":"hydro（水）+ log（学科）+ -ical，水文学的。","rk":"hydro","cog":["hydrogen","hydroelectric"]}
+{"w":"postmodernist","sum":"post-(后) + modern(现代) + -ist(主义者)","mn":"post- + modern + -ist，后现代主义者。","rk":"modern","cog":["modernist","postmodern"]}
+{"w":"novelistic","sum":"novel(小说) + -istic(形容词后缀)","mn":"novel（小说）加 -istic 构成小说的、小说般的。","rk":"novel","cog":["novel","novelist","novelty"]}
+{"w":"easement","sum":"ease(容易/舒适) + -ment(名词后缀)","mn":"ease（减轻、放松）加 -ment，表示减缓、便利设施。","rk":"ease","cog":["ease","easy","uneasy"]}
+{"w":"telephony","sum":"tele-(远) + phon-(声音) + -y(名词后缀)","mn":"tele-（远距离）+ phon（声音）+ -y，电话通信、电话学。","rk":"phon","cog":["telephone","telepathy","phonograph"]}
+{"w":"habituation","sum":"habit-(习惯) + -uation(动作与状态)","mn":"habit（习惯）+ -uation（使……化），习惯化、熟习。","rk":"habit","cog":["habit","habits","cohabit"]}
+{"w":"hemispheric","sum":"hemi-(半) + spher-(球体) + -ic(形容词后缀)","mn":"hemi-（半）+ spher（球）+ -ic，半球形的。","rk":"spher","cog":["hemisphere","sphere","spherical"]}
+{"w":"luminescence","sum":"lumen-(光) + -escence(开始发光状态)","mn":"lumen（光）+ -escence（逐渐成为某状态），发冷光、无热光。","rk":"lumen","cog":["luminous","illuminate","luminary"]}
+{"w":"disinfection","sum":"dis-(去除) + infect-(感染) + -ion(名词后缀)","mn":"dis-（去除）+ infect（感染）+ -ion，消毒、灭菌。","rk":"infect","cog":["infect","infection","disinfect"]}
+{"w":"phytoplankton","sum":"phyto-(植物) + plankton(浮游生物)","mn":"phyto（植物）+ plankton（浮游生物），浮游植物。","rk":"phyto","cog":["neophyte","plankton"]}
+{"w":"iodide","sum":"iod-(碘) + -ide(化合物后缀)","mn":"iod（碘元素）加 -ide（化学后缀，指化合物），碘化物。","rk":"iod","cog":["iodine","oxide"]}
+{"w":"thermodynamic","sum":"therm-(热) + dynam-(动力) + -ic(形容词后缀)","mn":"therm（热）+ dynam（力）+ -ic，热力学的。","rk":"dynam","cog":["thermal","dynamic","thermometer"]}
+{"w":"systolic","sum":"systol-(收缩) + -ic(形容词后缀)","mn":"systole（心脏收缩）衍生出的形容词，心脏收缩的。","rk":"systol"}
+{"w":"airlock","sum":"air(空气) + lock(闭锁)","mn":"air（空气）+ lock（锁、闸门），气闸、气塞、气密舱。","rk":"lock","cog":["lock","unlock","block"]}
+{"w":"phonemic","sum":"phon-(声音) + -em- + -ic(形容词后缀)","mn":"phon（声音）+ -eme（语言学最小单位）+ -ic，音位的。","rk":"phon","cog":["phoneme","phonetic","telephone"]}
+{"w":"epistemic","sum":"epistem-(知识) + -ic(形容词后缀)","mn":"epistem（知识论，源自episteme）加 -ic，认识的、知识论的。","rk":"epistem","cog":["epistemology"]}
+{"w":"epidermal","sum":"epi-(在...之上) + derm-(皮肤) + -al(形容词后缀)","mn":"epi-（在……上）+ derm（皮肤）+ -al，表皮的。","rk":"derm","cog":["epidermis","dermatology","hypodermic"]}
+{"w":"altarpiece","sum":"altar(祭坛) + piece(部件/艺术品)","mn":"altar（祭坛）+ piece（部件/作品），祭坛装饰画或雕塑。","rk":"altar","cog":["altar","piece"]}
+{"w":"atherosclerosis","sum":"ather-(粥状) + sclerosis(硬化)","mn":"ather（粥样斑块）+ sclerosis（硬化），动脉粥样硬化。","rk":"sclerosis","cog":["sclerosis"]}
+{"w":"constructivist","sum":"con-(共同) + struct-(建造) + -ivist(主义者)","mn":"con- + struct（建造）+ -ivist，构成派（艺术家）。","rk":"struct","cog":["construct","structure","destroy"]}
+{"w":"historicity","sum":"historic(历史的) + -ity(名词后缀)","mn":"historic（历史的）加 -ity 表示历史真实性、史实性。","rk":"histor","cog":["history","historic","historical"]}
+{"w":"geodesic","sum":"geo-(地球) + des-(分割/测量) + -ic(形容词)","mn":"geo（地球）+ des（分，源自daiein）+ -ic，测地学的。","rk":"geo","cog":["geography"]}
+{"w":"subtype","sum":"sub-(次/子) + type(类型)","mn":"sub-（次、子）+ type（类型），子类型、亚型。","rk":"type","cog":["type","typical","prototype"]}
+{"w":"multiculturalism","sum":"multi-(多) + cultur-(文化) + -ism(主义)","mn":"multi-（多）+ cultur（文化）+ -ism，多元文化主义。","rk":"cultur","cog":["culture","cultural","multicultural"]}
+{"w":"matte","sum":"mat-(无光/粗糙) + -e","mn":"源自法语，指无光泽的、粗糙表面的。","rk":"mat","cog":["mat","matt"]}
+{"w":"endothelial","sum":"endo-(内部) + thel-(乳头/上皮) + -ial(形容词后缀)","mn":"endo-（内部）+ thel（上皮组织）+ -ial，内皮的。","rk":"thel","cog":["epithelium"]}
+{"w":"rootstock","sum":"root(根) + stock(茎/株)","mn":"root（根）+ stock（干，茎），根茎、砧木、根源。","rk":"root","cog":["root","stock","livestock"]}
+{"w":"transsexual","sum":"trans-(转换) + sexu-(性) + -al(形容词)","mn":"trans-（跨越、改变）+ sexu（性别）+ -al，换性者、变性人的。","rk":"sexu","cog":["sexual","bisexual"]}
+{"w":"transceiver","sum":"trans-(发射) + ceiv-(接收) + -er(名词)","mn":"transmitter（发射器）与 receiver（接收器）的缩合组合，无线电收发机。","rk":"ceiv","cog":["receive","transmit","conceive"]}
+{"w":"hybridize","sum":"hybrid(杂交种) + -ize(动词后缀)","mn":"hybrid（混血、杂交种）加 -ize 构成动词，使杂交、混合。","rk":"hybrid","cog":["hybrid","hybridization"]}
+{"w":"gubernatorial","sum":"gubernator-(统治者/总督) + -ial(形容词后缀)","mn":"gubernator（总督、统治者，源自舵手）加 -ial，州长的、统治者的。","rk":"gubern","cog":["governor"]}
+{"w":"underachievement","sum":"under-(不足) + achieve-(取得成就) + -ment(名词)","mn":"under-（不足）+ achieve（达成）+ -ment，低成就、未发挥潜力的表现。","rk":"achiev","cog":["achieve","achievement","underachieve"]}
+{"w":"figural","sum":"figur-(形状/形象) + -al(形容词后缀)","mn":"figur（形象、比喻，源自figure）加 -al，比喻的、具象的。","rk":"figur","cog":["figure","configuration","transfigure"]}
+{"w":"lactose","sum":"lact-(乳) + -ose(糖类后缀)","mn":"lact（乳汁）+ -ose（化学上的糖后缀），乳糖。","rk":"lact","cog":["lactic","lactate","protein"]}
+{"w":"signer","sum":"sign-(签名/手势) + -er(名词后缀)","mn":"sign（签名，或打手势）加 -er，签名者或使用手势语者。","rk":"sign","cog":["sign","signal","signature"]}
+{"w":"stenosis","sum":"sten-(狭窄) + -osis(医学病症后缀)","mn":"sten（狭窄，如 stenography）+ -osis（异常状态），医学上的狭窄症。","rk":"sten"}
+{"w":"hypertensive","sum":"hyper-(过高/超) + tens-(压紧) + -ive(形容词后缀)","mn":"hyper-（过度）+ tens（压紧、紧张，源自tension）+ -ive，高血压的。","rk":"tens","cog":["tension","hypertension","intense"]}
+{"w":"backswing","sum":"back-(向后) + swing-(挥动)","mn":"back（向后）+ swing（挥摆），指击球前的后拉杆动作、反向摆动。","rk":"swing","cog":["swing","backward"]}
+{"w":"secularist","sum":"secular-(世俗的) + -ist(主义者)","mn":"secular（世俗的、现世的）加 -ist，世俗主义者、政教分离论者。","rk":"secular","cog":["secular","secularize"]}
+{"w":"embalming","sum":"em-(进入/使) + balm-(香脂) + -ing(名词后缀)","mn":"em- + balm（香脂，涂防腐香膏）+ -ing，尸体防腐处理。","rk":"balm","cog":["balm","balmy","embalm"]}
+{"w":"dysplasia","sum":"dys-(不良) + plas-(塑造/发育) + -ia(病症)","mn":"dys-（不良）+ plas（塑造、发育，如 plastic）+ -ia，发育异常。","rk":"plas","cog":["plastic","cytoplasm","hyperplasia"]}
+{"w":"ionization","sum":"ion-(离子) + -ization(使...化)","mn":"ion（离子）+ -ization（使……化），电离、离子化。","rk":"ion","cog":["ion","ionized"]}
+{"w":"hyperplasia","sum":"hyper-(过多) + plas-(发育/增生) + -ia(病症)","mn":"hyper-（过多）+ plas（发育、生长）+ -ia，细胞增生。","rk":"plas","cog":["plastic","dysplasia","plasma"]}
+{"w":"postdoctoral","sum":"post-(后) + doctor-(博士) + -al(形容词后缀)","mn":"post-（在……之后）+ doctor（博士）+ -al，博士后的。","rk":"doctor","cog":["doctor","doctoral"]}
+{"w":"metaphoric","sum":"meta-(跨越) + phor-(带有) + -ic(形容词后缀)","mn":"meta-（转变）+ phor（携带、表达）+ -ic，隐喻的、比喻的。","rk":"phor","cog":["metaphor","phosphor","euphoria"]}
+{"w":"volcanism","sum":"volcan-(火山) + -ism(主义/作用后缀)","mn":"volcan（火山）加 -ism 表示火山作用、火山活动现象。","rk":"volcan","cog":["volcano","volcanic"]}
+{"w":"endoscope","sum":"endo-(内部) + scop-(看/观察) + -e(名词)","mn":"endo-（内部）+ scop（观察、查看）+ -e，内窥镜。","rk":"scop","cog":["telescope","microscope","endoscopy"]}
+{"w":"tritium","sum":"trit-(第三) + -ium(化学元素后缀)","mn":"trit（源自希腊语 treis 第三）加 -ium，指氢的同位素氚（第三种同位素）。","rk":"trit","cog":["triple","trillion"]}
+{"w":"trilobite","sum":"tri-(三) + lob-(叶) + -ite(石/化石后缀)","mn":"tri-（三）+ lob（叶瓣）+ -ite（矿物或化石后缀），三叶虫。","rk":"lob","cog":["lobe","triple"]}
+{"w":"perugia","sum":"","mn":"","skip":true}
+{"w":"mauritania","sum":"","mn":"","skip":true}
+{"w":"grout","sum":"","mn":"","skip":true}
+{"w":"wishart","sum":"","mn":"","skip":true}
+{"w":"marne","sum":"","mn":"","skip":true}
+{"w":"byelorussia","sum":"","mn":"","skip":true}
+{"w":"minke","sum":"","mn":"","skip":true}
+{"w":"magellan","sum":"","mn":"","skip":true}
+{"w":"kilkenny","sum":"","mn":"","skip":true}
+{"w":"faerie","sum":"","mn":"","skip":true}
+{"w":"tinnitus","sum":"","mn":"","skip":true}
+{"w":"thucydides","sum":"","mn":"","skip":true}
+{"w":"horowitz","sum":"","mn":"","skip":true}
+{"w":"mallory","sum":"","mn":"","skip":true}
+{"w":"gascon","sum":"","mn":"","skip":true}
+{"w":"fleury","sum":"","mn":"","skip":true}
+{"w":"burleigh","sum":"","mn":"","skip":true}
+{"w":"managua","sum":"","mn":"","skip":true}
+{"w":"fabius","sum":"","mn":"","skip":true}
+{"w":"dennison","sum":"","mn":"","skip":true}
+{"w":"cicely","sum":"","mn":"","skip":true}
+{"w":"sampras","sum":"","mn":"","skip":true}
+{"w":"savanna","sum":"","mn":"","skip":true}
+{"w":"slovenian","sum":"","mn":"","skip":true}
+{"w":"maronite","sum":"","mn":"","skip":true}
+{"w":"honduran","sum":"","mn":"","skip":true}
+{"w":"methadone","sum":"","mn":"","skip":true}
+{"w":"mozambican","sum":"","mn":"","skip":true}
+{"w":"campesino","sum":"","mn":"","skip":true}
+{"w":"mullah","sum":"","mn":"","skip":true}
+{"w":"azerbaijani","sum":"","mn":"","skip":true}
+{"w":"eritrean","sum":"","mn":"","skip":true}
+{"w":"theta","sum":"","mn":"","skip":true}
+{"w":"viciousness","sum":"vic(恶/罪恶) + -ious(形容词后缀) + -ness(名词后缀，表性质)","mn":"由vicious（邪恶的）衍生出的名词，指充满恶意的性质。","rk":"vicious","cog":["vice","vicious"]}
+{"w":"upstanding","sum":"up(向上) + stand(站立) + -ing(形容词后缀)","mn":"笔直地站立向上的，引申为正直的、刚直的。","rk":"stand","cog":["stand","outstanding"]}
+{"w":"rechargeable","sum":"re-(重新) + charg(充电/负担) + -able(可…的)","mn":"可以重新进行充电的。","rk":"charg","cog":["charge","discharge","overcharge"]}
+{"w":"obscenely","sum":"ob-(向/加强) + scen(舞台/场景) + -ely(副词后缀)","mn":"原意指不宜上台面的，引申为下流地、淫秽地。","rk":"scene","cog":["obscene","obscenity","scene"]}
+{"w":"institutionally","sum":"in-(进入) + statut(建立) + -ion(名词后缀) + -al(形容词) + -ly(副词)","mn":"来自institution，从制度上、机构上地。","rk":"stat","cog":["institute","constitution"]}
+{"w":"cumulatively","sum":"cumul(堆积) + -ative(形容词后缀) + -ly(副词后缀)","mn":"像堆积土方一样，逐渐累积地。","rk":"cumul","cog":["accumulate","cumulative","cumulus"]}
+{"w":"ungovernable","sum":"un-(不) + govern(统治/管理) + -able(可…的)","mn":"无法被治理或管制的。","rk":"govern","cog":["govern","government","governor"]}
+{"w":"semicircular","sum":"semi-(半) + circul(圆) + -ar(…的)","mn":"形状呈半个圆形的。","rk":"circul","cog":["circle","semifinal","circulation"]}
+{"w":"seductively","sum":"se-(离开) + duct(引导) + -ive(形容词后缀) + -ly(副词后缀)","mn":"把人引导走、诱惑人的方式。","rk":"duct","cog":["deduce","induce"]}
+{"w":"redeploy","sum":"re-(重新) + de-(向下/分) + ploy(展开/折叠)","mn":"重新展开并部署兵力或资源。","rk":"ploy","cog":["deploy","employ","display"]}
+{"w":"protrusion","sum":"pro-(向前) + trus(推) + -ion(名词后缀)","mn":"向前推出来的部分，即突出部。","rk":"trud","cog":["intrusion","extrusion","protrude"]}
+{"w":"politicization","sum":"politic(政治的) + -iz(动词后缀) + -ation(名词后缀)","mn":"使具有政治色彩的过程或状态。","rk":"politic","cog":["politics","political","politician"]}
+{"w":"pettiness","sum":"petty(小的/琐碎的) + -ness(名词后缀)","mn":"琐碎、小气、卑微的性质。","rk":"petty","cog":["petty"]}
+{"w":"autonomously","sum":"auto-(自己) + nom(法律/规则) + -ous(形容词) + -ly(副词)","mn":"自己给自己订立规则，即独立自主地、自治地。","rk":"nom","cog":["autonomy","economy","astronomy"]}
+{"w":"undetermined","sum":"un-(不) + de-(向下/完全) + termin(界限/决定) + -ed(形容词后缀)","mn":"边界未被划定、未被决定的。","rk":"termin","cog":["terminate","determine","term"]}
+{"w":"repackage","sum":"re-(重新) + pack(打包) + -age(名词后缀)","mn":"换个包装重新打包。","rk":"pack","cog":["package","packet","unpack"]}
+{"w":"reclassify","sum":"re-(重新) + class(类别) + -ify(化/动词后缀)","mn":"重新划分类别归属。","rk":"class","cog":["classify","class","classification"]}
+{"w":"musketeer","sum":"musket(火枪) + -eer(从事…的人)","mn":"携带火枪作战的步兵。","rk":"musket","cog":["musket","mountaineer","engineer"]}
+{"w":"forgettable","sum":"forget(忘记) + -able(可…的)","mn":"容易被遗忘的。","rk":"forget","cog":["forget","unforgettable"]}
+{"w":"expansively","sum":"ex-(出) + pans(展开) + -ive(形容词) + -ly(副词)","mn":"向外大大展开地，辽阔地。","rk":"pans","cog":["expand","expansion","span"]}
+{"w":"callousness","sum":"callous(硬皮的/冷酷的) + -ness(名词后缀)","mn":"像老茧一样硬的心态，即麻木不仁。","rk":"callus","cog":["callous","callus"]}
+{"w":"omnipotence","sum":"omni-(全/都) + potent(有力的) + -ce(名词后缀)","mn":"拥有全部力量的性质，即全能。","rk":"potent","cog":["omnipotent","potential","potent"]}
+{"w":"musky","sum":"musk(麝香) + -y(形容词后缀)","mn":"带有麝香味的。","rk":"musk","cog":["musk","musketeer"]}
+{"w":"dreamlike","sum":"dream(梦) + like(像…的)","mn":"像做梦一般的。","rk":"dream","cog":["dream","dreamer"]}
+{"w":"bloodthirsty","sum":"blood(血) + thirsty(渴望的)","mn":"渴望鲜血的，嗜杀残忍的。","rk":"blood","cog":["blood","thirst"]}
+{"w":"blacklist","sum":"black(黑) + list(名单)","mn":"写着不受欢迎者黑名单的清单。","rk":"list","cog":["black","list","playlist"]}
+{"w":"subtext","sum":"sub-(在…下方/潜) + text(文本)","mn":"文本底下的潜在意思，即潜台词。","rk":"text","cog":["text","subway","context"]}
+{"w":"soulful","sum":"soul(灵魂) + -ful(充满…的)","mn":"充满灵魂与情感的。","rk":"soul","cog":["soul","soulless"]}
+{"w":"riddance","sum":"rid(清除/摆脱) + -ance(名词后缀)","mn":"彻底清除、摆脱某事的动作。","rk":"rid","cog":["rid","clear"]}
+{"w":"reconstitution","sum":"re-(重新) + con-(共同) + stitut(建立) + -ion(名词后缀)","mn":"重新建立、重新组建。","rk":"stat","cog":["constitute","institute"]}
+{"w":"electrified","sum":"electr(电) + -ify(化) + -ed(过去分词后缀)","mn":"使通电的，使电气化的。","rk":"electr","cog":["electric","electricity","electron"]}
+{"w":"amoeba","sum":"amoeb(变化) + -a(名词后缀)","mn":"形状总在不断变化的单细胞变形虫。","rk":"amoeb","cog":["metamorphic"]}
+{"w":"asceticism","sum":"ascet(练习/苦行) + -ic(形容词) + -ism(主义)","mn":"通过苦行修炼达到精神升华的主义，即禁欲主义。","rk":"ascet","cog":["ascetic"]}
+{"w":"divination","sum":"divin(神) + -ation(名词后缀)","mn":"求问神意以进行预测，即占卜。","rk":"divin","cog":["divine","divinity"]}
+{"w":"overshoot","sum":"over-(过头) + shoot(射击/冲)","mn":"射击或冲过了目标靶位。","rk":"shoot","cog":["shoot","overdo","oversee"]}
+{"w":"voraciously","sum":"vor(吞吃) + -acious(形容词后缀) + -ly(副词后缀)","mn":"像要吞掉一切似地贪婪进食。","rk":"vor","cog":["voracious","carnivore","herbivore"]}
+{"w":"syrupy","sum":"syrup(糖浆) + -y(形容词后缀)","mn":"像糖浆一样甜腻的。","rk":"syrup","cog":["syrup"]}
+{"w":"intertwined","sum":"inter-(相互) + twine(编织/缠绕) + -ed(形容词后缀)","mn":"互相缠绕编织在一起的。","rk":"twine","cog":["twine","interact","twig"]}
+{"w":"corrupted","sum":"com-(加强) + rupt(打破/坏) + -ed(形容词后缀)","mn":"完全被破坏、腐坏的。","rk":"rupt","cog":["rupture","interrupt","bankrupt"]}
+{"w":"chillingly","sum":"chill(寒冷) + -ing(形容词后缀) + -ly(副词后缀)","mn":"带着让人感到寒冷的冰冷感。","rk":"chill","cog":["chill","chilly"]}
+{"w":"reinvigorate","sum":"re-(重新) + in-(进入) + vigor(活力) + -ate(动词后缀)","mn":"重新注入活力，使复兴、再振作。","rk":"vigor","cog":["vigor","vigorous","invigorate"]}
+{"w":"gladden","sum":"glad(高兴) + -en(使…动词后缀)","mn":"使人高兴或喜悦。","rk":"glad","cog":["glad","gladly"]}
+{"w":"compromising","sum":"com-(共同) + prom(承诺) + -ising(形容词后缀)","mn":"双方互相让步承诺的，含妥协性的。","rk":"promise","cog":["promise","compromise"]}
+{"w":"beautify","sum":"beauti(美丽) + -fy(化/使…)","mn":"使变得美丽，美化。","rk":"beauty","cog":["beauty","beautiful"]}
+{"w":"attracted","sum":"ad-(向) + tract(拉) + -ed(过去分词后缀)","mn":"被吸引力拉过去的。","rk":"tract","cog":["attract","contract","distract"]}
+{"w":"symmetrically","sum":"sym-(共同) + metr(测量) + -ic(形容词) + -al(后缀) + -ly(副词)","mn":"按共同的标准测量尺度，即对称地。","rk":"metr","cog":["symmetry","diameter","metric"]}
+{"w":"freed","sum":"","mn":"","skip":true}
+{"w":"eightieth","sum":"","mn":"","skip":true}
+{"w":"blurry","sum":"","mn":"","skip":true}
+{"w":"blossoming","sum":"","mn":"","skip":true}
+{"w":"woeful","sum":"","mn":"","skip":true}
+{"w":"whopping","sum":"","mn":"","skip":true}
+{"w":"stridently","sum":"","mn":"","skip":true}
+{"w":"sorbet","sum":"","mn":"","skip":true}
+{"w":"poetically","sum":"","mn":"","skip":true}
+{"w":"impish","sum":"","mn":"","skip":true}
+{"w":"heaped","sum":"","mn":"","skip":true}
+{"w":"grumbling","sum":"","mn":"","skip":true}
+{"w":"crumbly","sum":"","mn":"","skip":true}
+{"w":"crackpot","sum":"","mn":"","skip":true}
+{"w":"breathtakingly","sum":"","mn":"","skip":true}
+{"w":"typhus","sum":"","mn":"","skip":true}
+{"w":"tinkling","sum":"","mn":"","skip":true}
+{"w":"staged","sum":"","mn":"","skip":true}
+{"w":"soaking","sum":"","mn":"","skip":true}
+{"w":"shivering","sum":"","mn":"","skip":true}
+{"w":"scavenging","sum":"","mn":"","skip":true}
+{"w":"pounder","sum":"","mn":"","skip":true}
+{"w":"peeler","sum":"","mn":"","skip":true}
+{"w":"noiselessly","sum":"","mn":"","skip":true}
+{"w":"mousetrap","sum":"","mn":"","skip":true}
+{"w":"judging","sum":"","mn":"","skip":true}
+{"w":"hitter","sum":"","mn":"","skip":true}
+{"w":"earthbound","sum":"","mn":"","skip":true}
+{"w":"contagion","sum":"","mn":"","skip":true}
+{"w":"chewy","sum":"","mn":"","skip":true}
+{"w":"stiffened","sum":"","mn":"","skip":true}
+{"w":"slapping","sum":"","mn":"","skip":true}
+{"w":"midstream","sum":"","mn":"","skip":true}
+{"w":"keepsake","sum":"","mn":"","skip":true}
+{"w":"hustler","sum":"","mn":"","skip":true}
+{"w":"academe","sum":"","mn":"","skip":true}
+{"w":"topside","sum":"","mn":"","skip":true}
+{"w":"meltdown","sum":"","mn":"","skip":true}
+{"w":"looter","sum":"","mn":"","skip":true}
+{"w":"crappy","sum":"","mn":"","skip":true}
+{"w":"thimble","sum":"","mn":"","skip":true}
+{"w":"peony","sum":"","mn":"","skip":true}
+{"w":"brill","sum":"","mn":"","skip":true}
+{"w":"brainstorming","sum":"","mn":"","skip":true}
+{"w":"bedcover","sum":"","mn":"","skip":true}
+{"w":"snorkel","sum":"","mn":"","skip":true}
+{"w":"mohair","sum":"","mn":"","skip":true}
+{"w":"tomboy","sum":"","mn":"","skip":true}
+{"w":"mudflat","sum":"","mn":"","skip":true}
+{"w":"unheralded","sum":"","mn":"","skip":true}
+{"w":"wired","sum":"","mn":"","skip":true}
+{"w":"waning","sum":"","mn":"","skip":true}
+{"w":"stooge","sum":"","mn":"","skip":true}
+{"w":"statuesque","sum":"","mn":"","skip":true}
+{"w":"shredder","sum":"","mn":"","skip":true}
+{"w":"shortbread","sum":"","mn":"","skip":true}
+{"w":"rescued","sum":"","mn":"","skip":true}
+{"w":"raking","sum":"","mn":"","skip":true}
+{"w":"praying","sum":"","mn":"","skip":true}
+{"w":"meandering","sum":"","mn":"","skip":true}
+{"w":"hulking","sum":"","mn":"","skip":true}
+{"w":"censored","sum":"","mn":"","skip":true}
+{"w":"brazenly","sum":"","mn":"","skip":true}
+{"w":"botched","sum":"","mn":"","skip":true}
+{"w":"blunted","sum":"","mn":"","skip":true}
+{"w":"whipping","sum":"","mn":"","skip":true}
+{"w":"unexamined","sum":"","mn":"","skip":true}
+{"w":"tryst","sum":"","mn":"","skip":true}
+{"w":"switchback","sum":"","mn":"","skip":true}
+{"w":"nodal","sum":"nod(节/结) + -al(形容词后缀)","mn":"来自nod(节)，指植物的茎节或网状结点，-al构成形容词。","rk":"nod","cog":["node"]}
+{"w":"enrolled","sum":"en-(使) + roll(名册/卷) + -ed(过去分词)","mn":"把名字写入名册(roll)中，即登记入会。","rk":"roll","cog":["enroll","enrollment","unroll"]}
+{"w":"clueless","sum":"clue(线索) + -less(无)","mn":"连一丝线索(clue)也没有，即无能的、笨的。","rk":"clue","cog":["clue"]}
+{"w":"maximally","sum":"maxim(最大) + -al(形容词) + -ly(副词后缀)","mn":"由maximum词根派生，表示最大程度地。","rk":"maxim","cog":["maximum","maximal"]}
+{"w":"stateless","sum":"state(国家/状态) + -less(无)","mn":"没有国家(state)归属的，即无国籍的。","rk":"state","cog":["estate"]}
+{"w":"wintertime","sum":"winter(冬天) + time(时间)","mn":"冬天(winter)所处的时间(time)，即冬季。","rk":"winter","cog":["winter"]}
+{"w":"infiltrator","sum":"in-(进入) + filtr(过滤/渗透) + -ator(名词后缀)","mn":"像液体通过过滤网一样慢慢渗入内部的人。","rk":"filtr","cog":["infiltrate","filtration","filter"]}
+{"w":"explication","sum":"ex-(出) + plic(折叠/展开) + -ation(名词后缀)","mn":"把复杂折叠的内容展开并解释清楚。","rk":"plic","cog":["explicit","complicate","replica"]}
+{"w":"topographic","sum":"topo(地方/地形) + graph(写/画) + -ic(形容词)","mn":"用图画描绘地方地形的学科。","rk":"graph","cog":["geography","topography","paragraph"]}
+{"w":"narcissus","sum":"narciss(水仙/麻木) + -us(名词后缀)","mn":"源自希腊神话中因迷恋自己倒影而化为水仙花的纳喀索斯。","rk":"narciss","cog":["narcissist","narcissism","narcotic"]}
+{"w":"judgmental","sum":"judg(判断) + -ment(名词) + -al(形容词后缀)","mn":"倾向于轻易做出道德判断或审判的。","rk":"judg","cog":["judge","judgement"]}
+{"w":"hyperbolic","sum":"hyper-(超过) + bol(投掷) + -ic(形容词后缀)","mn":"超出常规地抛出言辞，即夸张的或双曲线的。","rk":"bol","cog":["parabola","symbol"]}
+{"w":"uncivilized","sum":"un-(不) + civil(文明的) + -ized(化)","mn":"没有达到文明(civil)状态的，即未开化的。","rk":"civil","cog":["civilize","civilian"]}
+{"w":"imbed","sum":"im-(进入) + bed(基底/床)","mn":"放入底层或床基中，即嵌入、植入。","rk":"bed","cog":["bed","embed","bedding"]}
+{"w":"hundredfold","sum":"hundred(百) + fold(倍)","mn":"折叠(fold)了一百次，即百倍的。","rk":"fold","cog":["manifold","fold","twofold"]}
+{"w":"exuberantly","sum":"ex-(出) + uber(果实累累/丰饶) + -ant + -ly","mn":"果实极其丰盛般地，引申为兴高采烈、情绪饱满地。","rk":"uber","cog":["exuberant","exuberance"]}
+{"w":"entrapment","sum":"en-(使进入) + trap(陷阱) + -ment(名词后缀)","mn":"使人落入陷阱(trap)的行为。","rk":"trap","cog":["trap","entrap","trapping"]}
+{"w":"diverting","sum":"di-(分/向不同方向) + vert(转) + -ing(形容词)","mn":"把注意力从沉闷中转开，从而变得有趣、娱乐。","rk":"vert","cog":["divert","diversion","convert"]}
+{"w":"depository","sum":"de-(向下) + posit(放置) + -ory(场所后缀)","mn":"放置物品的地方，即仓库、贮藏所。","rk":"posit","cog":["deposit","expose","repository"]}
+{"w":"taxidermist","sum":"taxis(排列/皮) + derm(皮肤) + -ist(人)","mn":"处理和排列动物皮肤以制作标本的人。","rk":"derm","cog":["epidermis","dermatology"]}
+{"w":"synchrony","sum":"syn-(共同) + chron(时间) + -y(名词后缀)","mn":"在同一时间(chron)发生的状态，即同步。","rk":"chron","cog":["synchronize","chronicle","anachronism"]}
+{"w":"stringed","sum":"string(弦) + -ed(有...的)","mn":"带有弦(string)的乐器。","rk":"string","cog":["string","stringy"]}
+{"w":"sluggishness","sum":"slug(懒汉/蛞蝓) + -ish(如...的) + -ness(名词)","mn":"像蛞蝓一样慢吞吞的特性，即迟钝、呆滞。","rk":"slug","cog":["slug","sluggish","sluggard"]}
+{"w":"pubescent","sum":"puber(成年/阴毛) + -escent(开始变...","mn":"开始进入青春期、长出软毛的生理阶段。","rk":"pub","cog":["puberty"]}
+{"w":"papery","sum":"paper(纸) + -y(形容词后缀)","mn":"像纸(paper)一样薄的。","rk":"paper","cog":["paper","wallpaper"]}
+{"w":"infamy","sum":"in-(不) + fam(名声) + -y(名词后缀)","mn":"失去了好名声，名誉扫地，即声名狼藉、丑恶。","rk":"fam","cog":["famous","defamation","infamous"]}
+{"w":"cascading","sum":"casc(落下) + -ad + -ing(分词后缀)","mn":"像小瀑布一样连续不断地向下倾泻。","rk":"casc","cog":["cascade"]}
+{"w":"unseal","sum":"un-(打开/解除) + seal(封印)","mn":"解除封印(seal)，即开封、开启。","rk":"seal","cog":["seal","sealing"]}
+{"w":"trustworthiness","sum":"trust(信任) + worth(价值) + -ness(名词)","mn":"具有值得信任的价值的品质。","rk":"worth","cog":["trustworthy","worthy","trust"]}
+{"w":"resurrected","sum":"re-(重新) + sur-(向上) + rect(直/立) + -ed","mn":"重新站立起来，即死而复生、复活。","rk":"rect","cog":["resurrect","resurrection","correct"]}
+{"w":"recalled","sum":"re-(回) + call(叫/唤) + -ed(过去分词)","mn":"把记忆重新唤回来，即回忆起、召回。","rk":"call","cog":["recall","call","caller"]}
+{"w":"prognostication","sum":"pro-(向前) + gnost(知道) + -ic + -ation(名词)","mn":"预先知道将要发生的事，即预言、预测。","rk":"gnost","cog":["prognosticate","diagnosis","agnostic"]}
+{"w":"professorial","sum":"pro-(公开) + fess(说) + -or + -ial(形容词)","mn":"像公开宣讲学问的教授(professor)那样的。","rk":"fess","cog":["professor","profess","profession"]}
+{"w":"peephole","sum":"peep(偷看) + hole(洞)","mn":"用来偷看(peep)的洞(hole)，即窥视孔。","rk":"hole","cog":["peep","hole"]}
+{"w":"meaninglessness","sum":"mean(意图) + -ing + -less(无) + -ness","mn":"没有任何意义或道理的状态。","rk":"mean","cog":["meaning","meaningful","meaningless"]}
+{"w":"matriarch","sum":"matr(母亲) + arch(统治/首领)","mn":"由母亲或女性担任家族首领的制度或女家长。","rk":"arch","cog":["patriarch","matriarchy","hierarchy"]}
+{"w":"lovesick","sum":"love(爱) + sick(生病)","mn":"因为爱情而害病，即害相思病的。","rk":"sick","cog":["love","sick"]}
+{"w":"lilting","sum":"lilt(轻快曲调) + -ing(形容词)","mn":"带有轻快、起伏音乐感的。","rk":"lilt","cog":["lilt"]}
+{"w":"incrementally","sum":"in-(进入) + cre(增加) + -ment + -al + -ly","mn":"以微小增量(increment)为单位，即逐渐地。","rk":"cre","cog":["increase","increment","create"]}
+{"w":"hellfire","sum":"hell(地狱) + fire(火)","mn":"地狱(hell)里燃烧的烈火。","rk":"fire","cog":["hell","fire"]}
+{"w":"godlike","sum":"god(神) + -like(像...的)","mn":"具有神一般特质的，庄严的。","rk":"god","cog":["god","godly"]}
+{"w":"drumbeat","sum":"drum(鼓) + beat(击)","mn":"敲击鼓(drum)发出的声音。","rk":"beat","cog":["drum","beat"]}
+{"w":"downbeat","sum":"down(向下) + beat(拍)","mn":"指挥家向下落的手势拍，即强拍，引申为低沉、悲观。","rk":"beat","cog":["beat","upbeat"]}
+{"w":"coiffure","sum":"coiff(头饰/发型) + -ure(名词后缀)","mn":"精心梳理的发型或头饰。","rk":"coiff"}
+{"w":"asphyxiation","sum":"a-(无) + sphyx(脉搏) + -ation(名词后缀)","mn":"脉搏停止跳动，即窒息。","rk":"sphyx","cog":["asphyxia","asphyxiate"]}
+{"w":"underarm","sum":"under(在...下面) + arm(手臂)","mn":"手臂(arm)下面的部位，即腋下。","rk":"arm","cog":["arm","forearm"]}
+{"w":"twisty","sum":"twist(扭曲) + -y(形容词后缀)","mn":"充满了扭曲或弯弯曲曲的。","rk":"twist","cog":["twist"]}
+{"w":"trigonometry","sum":"tri-(三) + gon(角) + metr(测量) + -y","mn":"测量三角形三个角的数学分支，即三角学。","rk":"gon","cog":["polygon","geometry","meter"]}
+{"w":"stopgap","sum":"stop(停止/堵塞) + gap(缺口)","mn":"堵住缺口(gap)的临时措施，即权宜之计。","rk":"gap","cog":["stop","gap"]}
+{"w":"sparkler","sum":"spark(火花) + -ler(名词后缀)","mn":"能发出耀眼火花(spark)的东西，如烟火、钻石。","rk":"spark","cog":["spark","sparkle"]}
+{"w":"sniffle","sum":"sniff(吸鼻涕) + -le(反复动作后缀)","mn":"连续不断地吸鼻子。","rk":"sniff","cog":["sniff","sneeze"]}
+{"w":"nonstop","sum":"non-(不) + stop(停)","mn":"中间不停止的，直达的。","rk":"stop","cog":["stop","stoppage"]}
+{"w":"fermented","sum":"ferment(发酵) + -ed(过去分词)","mn":"经历了内部化学翻滚发酵过程的。","rk":"ferment","cog":["ferment","fermentation"]}
+{"w":"dilation","sum":"di-(向外) + lat(宽/扩) + -ion(名词后缀)","mn":"向四周扩展变宽，即膨胀、扩张。","rk":"lat","cog":["dilate","latitude"]}
+{"w":"derailment","sum":"de-(离开) + rail(铁轨) + -ment(名词后缀)","mn":"列车偏离铁轨(rail)，即脱轨、出轨。","rk":"rail","cog":["rail","derail","railway"]}
+{"w":"dazzlingly","sum":"dazzl(眩目) + -ing + -ly(副词后缀)","mn":"以耀眼夺目的方式。","rk":"dazzle","cog":["dazzle","dazzling"]}
+{"w":"cubbyhole","sum":"cubby(小屋) + hole(洞)","mn":"像小隔间或洞穴一样狭小的舒适地方或文件格。","rk":"hole","cog":["cube","hole"]}
+{"w":"carbide","sum":"carb(碳) + -ide(化合物后缀)","mn":"碳与其他元素结合生成的碳化物。","rk":"carb","cog":["carbon","carbohydrate"]}
+{"w":"archdiocese","sum":"archi-(大/首) + diocese(教区)","mn":"大主教所管辖的主教区。","rk":"arch","cog":["archbishop","diocese"]}
+{"w":"wingtip","sum":"wing(翅膀/机翼) + tip(尖端)","mn":"机翼或鸟翅膀的尖端部位。","rk":"wing","cog":["wing","tip"]}
+{"w":"twosome","sum":"two(二) + -some(全体/组)","mn":"由两个人组成的一组。","rk":"two","cog":["two","foursome"]}
+{"w":"takeoff","sum":"take(拿/起) + off(离开)","mn":"离开地面飞起，即起飞。","rk":"take","cog":["take","mistake"]}
+{"w":"synchronized","sum":"syn-(共同) + chron(时间) + -ized(化)","mn":"使多个事物在同一时间(chron)协调发生，即同步化。","rk":"chron","cog":["synchronous","synchronize","chronology"]}
+{"w":"sighted","sum":"sight(视力) + -ed(有...的)","mn":"拥有正常视力的，不盲的。","rk":"sight","cog":["sight","insight"]}
+{"w":"screeching","sum":"screech(尖叫) + -ing(分词后缀)","mn":"发出刺耳尖叫声的。","rk":"screech","cog":["screech"]}
+{"w":"sanctification","sum":"sanct(神圣) + -ify(化) + -cation(名词)","mn":"使之变得神圣、纯洁的过程。","rk":"sanct","cog":["sanctuary","sanctify","sanction"]}
+{"w":"recursive","sum":"re-(回) + curs(跑) + -ive(形容词后缀)","mn":"不断跑回前面重新循环的，即递归的。","rk":"curs","cog":["recur","recursion","excursion"]}
+{"w":"nightspot","sum":"night(夜晚) + spot(地点)","mn":"夜晚娱乐的场所，即夜总会。","rk":"spot","cog":["night","spot"]}
+{"w":"luminescent","sum":"lumen(光) + -escent(开始发光的)","mn":"发出微弱冷光的。","rk":"lumen","cog":["luminary","illuminate","luminous"]}
+{"w":"loincloth","sum":"loin(腰部) + cloth(布)","mn":"围在腰部遮羞的布，即缠腰带。","rk":"cloth","cog":["loin","cloth","clothing"]}
+{"w":"housecoat","sum":"house(家) + coat(外套)","mn":"在家中穿的宽松长袍，即家常服。","rk":"coat","cog":["house","coat","overcoat"]}
+{"w":"drumstick","sum":"drum(鼓) + stick(棍)","mn":"敲鼓的棍子，因形状相似也指鸡腿下段。","rk":"stick","cog":["drum","stick"]}
+{"w":"decommission","sum":"de-(取消) + commission(委员会/委任)","mn":"取消武装或解除职务，即使退役。","rk":"mission","cog":["commission","mission","dismiss"]}
+{"w":"confirmatory","sum":"con-(加强) + firm(坚定) + -atory(形容词)","mn":"起到加强确认、证实作用的。","rk":"firm","cog":["confirm","firm","affirm"]}
+{"w":"codex","sum":"cod(树干/书本) + -ex(名词后缀)","mn":"古代装订成册的手抄本、法典或药典。","rk":"cod","cog":["code"]}
+{"w":"clingy","sum":"cling(粘附) + -y(形容词后缀)","mn":"紧紧粘住、贴在身上的。","rk":"cling","cog":["cling"]}
+{"w":"candied","sum":"candi(糖) + -ed(形容词后缀)","mn":"用糖(candy)浸泡或包裹制作的。","rk":"cand","cog":["candy"]}
+{"w":"beatnik","sum":"beat(垮掉的) + -nik(俄语借词后缀，指某类人)","mn":"20世纪50年代反主流文化的“垮掉的一代”成员。","rk":"beat"}
+{"w":"abductor","sum":"ab-(离开) + duct(引导) + -or(人/器械)","mn":"把人诱拐带走的人，或使肢体外展的肌肉。","rk":"duct","cog":["abduct","conduct","aqueduct"]}
+{"w":"unorganized","sum":"un-(不) + organ(组织) + -ized(化的)","mn":"没有被组织起来或没有编成建制的。","rk":"organ","cog":["organize","organic","organizer"]}
+{"w":"spacer","sum":"space(空间) + -er(物)","mn":"用来隔开保持空间的垫块或空格杆。","rk":"space","cog":["space","spacious"]}
+{"w":"silty","sum":"silt(淤泥) + -y(形容词后缀)","mn":"充满淤泥的或像淤泥质感的。","rk":"silt","cog":["silt"]}
+{"w":"shelled","sum":"shell(壳) + -ed(有...的)","mn":"带有硬壳的，或被剥去外壳的。","rk":"shell","cog":["shell","shellfish"]}
+{"w":"reprogram","sum":"re-(重新) + program(程序)","mn":"为计算机重新编写程序或调整规划。","rk":"gram","cog":["program","telegram","programmatic"]}
+{"w":"perfectionism","sum":"per-(完全) + fect(做) + -ion + -ism(主义)","mn":"追求事事达到完全完美的思想或主义。","rk":"fect","cog":["perfect","perfection","defect"]}
+{"w":"telethon","sum":"","mn":"","skip":true}
+{"w":"stanchion","sum":"","mn":"","skip":true}
+{"w":"scalloped","sum":"","mn":"","skip":true}
+{"w":"lemur","sum":"","mn":"","skip":true}
+{"w":"guava","sum":"","mn":"","skip":true}
+{"w":"pidgin","sum":"","mn":"","skip":true}
+{"w":"parakeet","sum":"","mn":"","skip":true}
+{"w":"hullabaloo","sum":"","mn":"","skip":true}
+{"w":"warhorse","sum":"","mn":"","skip":true}
+{"w":"leitmotif","sum":"","mn":"","skip":true}
+{"w":"frazzle","sum":"","mn":"","skip":true}
+{"w":"bumpkin","sum":"","mn":"","skip":true}
+{"w":"sweepstake","sum":"","mn":"","skip":true}
+{"w":"strangling","sum":"","mn":"","skip":true}
+{"w":"stooped","sum":"","mn":"","skip":true}
+{"w":"splashed","sum":"","mn":"","skip":true}
+{"w":"sashay","sum":"","mn":"","skip":true}
+{"w":"firsthand","sum":"","mn":"","skip":true}
+{"w":"cantonese","sum":"","mn":"","skip":true}
+{"w":"swaddle","sum":"","mn":"","skip":true}
+{"w":"strongman","sum":"","mn":"","skip":true}
+{"w":"jammed","sum":"","mn":"","skip":true}
+{"w":"crummy","sum":"","mn":"","skip":true}
+{"w":"addled","sum":"","mn":"","skip":true}
+{"w":"mulligan","sum":"","mn":"","skip":true}
+{"w":"wading","sum":"","mn":"","skip":true}
+{"w":"splat","sum":"","mn":"","skip":true}
+{"w":"oregano","sum":"","mn":"","skip":true}
+{"w":"caliper","sum":"","mn":"","skip":true}
+{"w":"hummock","sum":"","mn":"","skip":true}
+{"w":"divisiveness","sum":"di-(向外/分离) + vis(分开/看) + -ive(形容词后缀) + -ness(名词后缀)","mn":"di-（分开）+ vis（分/看）+ -ive + -ness，指导致分化和分裂的性质。","rk":"vid","cog":["divide","division","individual"]}
+{"w":"disenfranchisement","sum":"dis-(剥夺) + en-(使) + franchise(公民权/特权) + -ment(名词后缀)","mn":"dis-（剥夺）+ en-（使）+ franchise（特权/公民权）+ -ment，意为剥夺公民权。","rk":"franch","cog":["franchise"]}
+{"w":"counterintuitive","sum":"counter-(反对/相反) + in-(向内) + tuit(看守/理解) + -ive(形容词后缀)","mn":"counter-（相反）+ in- + tuit（理解）+ -ive，即违背直观理解的。","rk":"tuer","cog":["intuitive","intuition","tuition"]}
+{"w":"associational","sum":"ad-(向/加强) + soci(同伴/社会) + -ate(动词后缀) + -ion(名词) + -al(形容词后缀)","mn":"ad- + soci（同伴）+ -ion + -al，由association派生，指联想的或协会的。","rk":"soci","cog":["associate","society","social"]}
+{"w":"musicality","sum":"mus(缪斯/音乐) + -ic(形容词) + -al(形容词) + -ity(名词后缀)","mn":"music（音乐）+ -ality（名词后缀），指具备音乐才能或和谐悦耳的特质。","rk":"muse","cog":["music","musician","musical"]}
+{"w":"eurocentric","sum":"euro(欧洲) + centr(中心) + -ic(形容词后缀)","mn":"euro（欧洲）+ centr（中心）+ -ic，指以欧洲为中心的。","rk":"centr","cog":["center","centric","central"]}
+{"w":"bylaw","sum":"by-(次要/村落/旁) + law(法律)","mn":"by（旁/村落，源自古诺斯语býr）+ law（法律），原指村规民约，现指附则/细则。","rk":"law","cog":["law","lawful"]}
+{"w":"underrepresented","sum":"under-(不足/向下) + re-(再/加强) + present(呈现/代表) + -ed(形容词后缀)","mn":"under-（不足）+ represent（代表）+ -ed，指未被充分代表的。","rk":"present","cog":["representation","present","representative"]}
+{"w":"prosthesis","sum":"pros-(向着/额外) + thesis(放置/论点)","mn":"pros-（向着）+ thesis（放置），原意为附加、增音，现指假肢等弥补物。","rk":"thesis","cog":["hypothesis","synthesis","thesis"]}
+{"w":"normalcy","sum":"norm(规范/常态) + -al(形容词) + -cy(名词后缀)","mn":"norm（常态）+ -al + -cy，指常态、正常状态。","rk":"norm","cog":["normal","normality","enormous"]}
+{"w":"fictive","sum":"fict(捏造/做) + -ive(形容词后缀)","mn":"fict（虚构、做，源自facere）+ -ive，指虚构的、想象上的。","rk":"fac","cog":["fiction","fictitious","factory"]}
+{"w":"disrobe","sum":"dis-(除去/剥夺) + robe(长袍/衣服)","mn":"dis-（除去）+ robe（衣服），指脱去衣服。","rk":"robe","cog":["robe","wardrobe"]}
+{"w":"destabilizing","sum":"de-(向下/毁坏) + stabil(稳定) + -ize(动词后缀) + -ing(现在分词后缀)","mn":"de-（破坏）+ stabil（稳固）+ -ize + -ing，指破坏稳定状态的。","rk":"stabil","cog":["stable","stabilize","stability"]}
+{"w":"centenarian","sum":"cent(百) + -en(表基数或名词) + -arian(表人的名词后缀)","mn":"cent（百）+ -arian（...岁的人），指百岁老人。","rk":"cent","cog":["century","centennial","percent"]}
+{"w":"barometric","sum":"baro(重/压) + metr(测量) + -ic(形容词后缀)","mn":"baro（重/气压）+ metr（测量）+ -ic，指气压的、气压计的。","rk":"metr","cog":["barometer","thermometer","metric"]}
+{"w":"consumptive","sum":"con-(加强) + sumpt(拿/消费) + -ive(形容词后缀)","mn":"con- + sumpt（拿、消耗，自sumere）+ -ive，指消耗性的、肺病的。","rk":"sum","cog":["consume","consumption"]}
+{"w":"antimicrobial","sum":"anti-(抵抗/抗) + micro(微小) + bi(生命) + -al(形容词后缀)","mn":"anti-（抗）+ micro（微小）+ bi（生命）+ -al，指抵抗微生物的、抗菌的。","rk":"bi","cog":["microbe","biology","antibiotic"]}
+{"w":"substation","sum":"sub-(下面/分支) + station(站/所)","mn":"sub-（分支/下属）+ station（站），指分局、分所、变电站。","rk":"stat","cog":["station","status","statute"]}
+{"w":"rehydrate","sum":"re-(再次/重新) + hydr(水) + -ate(动词后缀)","mn":"re-（重新）+ hydr（水）+ -ate（动词），指为...补充水分。","rk":"hydr","cog":["hydrate","hydrogen","dehydrate"]}
+{"w":"mishandling","sum":"mis-(错误) + handl(处理/手弄) + -ing(名词后缀)","mn":"mis-（错误）+ handl（处理，来自hand）+ -ing，指错误操作或虐待。","rk":"hand","cog":["handle","handy","mishap"]}
+{"w":"intermarry","sum":"inter-(在...之间/相互) + marry(结婚)","mn":"inter-（相互）+ marry（结婚），指通婚或近亲结婚。","rk":"marry","cog":["marriage","intermarriage"]}
+{"w":"entomology","sum":"entom(昆虫) + -o- + -logy(学科)","mn":"entom（昆虫，切开的虫）+ -logy（...学），指昆虫学。","rk":"sect","cog":["entomologist","biology","zoology"]}
+{"w":"cinematographer","sum":"cinemat(电影) + graph(写/记录) + -er(表人的名词后缀)","mn":"cinemat（电影）+ graph（记录/画）+ -er，指电影摄影技师。","rk":"graph","cog":["cinema","geography","photography"]}
+{"w":"ahistorical","sum":"a-(无/非) + histor(历史) + -ic(形容词) + -al(形容词后缀)","mn":"a-（无）+ histor（历史）+ -ical，指与历史无关的、非历史的。","rk":"hist","cog":["history","historical","prehistoric"]}
+{"w":"retardant","sum":"re-(向后/减慢) + tard(迟缓) + -ant(名词后缀/形容词后缀)","mn":"re-（向后）+ tard（迟缓，源自tardus）+ -ant，指使减速的抑制剂。","rk":"tard","cog":["retard","tardy","retardation"]}
+{"w":"reflexively","sum":"re-(回/向后) + flex(弯曲) + -ive(形容词) + -ly(副词后缀)","mn":"re-（回）+ flex（弯曲）+ -ive + -ly，指反射地、条件反射地。","rk":"flex","cog":["reflex","flexible","reflect"]}
+{"w":"puppetry","sum":"puppet(木偶) + -ry(名词后缀，表集合或状态)","mn":"puppet（木偶）+ -ry（名词后缀），指木偶戏或木偶。","rk":"puppet","cog":["puppet","puppy"]}
+{"w":"pirated","sum":"pirat(海盗/盗版) + -ed(形容词后缀)","mn":"pirat（海盗，源自希腊语peiran尝试/侵袭）+ -ed，指被盗版的。","rk":"pir","cog":["pirate","piracy"]}
+{"w":"hygienist","sum":"hygi(健康) + -en(形容词/名词) + -ist(专业人员)","mn":"hygi（健康，源自希腊神话卫生女神Hygieia）+ -ist，指卫生学者或牙科保健员。","rk":"hygie","cog":["hygiene","hygienic"]}
+{"w":"convective","sum":"con-(共同/加强) + vect(携带/运送) + -ive(形容词后缀)","mn":"con- + vect（运送，vehere的变体）+ -ive，指传送性的、对流的。","rk":"vect","cog":["convection","vector","vehicle"]}
+{"w":"transponder","sum":"trans-(跨越/转换) + respond(回答/应答) + -er(名词后缀)","mn":"trans-（跨）+ respond（响应，汇成transponder），指发射机应答器。","rk":"spond","cog":["respond","response","correspond"]}
+{"w":"mimesis","sum":"mim(模仿) + -esis(名词后缀，表过程或状态)","mn":"mim（模仿，如mime）+ -esis，指文学艺术中的模仿、拟态。","rk":"mim","cog":["mime","mimic","pantomime"]}
+{"w":"collegial","sum":"col-(共同) + leg(同僚/法律) + -ial(形容词后缀)","mn":"col-（共同）+ leg（同僚/委任）+ -ial，指同事间的、大学的、社团的。","rk":"leg","cog":["college","colleague","delegate"]}
+{"w":"patrilineal","sum":"patri(父亲) + line(线/血统) + -al(形容词后缀)","mn":"patri（父亲）+ line（线）+ -al，指父系的、父子相传的。","rk":"patri","cog":["patriarch","paternal","lineage"]}
+{"w":"overprotective","sum":"over-(过度) + pro-(在前面/保护) + tect(覆盖) + -ive(形容词后缀)","mn":"over-（过度）+ protect（保护）+ -ive，指过分保护的、溺爱的。","rk":"tect","cog":["protect","protection","detect"]}
+{"w":"communitarian","sum":"communi(共同/社会) + -tarian(主义/支持者后缀)","mn":"communi（共同体）+ -tarian（...主义者），指公有社会的、社群主义的。","rk":"commun","cog":["community","commune","communicate"]}
+{"w":"anthropogenic","sum":"anthropo(人) + gen(产生/起源) + -ic(形容词后缀)","mn":"anthropo（人）+ gen（产生）+ -ic，指人为的、人类活动引起的。","rk":"gen","cog":["anthropology","generate","hydrogen"]}
+{"w":"isometric","sum":"iso-(相等) + metr(测量/尺寸) + -ic(形容词后缀)","mn":"iso-（相等）+ metr（测量）+ -ic，指等体积的、等距离的、等长的。","rk":"metr","cog":["geometry","diameter","symmetry"]}
+{"w":"humanness","sum":"human(人类/人性) + -ness(名词后缀)","mn":"human（人）+ -ness（名词后缀），指为人、人性。","rk":"human","cog":["human","humanity","inhuman"]}
+{"w":"printmaker","sum":"print(印压) + mak(制作) + -er(表人的名词后缀)","mn":"print（印）+ mak（制作）+ -er，指版画复制匠、版画家。","rk":"print","cog":["print","printer","reprint"]}
+{"w":"calibrated","sum":"calibr(标准圆径) + -ate(动词) + -ed(形容词后缀)","mn":"calibr（标尺/口径）+ -ate + -ed，指经过校准、使标准化的。","rk":"libr","cog":["calibrate","calibration"]}
+{"w":"bulimic","sum":"boul(牛/极大) + lim(饥饿) + -ic(形容词后缀)","mn":"bou-（牛，喻大）+ limos（饥饿）+ -ic，指贪食的、暴食症的。","rk":"lim","cog":["bulimia"]}
+{"w":"autism","sum":"aut(自己) + -ism(名词后缀，表状态/病症)","mn":"aut-（自己，独自）+ -ism（医学名词后缀），指自我封闭、孤独症。","rk":"aut","cog":["auto","automatic","autograph"]}
+{"w":"sociocultural","sum":"socio-(社会) + cultur(文化) + -al(形容词后缀)","mn":"socio-（社会）+ cultur（文化）+ -al，指社会文化的。","rk":"cult","cog":["social","culture","sociology"]}
+{"w":"hypoxia","sum":"hypo-(低/少) + ox(氧) + -ia(名词后缀，表疾病)","mn":"hypo-（低于）+ ox（氧）+ -ia（疾病状态），指低氧症。","rk":"ox","cog":["oxygen","dioxide","hypodermic"]}
+{"w":"unapproved","sum":"un-(不/未) + ap-(向/加强) + prov(证实/批准) + -ed(形容词后缀)","mn":"un-（未）+ approve（批准，源自probus好）+ -ed，指未经批准的。","rk":"prob","cog":["approve","probe","probation"]}
+{"w":"relativist","sum":"relat(关联/相对) + -iv(形容词) + -ist(主义者后缀)","mn":"relat（关联，来自ferre）+ -iv + -ist（...主义者），指相对论者。","rk":"lat","cog":["relative","relativity","relation"]}
+{"w":"reforestation","sum":"re-(重新) + forest(森林) + -ation(名词后缀)","mn":"re-（重新）+ forest（森林）+ -ation，指重新造林、造林运动。","rk":"forest","cog":["forest","deforestation","afforestation"]}
+{"w":"zooplankton","sum":"zoo-(动物) + plankt(漂浮) + -on(名词后缀)","mn":"zoo-（动物）+ plankton（浮游生物，来自planktos漂浮），指浮游动物。","rk":"zoo","cog":["zoology","plankton"]}
+{"w":"octane","sum":"oct(八) + -ane(烷烃后缀)","mn":"oct-（八）+ -ane（化学烷烃后缀，含8个碳原子），指辛烷。","rk":"oct","cog":["octagon","octave","october"]}
+{"w":"braised","sum":"","mn":"","skip":true}
+{"w":"botulism","sum":"","mn":"","skip":true}
+{"w":"bedbug","sum":"","mn":"","skip":true}
+{"w":"sexiness","sum":"","mn":"","skip":true}
+{"w":"dreamland","sum":"","mn":"","skip":true}
+{"w":"conga","sum":"","mn":"","skip":true}
+{"w":"cheesecloth","sum":"","mn":"","skip":true}
+{"w":"amidships","sum":"","mn":"","skip":true}
+{"w":"spigot","sum":"","mn":"","skip":true}
+{"w":"risque","sum":"","mn":"","skip":true}
+{"w":"payday","sum":"","mn":"","skip":true}
+{"w":"palomino","sum":"","mn":"","skip":true}
+{"w":"licking","sum":"","mn":"","skip":true}
+{"w":"caftan","sum":"","mn":"","skip":true}
+{"w":"bordello","sum":"","mn":"","skip":true}
+{"w":"bathhouse","sum":"","mn":"","skip":true}
+{"w":"airplay","sum":"","mn":"","skip":true}
+{"w":"suppertime","sum":"","mn":"","skip":true}
+{"w":"farsighted","sum":"","mn":"","skip":true}
+{"w":"biopic","sum":"","mn":"","skip":true}
+{"w":"aftershock","sum":"","mn":"","skip":true}
+{"w":"bosnian","sum":"","mn":"","skip":true}
+{"w":"wannabe","sum":"","mn":"","skip":true}
+{"w":"futon","sum":"","mn":"","skip":true}
+{"w":"anklet","sum":"","mn":"","skip":true}
+{"w":"stateroom","sum":"","mn":"","skip":true}
+{"w":"rearview","sum":"","mn":"","skip":true}
+{"w":"rabbinic","sum":"","mn":"","skip":true}
+{"w":"lynching","sum":"","mn":"","skip":true}
+{"w":"lobotomy","sum":"","mn":"","skip":true}
+{"w":"floured","sum":"","mn":"","skip":true}
+{"w":"flack","sum":"","mn":"","skip":true}
+{"w":"driller","sum":"","mn":"","skip":true}
+{"w":"backgammon","sum":"","mn":"","skip":true}
+{"w":"sumerian","sum":"","mn":"","skip":true}
+{"w":"paella","sum":"","mn":"","skip":true}
+{"w":"javanese","sum":"","mn":"","skip":true}
+{"w":"implanted","sum":"","mn":"","skip":true}
+{"w":"noonday","sum":"","mn":"","skip":true}
+{"w":"grouper","sum":"","mn":"","skip":true}
+{"w":"balloting","sum":"","mn":"","skip":true}
+{"w":"nosebleed","sum":"","mn":"","skip":true}
+{"w":"kevlar","sum":"","mn":"","skip":true}
+{"w":"herding","sum":"","mn":"","skip":true}
+{"w":"cayenne","sum":"","mn":"","skip":true}
+{"w":"cassava","sum":"","mn":"","skip":true}
+{"w":"midline","sum":"","mn":"","skip":true}
+{"w":"breaststroke","sum":"","mn":"","skip":true}
+{"w":"bloat","sum":"","mn":"","skip":true}
+{"w":"lacrosse","sum":"","mn":"","skip":true}
+{"w":"chairlift","sum":"","mn":"","skip":true}
+{"w":"caraway","sum":"","mn":"","skip":true}
+{"w":"weevil","sum":"","mn":"","skip":true}
+{"w":"orangutan","sum":"","mn":"","skip":true}
+{"w":"bluesy","sum":"","mn":"","skip":true}
+{"w":"zippy","sum":"","mn":"","skip":true}
+{"w":"speedo","sum":"","mn":"","skip":true}
+{"w":"giddiness","sum":"","mn":"","skip":true}
+{"w":"topcoat","sum":"","mn":"","skip":true}
+{"w":"filbert","sum":"","mn":"","skip":true}
+{"w":"burmese","sum":"","mn":"","skip":true}
+{"w":"limbic","sum":"","mn":"","skip":true}
+{"w":"anthill","sum":"","mn":"","skip":true}
+{"w":"romaine","sum":"","mn":"","skip":true}
+{"w":"masher","sum":"","mn":"","skip":true}
+{"w":"palmtop","sum":"palm(手掌) + top(顶部/顶端)","mn":"像手掌一样大小的高科技顶部设备，即掌上电脑。","rk":"palm"}
+{"w":"panhandle","sum":"pan(平底锅) + handle(把手)","mn":"形状像平底锅把手的狭长地带，引申为乞讨。","rk":"handle","cog":["hand","handlebar"]}
+{"w":"pantheism","sum":"pan(全/万物) + the(神) + -ism(主义)","mn":"认为宇宙万物皆为神的“泛神论”。","rk":"theo","cog":["pantheon","theology","atheism"]}
+{"w":"paralyzed","sum":"para(旁边/异常) + lyz(松弛/解开) + -ed(形容词后缀)","mn":"神经系统出现异常导致肌肉松弛，即瘫痪的。","rk":"lysis","cog":["paralysis","catalyst","analysis"]}
+{"w":"paralyzing","sum":"para(异常) + lyz(解开) + -ing(现在分词后缀)","mn":"使机体功能解体而令人无法动弹的。","rk":"lysis","cog":["paralyzed","paralysis"]}
+{"w":"paraprofessional","sum":"para(辅助/准) + professional(专业人员)","mn":"协助专业人员工作的准专业人员。","rk":"profession","cog":["professional","paralegal"]}
+{"w":"parathyroid","sum":"para(在旁/旁边) + thyr(甲状腺) + -oid(似…的)","mn":"位于甲状腺旁边的腺体，即甲状旁腺。","rk":"thyroid","cog":["thyroid"]}
+{"w":"particularism","sum":"part(部分) + -icul- + -ar + -ism(主义)","mn":"过分强调局部或个人特殊的理论与主张。","rk":"part","cog":["particular","particle","partition"]}
+{"w":"pediatric","sum":"ped(儿童) + iatr(治疗) + -ic(形容词后缀)","mn":"专门针对儿童疾病治疗的，即儿科的。","rk":"ped","cog":["pediatrician"]}
+{"w":"pediatrician","sum":"ped(儿童) + iatr(治疗) + -ician(专业人员)","mn":"专门从事儿童疾病诊疗的儿科医生。","rk":"ped","cog":["pediatric","psychiatrist"]}
+{"w":"pedicure","sum":"ped(脚) + cur(护理/治疗) + -e","mn":"对脚部和趾甲进行的专业护理。","rk":"ped","cog":["pedestrian","manicure","cure"]}
+{"w":"pedometer","sum":"ped(脚/步) + meter(计量器)","mn":"用来计算步行步数的仪器。","rk":"met","cog":["pedestrian","thermometer","diameter"]}
+{"w":"pedophile","sum":"ped(儿童) + phil(喜爱) + -e","mn":"对儿童产生病态爱恋或性冲动的人。","rk":"phil","cog":["pedophilia","bibliophile","philanthropy"]}
+{"w":"pedophilia","sum":"ped(儿童) + phil(喜爱) + -ia(疾病/状态)","mn":"恋童癖倾向。","rk":"phil","cog":["pedophile","philosophy"]}
+{"w":"penlight","sum":"pen(钢笔) + light(光/灯)","mn":"像钢笔一样大小便携的小型手电筒。","rk":"light","cog":["pen","flashlight"]}
+{"w":"personalization","sum":"person(人) + -al + -iz(使…) + -ation(名词后缀)","mn":"使之具有个人特色或拟人化的过程。","rk":"person","cog":["personal","personify","personality"]}
+{"w":"pertaining","sum":"per-(彻底) + tain(握住/保持) + -ing","mn":"紧紧抓牢并与之有内在关联的。","rk":"tain","cog":["pertain","contain","maintain"]}
+{"w":"pervasively","sum":"per-(穿透/到处) + vas(走/蔓延) + -ive + -ly","mn":"像液体渗透般无处不在、遍布地。","rk":"vas","cog":["pervasive","evade","invasion"]}
+{"w":"phonics","sum":"phon(声音) + -ics(学科)","mn":"基于字母与发音对应关系的自然拼读教学法。","rk":"phon","cog":["phone","microphone","symphony"]}
+{"w":"photojournalist","sum":"photo(光/照片) + journalist(新闻记者)","mn":"用相机记录新闻事件的摄影记者。","rk":"photo","cog":["photograph","journalism"]}
+{"w":"photonic","sum":"phot(光) + -on(基本粒子后缀) + -ic(形容词后缀)","mn":"关于光子的或光子学的。","rk":"photo","cog":["photon","photography"]}
+{"w":"physiologic","sum":"physio(自然/生理) + log(学科) + -ic(形容词后缀)","mn":"研究生物机体机能的生理学的。","rk":"phys","cog":["physiology","physical","physics"]}
+{"w":"pictograph","sum":"picto(图画) + graph(写/画)","mn":"用简单图画来表示文字或数据的象形图表。","rk":"graph","cog":["picture","telegraph","graphics"]}
+{"w":"pinecone","sum":"pine(松树) + cone(圆锥体)","mn":"松树结出的呈圆锥状的果实，即松果。","rk":"cone","cog":["pineapple","conical"]}
+{"w":"pinwheel","sum":"pin(针/固定轴) + wheel(轮子)","mn":"用大头针固定在轴上能随风旋转的纸风车。","rk":"wheel","cog":["windmill","pin"]}
+{"w":"placemat","sum":"place(放置) + mat(垫子)","mn":"放在餐桌上用来放置餐具的垫子。","rk":"place","cog":["placement","mat"]}
+{"w":"pocketknife","sum":"pocket(口袋) + knife(小刀)","mn":"能放入衣兜随身携带的折叠小刀。","rk":"knife","cog":["pocket"]}
+{"w":"podcast","sum":"pod(源自iPod) + cast(广播)","mn":"最初为iPod设计的音频数字广播节目。","rk":"cast","cog":["broadcast","telecast"]}
+{"w":"poetics","sum":"poet(诗人) + -ics(学科)","mn":"研究诗歌艺术与创作原理的学问，即诗学。","rk":"poet","cog":["poem","poetry"]}
+{"w":"polarizing","sum":"polar(极的) + -iz(使…) + -ing","mn":"使观点走向对立两极的。","rk":"pole","cog":["polarize","polarity","pole"]}
+{"w":"politeness","sum":"polite(有礼貌的) + -ness(名词后缀)","mn":"保持文明有礼的行为状态。","rk":"polite","cog":["polite","politely"]}
+{"w":"polygamist","sum":"poly(多) + gam(婚姻) + -ist(人)","mn":"奉行或拥有多个配偶的人。","rk":"gam","cog":["polygamy","monogamy"]}
+{"w":"polygraph","sum":"poly(多) + graph(写/记录)","mn":"能同时记录多项生理指标的测谎仪器。","rk":"graph","cog":["polygon","autograph"]}
+{"w":"portage","sum":"port(搬运/携带) + -age(名词后缀)","mn":"将船只或货物从水路转运到陆上的搬运。","rk":"port","cog":["portable","transport","export"]}
+{"w":"postcolonial","sum":"post-(后) + colonial(殖民地的)","mn":"指二战后摆脱殖民统治时期的，即后殖民的。","rk":"colony","cog":["colony","colonize","postwar"]}
+{"w":"postpartum","sum":"post-(后) + part(分娩) + -um","mn":"发生在婴儿出生之后的，即产后的。","rk":"part","cog":["prenatal","postnatal"]}
+{"w":"postseason","sum":"post-(后) + season(赛季)","mn":"常规赛结束后的季后赛阶段。","rk":"season","cog":["preseason","season"]}
+{"w":"postsecondary","sum":"post-(后) + secondary(中学的/第二级的)","mn":"指中学教育之后的，即高等教育的。","rk":"second","cog":["secondary","postgraduate"]}
+{"w":"precancerous","sum":"pre-(前) + cancer(癌症) + -ous(形容词后缀)","mn":"在发展为癌症之前的病变状态。","rk":"cancer","cog":["cancer","prehistoric"]}
+{"w":"precession","sum":"pre-(前) + ced(走) + -ion(名词后缀)","mn":"在前面先行走过，即岁差、先行。","rk":"ced","cog":["precede","process","secession"]}
+{"w":"precolonial","sum":"pre-(前) + colonial(殖民的)","mn":"在沦为殖民地之前的历史时期。","rk":"colony","cog":["prewar","colonial"]}
+{"w":"preeminence","sum":"pre-(前/超) + emin(突出) + -ence(名词后缀)","mn":"超出所有人而显得最杰出、卓越。","rk":"emin","cog":["eminent","prominent"]}
+{"w":"preeminently","sum":"pre-(前/超) + emin(突出) + -ently(副词后缀)","mn":"以极其卓越、杰出的方式。","rk":"emin","cog":["preeminence","eminent"]}
+{"w":"preemption","sum":"pre-(前) + empt(买/获取) + -ion(名词后缀)","mn":"抢在别人前面优先购买的权利。","rk":"empt","cog":["exempt","prompt","redeem"]}
+{"w":"prefrontal","sum":"pre-(前) + front(额头/前面) + -al","mn":"位于大脑前额部分的，即前额叶的。","rk":"front","cog":["frontal"]}
+{"w":"prenuptial","sum":"pre-(前) + nupt(婚礼/结婚) + -ial","mn":"在举行婚礼或结婚之前的，即婚前的。","rk":"nupt","cog":["nuptial"]}
+{"w":"prepackaged","sum":"pre-(预先) + packaged(打包好的)","mn":"提前包装好以便直接出售的。","rk":"package","cog":["unpack","packet"]}
+{"w":"preproduction","sum":"pre-(前) + production(制作/生产)","mn":"电影或产品正式投产前的筹备阶段。","rk":"duct","cog":["production","product"]}
+{"w":"pajamas","sum":"","mn":"","skip":true}
+{"w":"pallbearer","sum":"","mn":"","skip":true}
+{"w":"palmetto","sum":"","mn":"","skip":true}
+{"w":"pancetta","sum":"","mn":"","skip":true}
+{"w":"panhandler","sum":"","mn":"","skip":true}
+{"w":"panties","sum":"","mn":"","skip":true}
+{"w":"pantsuit","sum":"","mn":"","skip":true}
+{"w":"pantyhose","sum":"","mn":"","skip":true}
+{"w":"parfait","sum":"","mn":"","skip":true}
+{"w":"parlay","sum":"","mn":"","skip":true}
+{"w":"parolee","sum":"","mn":"","skip":true}
+{"w":"parotid","sum":"","mn":"","skip":true}
+{"w":"partying","sum":"","mn":"","skip":true}
+{"w":"passel","sum":"","mn":"","skip":true}
+{"w":"peeper","sum":"","mn":"","skip":true}
+{"w":"penne","sum":"","mn":"","skip":true}
+{"w":"pentecostalism","sum":"","mn":"","skip":true}
+{"w":"pepperoni","sum":"","mn":"","skip":true}
+{"w":"peppy","sum":"","mn":"","skip":true}
+{"w":"performative","sum":"","mn":"","skip":true}
+{"w":"perihelion","sum":"","mn":"","skip":true}
+{"w":"persimmon","sum":"","mn":"","skip":true}
+{"w":"peyote","sum":"","mn":"","skip":true}
+{"w":"phenom","sum":"","mn":"","skip":true}
+{"w":"phlox","sum":"","mn":"","skip":true}
+{"w":"phobic","sum":"","mn":"","skip":true}
+{"w":"phyllo","sum":"","mn":"","skip":true}
+{"w":"pilaf","sum":"","mn":"","skip":true}
+{"w":"pileup","sum":"","mn":"","skip":true}
+{"w":"pilings","sum":"","mn":"","skip":true}
+{"w":"pilothouse","sum":"","mn":"","skip":true}
+{"w":"pinata","sum":"","mn":"","skip":true}
+{"w":"pincer","sum":"","mn":"","skip":true}
+{"w":"pinkie","sum":"","mn":"","skip":true}
+{"w":"pinon","sum":"","mn":"","skip":true}
+{"w":"pitchman","sum":"","mn":"","skip":true}
+{"w":"pizzazz","sum":"","mn":"","skip":true}
+{"w":"placer","sum":"","mn":"","skip":true}
+{"w":"placings","sum":"","mn":"","skip":true}
+{"w":"plainclothes","sum":"","mn":"","skip":true}
+{"w":"playbook","sum":"","mn":"","skip":true}
+{"w":"playlist","sum":"","mn":"","skip":true}
+{"w":"pleaser","sum":"","mn":"","skip":true}
+{"w":"plebe","sum":"","mn":"","skip":true}
+{"w":"plowed","sum":"","mn":"","skip":true}
+{"w":"pluming","sum":"","mn":"","skip":true}
+{"w":"plunk","sum":"","mn":"","skip":true}
+{"w":"polenta","sum":"","mn":"","skip":true}
+{"w":"ponderosa","sum":"","mn":"","skip":true}
+{"w":"popping","sum":"","mn":"","skip":true}
+{"w":"popsicle","sum":"","mn":"","skip":true}
+{"w":"postdoc","sum":"","mn":"","skip":true}
+{"w":"posted","sum":"","mn":"","skip":true}
+{"w":"postoperatively","sum":"","mn":"","skip":true}
+{"w":"posttest","sum":"","mn":"","skip":true}
+{"w":"potluck","sum":"","mn":"","skip":true}
+{"w":"potshot","sum":"","mn":"","skip":true}
+{"w":"powertrain","sum":"","mn":"","skip":true}
+{"w":"powwow","sum":"","mn":"","skip":true}
+{"w":"practiced","sum":"","mn":"","skip":true}
+{"w":"practicing","sum":"","mn":"","skip":true}
+{"w":"practicum","sum":"","mn":"","skip":true}
+{"w":"praline","sum":"","mn":"","skip":true}
+{"w":"preemptively","sum":"","mn":"","skip":true}
+{"w":"pregame","sum":"","mn":"","skip":true}
+{"w":"preparer","sum":"","mn":"","skip":true}
+{"w":"preppy","sum":"","mn":"","skip":true}
+{"w":"sisterly","sum":"sister(姊妹) + -ly(的)","mn":"像姊妹(sister)一样亲切的(-ly)。","rk":"sister","cog":["sister","sisterhood"]}
+{"w":"sisterhood","sum":"sister(姊妹) + -hood(状态/团体)","mn":"姊妹之间的情谊或妇女团体状态(-hood)。","rk":"sister","cog":["sister","sisterly"]}
+{"w":"pyrotechnic","sum":"pyro(火) + techn(技术/艺术) + -ic(的)","mn":"用火制造的技术，即烟火的、光彩夺目的。","rk":"techn","cog":["technical","pyre"]}
+{"w":"profanity","sum":"pro-(在...前面/外面) + fan(神圣的) + -ity(名词后缀)","mn":"将神圣事物置于圣殿之外，即亵渎、不敬。","rk":"fano","cog":["profane","fanatic"]}
+{"w":"maddeningly","sum":"mad(疯) + -en(使...) + -ing(形容词后缀) + -ly(副词后缀)","mn":"使人发狂似地，极其烦人地。","rk":"mad","cog":["mad","madden","maddening"]}
+{"w":"maddening","sum":"mad(疯) + -en(使...) + -ing(形容词后缀)","mn":"使人发狂的、激怒人的。","rk":"mad","cog":["mad","madden","maddeningly"]}
+{"w":"lascivious","sum":"lasciv(欲念) + -ous(多...的)","mn":"充满淫欲和好色之心的。","rk":"lasciv"}
+{"w":"insubordination","sum":"in-(不) + sub-(下) + ordin(顺序/级别) + -ation(名词后缀)","mn":"不服从下属地位，即不顺从、反抗。","rk":"ordin","cog":["subordinate","coordinate","ordinary"]}
+{"w":"imposter","sum":"im-(进入/伪装) + post(放/职位) + -er(人)","mn":"伪装自己地位或身份的人，即冒名顶替者、骗子。","rk":"pon","cog":["impose","expose","deposit"]}
+{"w":"hallucinatory","sum":"hallucin(精神错乱) + -atory(形容词后缀)","mn":"引起幻觉的、虚幻的。","rk":"hallucin","cog":["hallucinate","hallucination"]}
+{"w":"forwarding","sum":"for-(向前) + ward(方向) + -ing(名词后缀)","mn":"向前运送和转寄的过程。","rk":"ward","cog":["forward","backward","toward"]}
+{"w":"flushing","sum":"flush(冲洗/红光) + -ing(名词后缀)","mn":"水流冲洗或面部充血发红的状态。","rk":"flush","cog":["flush"]}
+{"w":"fabulously","sum":"fabul(寓言/神话) + -ous(形容词后缀) + -ly(副词后缀)","mn":"像神话般地、极其夸张或富裕地。","rk":"fable","cog":["fable","fabulous"]}
+{"w":"clapper","sum":"clap(拍打) + -er(物)","mn":"撞击发出声音的部件，即钟锤、铃锤。","rk":"clap","cog":["clap"]}
+{"w":"careerist","sum":"career(生涯) + -ist(主义者/追求者)","mn":"一心追求个人名利和地位的野心家。","rk":"career","cog":["career"]}
+{"w":"webbed","sum":"web(网) + -ed(有...的)","mn":"长有网状结构的（如鸭蹼）。","rk":"web","cog":["web","cobweb"]}
+{"w":"unlocked","sum":"un-(打开) + lock(锁) + -ed(过去分词)","mn":"把锁打开了的。","rk":"lock","cog":["lock","unlock"]}
+{"w":"underpay","sum":"under-(不足) + pay(支付)","mn":"支付的工资低于应得水平，即少付工资。","rk":"pay","cog":["pay","overpay"]}
+{"w":"southeastern","sum":"south(南) + east(东) + -ern(方位的)","mn":"位于东南方向的。","rk":"south","cog":["south","east","northern"]}
+{"w":"salivate","sum":"saliv(唾液) + -ate(动词后缀)","mn":"分泌唾液，流口水。","rk":"saliv","cog":["saliva"]}
+{"w":"rerun","sum":"re-(重新) + run(跑/播放)","mn":"重新播放或重新上演。","rk":"run","cog":["run","overrun"]}
+{"w":"playfulness","sum":"play(玩耍) + -ful(充满) + -ness(名词后缀)","mn":"充满玩乐和活泼快乐的心态。","rk":"play","cog":["play","playful"]}
+{"w":"optically","sum":"opti(光/眼) + -cal(形容词后缀) + -ly(副词后缀)","mn":"从光学或眼睛视力角度。","rk":"optic","cog":["optic","optical","optics"]}
+{"w":"musculature","sum":"muscul(肌肉) + -ature(系统/结构)","mn":"全身的肌肉系统或结构。","rk":"muscle","cog":["muscle","muscular"]}
+{"w":"indolence","sum":"in-(不) + dol(痛/苦) + -ence(名词后缀)","mn":"没有痛感引申为不愿动弹，即怠惰、懒散。","rk":"dol","cog":["dolorous","condolence"]}
+{"w":"hoodlum","sum":"hood(帮派/罩子) + -lum(贬义后缀)","mn":"混迹街头的无赖、暴徒。","rk":"hood","cog":["hood"]}
+{"w":"grooming","sum":"groom(马夫/照料) + -ing(名词后缀)","mn":"精心打扮、修饰仪表。","rk":"groom","cog":["groom"]}
+{"w":"glittery","sum":"glitter(闪烁) + -y(形容词后缀)","mn":"闪闪发光的。","rk":"glit","cog":["glitter","glow"]}
+{"w":"expansionism","sum":"ex-(出) + pans(扩展) + -ion(名词后缀) + -ism(主义)","mn":"向外领土扩张的主张。","rk":"pans","cog":["expand","expansion","expanse"]}
+{"w":"empathetic","sum":"em-(进入) + path(感情) + -etic(形容词后缀)","mn":"能够感同身受的、移情的。","rk":"path","cog":["empathy","sympathy","pathos"]}
+{"w":"directorial","sum":"direct(指导/导演) + -orial(形容词后缀)","mn":"属于导演的、管理的。","rk":"rect","cog":["director","direct","direction"]}
+{"w":"destructiveness","sum":"de-(向下/毁坏) + struct(建造/结构) + -ive(的) + -ness(名词后缀)","mn":"破坏原有结构的性质，即破坏性。","rk":"struct","cog":["destroy","structure","construct"]}
+{"w":"buzzword","sum":"buzz(嗡嗡声) + word(词)","mn":"像蜜蜂嗡嗡作响般流行的时髦词汇。","rk":"buzz","cog":["buzz"]}
+{"w":"breathy","sum":"breath(呼吸) + -y(形容词后缀)","mn":"带有明显喘息声的。","rk":"breath","cog":["breath","breathe"]}
+{"w":"vibrating","sum":"vibr(振动) + -ating(形容词后缀)","mn":"不断振动、颤动的。","rk":"vibr","cog":["vibrate","vibration"]}
+{"w":"undersea","sum":"under-(在...下方) + sea(海)","mn":"在海洋水面之下的。","rk":"sea","cog":["sea","underground"]}
+{"w":"talcum","sum":"talc(滑石) + -um(化学名词后缀)","mn":"由滑石制成的粉末。","rk":"talc"}
+{"w":"swinger","sum":"swing(摆动) + -er(人/物)","mn":"赶时髦、生活活跃开放的人。","rk":"swing","cog":["swing"]}
+{"w":"scrotum","sum":"scrot(皮囊) + -um(名词后缀)","mn":"生理上的阴囊。","rk":"scrot"}
+{"w":"ritzy","sum":"ritz(里兹豪华酒店) + -y(形容词后缀)","mn":"像里兹酒店般豪华、高档的。","rk":"ritz","cog":["ritz"]}
+{"w":"reductive","sum":"re-(回) + duct(引导/拉) + -ive(形容词后缀)","mn":"把复杂事物简化或还原的。","rk":"duct","cog":["reduce","reduction","conduct"]}
+{"w":"redoubt","sum":"re-(加强) + doubt(引申自duco/堡垒)","mn":"构筑的坚固防御阵地、堡垒。","rk":"duct","cog":["redoubtable"]}
+{"w":"peeled","sum":"peel(剥皮) + -ed(形容词后缀)","mn":"被剥去了外皮的。","rk":"peel","cog":["peel"]}
+{"w":"melancholic","sum":"melan(黑) + chol(胆汁) + -ic(形容词后缀)","mn":"古代认为黑胆汁过多导致忧郁，即忧郁的。","rk":"chol","cog":["melancholy","choleric"]}
+{"w":"confiscated","sum":"con-(共同) + fisc(国库/财物) + -ated(动词后缀)","mn":"收归国库，即没收、充公。","rk":"fisc","cog":["confiscate","fiscal"]}
+{"w":"attentiveness","sum":"at-(朝向) + tent(伸展/注意) + -ive(的) + -ness(名词后缀)","mn":"全神贯注、专心的状态。","rk":"tent","cog":["attention","attend","intent"]}
+{"w":"unidentifiable","sum":"un-(不) + ident(相同/辨认) + -ifiable(可...的)","mn":"无法被辨认或识别的。","rk":"ident","cog":["identify","identity"]}
+{"w":"undersized","sum":"under-(不足) + size(尺寸) + -ed(形容词后缀)","mn":"尺寸小于正常标准的。","rk":"size","cog":["size"]}
+{"w":"twill","sum":"two(两) + -ill(织法变体)","mn":"采用双股纱线交织的斜纹织物。","rk":"twill"}
+{"w":"trampled","sum":"trample(践踏) + -ed(过去分词)","mn":"被脚狠狠踩踏过的。","rk":"tramp","cog":["tramp","trample"]}
+{"w":"spastic","sum":"spast(痉挛) + -ic(形容词后缀)","mn":"患有痉挛或肌肉抽搐的。","rk":"spas","cog":["spasm"]}
+{"w":"restructured","sum":"re-(重新) + structur(结构) + -ed(过去分词)","mn":"被重新调整结构或改建的。","rk":"struct","cog":["structure","construct"]}
+{"w":"mobster","sum":"mob(暴民/黑帮) + -ster(人)","mn":"有组织犯罪集团的成员，即歹徒。","rk":"mob","cog":["mob","mobile"]}
+{"w":"manicure","sum":"mani(手) + cur(照顾/护理) + -e(名词后缀)","mn":"对双手和指甲的护理保养。","rk":"man","cog":["manual","cure","pedicure"]}
+{"w":"lecherous","sum":"lecher(好色之徒) + -ous(多...的)","mn":"好色的、纵欲淫荡的。","rk":"lecher"}
+{"w":"incompletely","sum":"in-(不) + complet(完成) + -ly(副词后缀)","mn":"不完全地、未完成地。","rk":"plet","cog":["complete","incomplete"]}
+{"w":"homogenous","sum":"homo-(相同) + gen(种类/生成) + -ous(的)","mn":"由相同种类构成的，即同质的。","rk":"gen","cog":["homogeneous","gene","gender"]}
+{"w":"godless","sum":"god(神) + -less(无)","mn":"没有信仰的、无神论的、邪恶的。","rk":"god","cog":["god","godly"]}
+{"w":"cobblestone","sum":"cobble(圆卵石) + stone(石头)","mn":"铺路用的圆卵石。","rk":"cob","cog":["cobble"]}
+{"w":"castaway","sum":"cast(抛弃) + away(离开)","mn":"被抛弃的人或海难幸存者。","rk":"cast","cog":["cast"]}
+{"w":"palisade","sum":"palis(桩) + -ade(名词后缀)","mn":"用尖木桩围成的栅栏或防御工事。","rk":"pal","cog":["pole"]}
+{"w":"pagoda","sum":"pag(波斯语神殿) + -oda(名词)","mn":"源自亚洲的多层宗教建筑，即宝塔。","rk":"pagoda"}
+{"w":"keypad","sum":"key(按键) + pad(小垫板)","mn":"用于输入的小型按键区。","rk":"key","cog":["keyboard","key"]}
+{"w":"hijacking","sum":"hijack(劫持) + -ing(名词后缀)","mn":"强行劫持飞机或车辆的行为。","rk":"hijack","cog":["hijack"]}
+{"w":"hermaphrodite","sum":"Hermes(赫尔墨斯) + Aphrodite(阿佛洛狄忒)","mn":"兼具男女两神特征的人，即雌雄同体者。","rk":"herma"}
+{"w":"alchemical","sum":"al-(阿拉伯冠词) + chem(化学/炼金) + -ical(形容词后缀)","mn":"关于古代炼金术的。","rk":"chem","cog":["alchemy","chemistry"]}
+{"w":"receptivity","sum":"re-(回) + cept(拿/收) + -ivity(名词后缀)","mn":"能够接纳外界事物的能力，即接受性。","rk":"cept","cog":["receive","receptive","accept"]}
+{"w":"masthead","sum":"mast(桅杆) + head(头部)","mn":"帆船桅杆顶端，引申为报刊头版刊名。","rk":"mast","cog":["mast"]}
+{"w":"sinfulness","sum":"sin(罪恶) + -ful(充满) + -ness(名词后缀)","mn":"充满罪孽、作恶多端的状态。","rk":"sin","cog":["sin","sinful"]}
+{"w":"schoolhouse","sum":"school(学校) + house(房屋)","mn":"用作学校的房舍，即校舍。","rk":"school","cog":["school","house"]}
+{"w":"ratty","sum":"rat(老鼠) + -y(形容词后缀)","mn":"像老鼠的，破烂不堪且惹人厌的。","rk":"rat","cog":["rat"]}
+{"w":"juggling","sum":"juggl(戏法/玩杂耍) + -ing(名词后缀)","mn":"玩杂耍或玩弄欺骗手腕。","rk":"juggl","cog":["juggle","juggler"]}
+{"w":"bubonic","sum":"bubon(腹股沟腺肿) + -ic(形容词后缀)","mn":"引发淋巴腺肿的（如鼠疫）。","rk":"bubo"}
+{"w":"propane","sum":"propionic(丙酸的) + -ane(烷烃后缀)","mn":"含有三个碳原子的烷烃，即丙烷。","rk":"prop"}
+{"w":"neapolitan","sum":"Napoli(那不勒斯) + -an(人/的)","mn":"意大利那不勒斯的人或物。","rk":"napoli"}
+{"w":"infallibility","sum":"in-(不) + falli(犯错) + -bility(能...性)","mn":"绝不犯错、绝对可靠的性质。","rk":"fall","cog":["fallible","fault","false"]}
+{"w":"boozy","sum":"booze(酗酒) + -y(形容词后缀)","mn":"嗜酒的、喝得酩酊大醉的。","rk":"booze","cog":["booze"]}
+{"w":"smuggled","sum":"smuggl(走私) + -ed(过去分词)","mn":"被秘密偷运入境的。","rk":"smuggle","cog":["smuggle","smuggler"]}
+{"w":"levitate","sum":"lev(轻/举) + -itate(动词后缀)","mn":"使物体变轻并悬浮在空中。","rk":"lev","cog":["lever","elevate","relevant"]}
+{"w":"constricting","sum":"con-(共同) + strict(拉紧) + -ing(形容词后缀)","mn":"把四周收紧、压缩的。","rk":"strict","cog":["strict","restrict","stringent"]}
+{"w":"zealously","sum":"zeal(热情) + -ous(的) + -ly(副词后缀)","mn":"热心地、充满激情地。","rk":"zeal","cog":["zeal","zealot"]}
+{"w":"vocally","sum":"voc(声音/口头) + -al(形容词) + -ly(副词后缀)","mn":"用声音地、直言不讳地。","rk":"voc","cog":["vocal","voice","advocate"]}
+{"w":"undertow","sum":"under-(下方) + tow(拖拽)","mn":"在海面下向相反方向拉扯的回头浪。","rk":"tow","cog":["tow"]}
+{"w":"unburden","sum":"un-(去除) + burden(负担)","mn":"卸下身上的重担，引申为倾诉心事、消除负担。","rk":"burden","cog":["burden"]}
+{"w":"rusting","sum":"rust(锈) + -ing(名词后缀)","mn":"金属表面生锈、氧化的过程。","rk":"rust","cog":["rust","rusty"]}
+{"w":"revelatory","sum":"revel(揭露) + -atory(形容词后缀)","mn":"具有揭示性、启示性的。","rk":"vel","cog":["reveal","revelation"]}
+{"w":"renovated","sum":"re-(重新) + nov(新) + -ated(动词后缀)","mn":"把旧物重新翻新、修复。","rk":"nov","cog":["novel","innovation"]}
+{"w":"outrank","sum":"out-(超越) + rank(级别)","mn":"在级别或地位上超过他人。","rk":"rank","cog":["rank"]}
+{"w":"omniscience","sum":"omni-(全/总) + sci(知道) + -ence(名词后缀)","mn":"无所不知、全知全能。","rk":"sci","cog":["omnipotent","science","conscious"]}
+{"w":"martyred","sum":"martyr(烈士/受难者) + -ed(形容词后缀)","mn":"像烈士般受难的，引申为假装可怜、博取同情的。","rk":"martyr","cog":["martyr","martyrdom"]}
+{"w":"languorous","sum":"languor(疲倦) + -ous(多...的)","mn":"疲惫无力的、慵懒倦怠的。","rk":"langu","cog":["languid","languish"]}
+{"w":"intemperate","sum":"in-(不) + temper(节制/调和) + -ate(形容词后缀)","mn":"缺乏节制的、过度的、酗酒的。","rk":"temper","cog":["temper","temperate"]}
+{"w":"horsehair","sum":"horse(马) + hair(毛)","mn":"马的鬃毛或尾毛。","rk":"hair","cog":["horse","hair"]}
+{"w":"helpfulness","sum":"help(帮助) + -ful(充满) + -ness(名词后缀)","mn":"乐于助人、对人有益的性质。","rk":"help","cog":["help","helpful"]}
+{"w":"graceless","sum":"grace(优雅/礼貌) + -less(无)","mn":"缺乏优雅或礼貌的，粗野的。","rk":"grace","cog":["grace","gracious"]}
+{"w":"gargle","sum":"garg(喉咙拟声) + -le(动词后缀)","mn":"用液体在喉咙里漱口（模仿声音）。","rk":"garg","cog":["gargoyle"]}
+{"w":"empathize","sum":"em-(进入) + path(感情) + -ize(动词后缀)","mn":"设身处地产生共鸣、同情。","rk":"path","cog":["empathy","sympathy"]}
+{"w":"crusted","sum":"crust(硬壳) + -ed(形容词后缀)","mn":"表面长有硬壳或结痂的。","rk":"crust","cog":["crust","crunch"]}
+{"w":"concretely","sum":"con-(共同) + cret(生长/结合) + -ly(副词后缀)","mn":"结合成实体的，即具体地。","rk":"cre","cog":["concrete","create","decrease"]}
+{"w":"cognoscenti","sum":"co-(共同) + gnosc(知道) + -enti(名词复数)","mn":"共同知晓某领域的人，即行家、内行。","rk":"gno","cog":["recognize","incognito"]}
+{"w":"boned","sum":"bone(骨头) + -ed(去...的)","mn":"剔除了骨头的。","rk":"bone","cog":["bone","bony"]}
+{"w":"bittersweet","sum":"bitter(苦) + sweet(甜)","mn":"又苦又甜的，苦乐参半的。","rk":"sweet","cog":["bitter","sweet"]}
+{"w":"astutely","sum":"astut(机敏的) + -ly(副词后缀)","mn":"精明地、敏锐机智地。","rk":"astut","cog":["astute"]}
+{"w":"worthiness","sum":"worth(价值) + -y(形容词) + -ness(名词后缀)","mn":"值得、有价值的性质。","rk":"worth","cog":["worth","worthy"]}
+{"w":"showmanship","sum":"","mn":"","skip":true}
+{"w":"huddled","sum":"","mn":"","skip":true}
+{"w":"frizzy","sum":"","mn":"","skip":true}
+{"w":"tying","sum":"","mn":"","skip":true}
+{"w":"stalled","sum":"","mn":"","skip":true}
+{"w":"crone","sum":"","mn":"","skip":true}
+{"w":"umber","sum":"","mn":"","skip":true}
+{"w":"sexton","sum":"","mn":"","skip":true}
+{"w":"avian","sum":"","mn":"","skip":true}
+{"w":"sheik","sum":"","mn":"","skip":true}
+{"w":"tartar","sum":"","mn":"","skip":true}

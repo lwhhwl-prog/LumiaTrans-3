@@ -161,7 +161,7 @@ export function createTranslationRouter(): express.Router {
           config.thinkingConfig = {
             thinkingLevel: wantsMediumThinking ? ThinkingLevel.MEDIUM : ThinkingLevel.LOW,
           };
-        } else if (actualModel === 'gemini-3.1-flash-lite') {
+        } else if (actualModel === 'gemini-3.1-flash-lite' || actualModel === 'gemini-3.5-flash-lite') {
           config.thinkingConfig = { thinkingLevel: ThinkingLevel.MINIMAL };
         }
 
@@ -520,7 +520,7 @@ export function createTranslationRouter(): express.Router {
               config.thinkingConfig = {
                 thinkingLevel: wantsMediumThinking ? ThinkingLevel.MEDIUM : ThinkingLevel.LOW,
               };
-            } else if (targetModel === 'gemini-3.1-flash-lite') {
+            } else if (targetModel === 'gemini-3.1-flash-lite' || targetModel === 'gemini-3.5-flash-lite') {
               config.thinkingConfig = { thinkingLevel: ThinkingLevel.MINIMAL };
             }
             return ai.models.generateContent({
@@ -599,7 +599,9 @@ export function createTranslationRouter(): express.Router {
             throw Object.assign(new Error(`DeepSeek 接口返回状态 ${upstream.status}`), { statusCode: upstream.status });
           }
           const data = (await upstream.json()) as { choices?: Array<{ message?: { content?: string } }> };
-          const translatedText = data?.choices?.[0]?.message?.content?.trim() ?? '';
+          const rawOut = data?.choices?.[0]?.message?.content?.trim() ?? '';
+          const stripper = new ThinkBlockStripper();
+          const translatedText = (stripper.push(rawOut) + stripper.flush()).trim();
           const payload: CachedTranslationPayload = {
             translatedText,
             sourceLang,
@@ -633,7 +635,9 @@ export function createTranslationRouter(): express.Router {
             throw Object.assign(new Error(`Qwen 接口返回状态 ${upstream.status}`), { statusCode: upstream.status });
           }
           const data = (await upstream.json()) as { choices?: Array<{ message?: { content?: string } }> };
-          const translatedText = data?.choices?.[0]?.message?.content?.trim() ?? '';
+          const rawOut = data?.choices?.[0]?.message?.content?.trim() ?? '';
+          const stripper = new ThinkBlockStripper();
+          const translatedText = (stripper.push(rawOut) + stripper.flush()).trim();
           const payload: CachedTranslationPayload = {
             translatedText,
             sourceLang,
@@ -815,6 +819,12 @@ export function createTranslationRouter(): express.Router {
     if (provider === 'custom-openai' && !process.env.CUSTOM_OPENAI_API_KEY?.trim()) {
       return res.status(424).json({ missingEnv: 'CUSTOM_OPENAI_API_KEY', error: '当前网页预览未配置 CUSTOM_OPENAI_API_KEY。' });
     }
+    if (provider === 'youdao' && (!process.env.YOUDAO_APP_KEY?.trim() || !process.env.YOUDAO_APP_SECRET?.trim())) {
+      return res.status(424).json({
+        missingEnv: 'YOUDAO_APP_KEY / YOUDAO_APP_SECRET',
+        error: '当前网页预览未配置有道智云密钥（YOUDAO_APP_KEY / YOUDAO_APP_SECRET）。',
+      });
+    }
 
     const endpointCheck =
       provider === 'gemini' || provider === 'bing' || provider === 'google'
@@ -932,15 +942,20 @@ export function createTranslationRouter(): express.Router {
                   }),
                   stream: true,
                 }
-              : {
-                  model: sanitizedModel,
-                  temperature: Math.min(2, Math.max(0, Number(req.body?.customOpenAiTemperature ?? 0.2))),
-                  stream: true,
-                  messages: [
-                    { role: 'system', content: systemInstruction },
-                    { role: 'user', content: text },
-                  ],
-                };
+              : (() => {
+                  const rawTemp = Number(req.body?.customOpenAiTemperature ?? 0.2);
+                  const safeTemp = Number.isFinite(rawTemp) ? Math.min(2, Math.max(0, rawTemp)) : 0.2;
+                  return {
+                    model: sanitizedModel,
+                    temperature: safeTemp,
+                    stream: true,
+                    ...(thinkingTag === 'enabled' ? { enable_thinking: true } : {}),
+                    messages: [
+                      { role: 'system', content: systemInstruction },
+                      { role: 'user', content: text },
+                    ],
+                  };
+                })();
 
         const upstream = await fetchWithTimeout(endpointCheck!.url, {
           method: 'POST',
@@ -974,13 +989,17 @@ export function createTranslationRouter(): express.Router {
       // Non-streaming fallback for bing/google/youdao with circuit-breaker health awareness
       if (provider === 'bing') {
         const translatedText = await callBingTranslate(text, resolvedTarget);
-        sendEvent('delta', { delta: translatedText });
-        sendEvent('done', {
+        const payload: CachedTranslationPayload = {
           translatedText,
           sourceLang,
           targetLang: resolvedTarget,
           provider: 'bing',
           model: 'bing-web-free',
+        };
+        if (translatedText) translateCache.set(translateCacheKey, payload);
+        sendEvent('delta', { delta: translatedText });
+        sendEvent('done', {
+          ...payload,
           elapsedMs: Date.now() - startedAt,
           cached: false,
         });
@@ -988,8 +1007,7 @@ export function createTranslationRouter(): express.Router {
       }
       if (provider === 'google') {
         const outcome = await translateWithGoogleOrFallback(text, resolvedTarget);
-        sendEvent('delta', { delta: outcome.translatedText });
-        sendEvent('done', {
+        const payload: CachedTranslationPayload = {
           translatedText: outcome.translatedText,
           sourceLang,
           targetLang: resolvedTarget,
@@ -997,6 +1015,13 @@ export function createTranslationRouter(): express.Router {
           model: outcome.model,
           fallbackFrom: outcome.fallbackFrom,
           fallbackNotice: outcome.fallbackNotice,
+        };
+        if (!outcome.fallbackFrom && outcome.translatedText) {
+          translateCache.set(translateCacheKey, payload);
+        }
+        sendEvent('delta', { delta: outcome.translatedText });
+        sendEvent('done', {
+          ...payload,
           elapsedMs: Date.now() - startedAt,
           cached: false,
         });
@@ -1011,13 +1036,17 @@ export function createTranslationRouter(): express.Router {
         appKey: process.env.YOUDAO_APP_KEY?.trim() || '',
         appSecret: process.env.YOUDAO_APP_SECRET?.trim() || '',
       });
-      sendEvent('delta', { delta: ydText });
-      sendEvent('done', {
+      const ydPayload: CachedTranslationPayload = {
         translatedText: ydText,
         sourceLang,
         targetLang: resolvedTarget,
         provider: 'youdao',
         model: sanitizedModel,
+      };
+      if (ydText) translateCache.set(translateCacheKey, ydPayload);
+      sendEvent('delta', { delta: ydText });
+      sendEvent('done', {
+        ...ydPayload,
         elapsedMs: Date.now() - startedAt,
         cached: false,
       });

@@ -112,12 +112,30 @@ export interface WordDictBookMembership {
   lookupCount: number;
 }
 
+export interface WordCollocation {
+  phrase: string;
+  zh: string;
+}
+
+export interface WordExamSense {
+  pos: string;
+  meaning: string;
+  en: string;
+  zh: string;
+}
+
+export interface WordConfusable {
+  word: string;
+  diff: string;
+}
+
 export interface WordDictBadgeInfo {
   canonicalWord: string;
   matchedViaLemma?: boolean;
   inflectedFrom?: string;
   pos?: string;
   tag?: string;
+  cefr?: string;
   bnc?: number;
   frq?: number;
   collins?: number;
@@ -125,6 +143,10 @@ export interface WordDictBadgeInfo {
   exchange?: string;
   definition?: string;
   translation?: string;
+  collocations?: WordCollocation[];
+  examSenses?: WordExamSense[];
+  confusables?: WordConfusable[];
+  usageNote?: string;
   inBooks: WordDictBookMembership[];
   fromLocalSqlite: boolean;
   demotedFromMastered?: boolean;
@@ -137,6 +159,11 @@ export interface WordInsightsResult {
   quickTranslation?: string;
   exampleSentence?: string;
   exampleSentenceZh?: string;
+  cefr?: string;
+  collocations?: WordCollocation[];
+  examSenses?: WordExamSense[];
+  confusables?: WordConfusable[];
+  usageNote?: string;
   etymology: WordEtymology | null;
   etymologyEligible: boolean;
   cached?: boolean;

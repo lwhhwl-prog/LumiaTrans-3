@@ -163,12 +163,15 @@ describe('Backend Express API integration routes', () => {
     }
   });
 
-  it('POST /api/doc/fetch-url blocks loopback, private, metadata IPs, and non-HTTP schemes', async () => {
+  it('POST /api/doc/fetch-url blocks loopback, private, IPv6-mapped, metadata IPs, and non-HTTP schemes', async () => {
     const blockedUrls = [
       'http://127.0.0.1:3000/api/capabilities',
       'http://localhost:8080/admin',
       'http://169.254.169.254/latest/meta-data/',
       'http://10.0.0.1/internal',
+      'http://[::1]:3000/api/capabilities',
+      'http://[::ffff:7f00:1]/',
+      'http://[fe80::1]/',
       'file:///etc/passwd',
     ];
     for (const url of blockedUrls) {
@@ -180,6 +183,30 @@ describe('Backend Express API integration routes', () => {
       expect(res.status).toBe(400);
       const data = (await res.json()) as { error: string };
       expect(data.error).toBeTruthy();
+    }
+  });
+
+  it('POST /api/translate-stream returns 424 JSON before opening SSE when Youdao credentials are missing', async () => {
+    const prevKey = process.env.YOUDAO_APP_KEY;
+    const prevSecret = process.env.YOUDAO_APP_SECRET;
+    delete process.env.YOUDAO_APP_KEY;
+    delete process.env.YOUDAO_APP_SECRET;
+    try {
+      const res = await fetch(`${baseUrl}/api/translate-stream`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          text: 'hello',
+          provider: 'youdao',
+          targetLang: 'zh-CN',
+        }),
+      });
+      expect(res.status).toBe(424);
+      const data = (await res.json()) as { missingEnv?: string; error?: string };
+      expect(data.missingEnv).toBe('YOUDAO_APP_KEY / YOUDAO_APP_SECRET');
+    } finally {
+      if (prevKey !== undefined) process.env.YOUDAO_APP_KEY = prevKey;
+      if (prevSecret !== undefined) process.env.YOUDAO_APP_SECRET = prevSecret;
     }
   });
 

@@ -3,7 +3,7 @@ name: ux-and-security-audit
 description: Systematic user-perspective UX/interaction-logic audit checklist and backend SSRF/resilience security hardening guide distilled from real-world user testing of multi-workbench web apps and Chrome extensions.
 ---
 
-# 真实用户习惯审计、键盘焦点治理与安全加固 Skill（v3.1.9）
+# 真实用户习惯审计、键盘焦点治理与安全加固 Skill（v3.2.1）
 
 ## 适用场景
 - 产品核心功能完成后、准备上线或刚经过用户实测反馈「不好用 / 不符合直觉 / 容易误触」时的系统性体验排雷。

@@ -186,11 +186,17 @@ export const DictionaryEntryCard = React.memo(function DictionaryEntryCard({
   const exchanges = parseEcdictExchange(data.exchange);
   const examTags = parseEcdictTags(data.tag);
   const hasFreqData =
-    examTags.length > 0 || data.bnc > 0 || data.frq > 0 || data.collins > 0 || data.oxford === 1;
+    Boolean(data.cefr) || examTags.length > 0 || data.bnc > 0 || data.frq > 0 || data.collins > 0 || data.oxford === 1;
   const hasEtymology = Boolean(
     data.etymologySummary || data.etymologyMnemonic || (data.cognates && data.cognates.length > 0),
   );
   const examples = data.examples || [];
+  const collocations = data.collocations || [];
+  const examSenses = data.examSenses || [];
+  const confusables = data.confusables || [];
+  const usageNote = data.usageNote || '';
+  const hasEnrichedUsage =
+    examSenses.length > 0 || collocations.length > 0 || confusables.length > 0 || Boolean(usageNote);
   const inBookIds = data.inBookIds || [];
   const otherBooks = books.filter((b) => inBookIds.includes(b.id) && b.id !== activeBookId);
 
@@ -474,13 +480,23 @@ export const DictionaryEntryCard = React.memo(function DictionaryEntryCard({
                 <span>{entry.chapter}</span>
               </>
             )}
+          </>
+        )}
+        {data.cefr && (
+          <>
+            {entry && <span aria-hidden="true">·</span>}
+            <span className="font-mono font-semibold text-[#1E4D3B]">CEFR {data.cefr}</span>
+          </>
+        )}
+        {entry && (
+          <>
             <span aria-hidden="true">·</span>
             <span className="tabular-nums">查过 {entry.lookupCount} 次</span>
           </>
         )}
         {otherBooks.length > 0 && (
           <>
-            {entry && <span aria-hidden="true">·</span>}
+            {(entry || data.cefr) && <span aria-hidden="true">·</span>}
             <span>
               同步收录于 {otherBooks.slice(0, 3).map((b) => b.name).join(' / ')}
               {otherBooks.length > 3 ? ` 等 ${otherBooks.length} 本` : ''}
@@ -564,6 +580,7 @@ export const DictionaryEntryCard = React.memo(function DictionaryEntryCard({
             title="考纲与词频"
             summaryHint={
               [
+                data.cefr ? `CEFR ${data.cefr}` : '',
                 examTags.slice(0, 3).map((t) => t.label).join(' / '),
                 data.bnc > 0 ? `BNC #${data.bnc.toLocaleString()}` : '',
               ]
@@ -574,17 +591,26 @@ export const DictionaryEntryCard = React.memo(function DictionaryEntryCard({
             onToggle={() => onToggleSection('frequency')}
           >
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-[#48524C]">
-              {examTags.length > 0 && (
+              {data.cefr && (
                 <span>
-                  <span className="text-[#7B847E] mr-1.5">考纲</span>
-                  <span className="font-medium text-[#1F2421]">
-                    {examTags.map((t) => t.label).join(' / ')}
-                  </span>
+                  <span className="text-[#7B847E] mr-1.5">CEFR</span>
+                  <span className="font-mono font-semibold text-[#1E4D3B]">{data.cefr}</span>
                 </span>
+              )}
+              {examTags.length > 0 && (
+                <>
+                  {data.cefr && <span className="text-[#C7C1B5]" aria-hidden="true">·</span>}
+                  <span>
+                    <span className="text-[#7B847E] mr-1.5">考纲</span>
+                    <span className="font-medium text-[#1F2421]">
+                      {examTags.map((t) => t.label).join(' / ')}
+                    </span>
+                  </span>
+                </>
               )}
               {data.bnc > 0 && (
                 <>
-                  {examTags.length > 0 && <span className="text-[#C7C1B5]" aria-hidden="true">·</span>}
+                  {(data.cefr || examTags.length > 0) && <span className="text-[#C7C1B5]" aria-hidden="true">·</span>}
                   <span className="tabular-nums">
                     <span className="text-[#7B847E] mr-1">BNC 词频</span>
                     #{data.bnc.toLocaleString()}
@@ -620,6 +646,99 @@ export const DictionaryEntryCard = React.memo(function DictionaryEntryCard({
               )}
             </div>
           </CollapsibleDictSection>
+        )}
+
+        {/* v4 Enriched Usage Block: Exam Secondary Senses, Collocations, Confusables, Usage Note */}
+        {hasEnrichedUsage && (
+          <div className="pt-2.5 pb-1 space-y-2.5 text-[13px] leading-relaxed">
+            {examSenses.length > 0 && (
+              <div className="rounded-xl bg-[#FBF6EC] border border-[#C2781E]/22 px-3.5 py-2.5 space-y-1.5">
+                <div className="text-[11.5px] font-semibold text-[#9A5B10]">熟词僻义</div>
+                {examSenses.slice(0, 2).map((es, idx) => {
+                  const esKey = `vocab-es-${wordKey}-${idx}`;
+                  return (
+                    <div key={`es-${idx}`} className="space-y-0.5">
+                      <div className="flex items-baseline gap-2 text-[#1F2421] font-medium">
+                        {es.pos && (
+                          <span className="font-mono text-[11.5px] font-semibold text-[#9A5B10] shrink-0">
+                            {es.pos}
+                          </span>
+                        )}
+                        <span>{es.meaning}</span>
+                      </div>
+                      {es.en && (
+                        <div className="flex items-start gap-2 text-[12.5px] text-[#3E4742]">
+                          <p className="flex-1 min-w-0">{renderHighlightedSentence(es.en, word)}</p>
+                          <button
+                            type="button"
+                            onClick={() => onSpeakText(es.en, 'en-US', esKey)}
+                            className={`shrink-0 mt-0.5 p-1 rounded-lg transition-colors cursor-pointer ${
+                              speakingKey === esKey
+                                ? 'text-[#1E4D3B] bg-[#EAF3EE]'
+                                : 'text-[#9A5B10]/70 hover:text-[#9A5B10]'
+                            }`}
+                            title="朗读熟词僻义例句"
+                            aria-label="朗读熟词僻义例句"
+                          >
+                            <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
+                          </button>
+                        </div>
+                      )}
+                      {es.zh && <p className="text-[12px] text-[#6B5B45]">{es.zh}</p>}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+            {collocations.length > 0 && (
+              <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1.5 pl-1">
+                <span className="text-[11.5px] font-semibold text-[#535C56] shrink-0">高频搭配</span>
+                {collocations.slice(0, 4).map((col, idx) => (
+                  <button
+                    key={`col-${idx}`}
+                    type="button"
+                    onClick={() => onSpeakText(col.phrase, 'en-US', `vocab-col-${wordKey}-${idx}`)}
+                    title={`朗读高频搭配：${col.phrase}`}
+                    className="inline-flex items-baseline gap-1.5 text-left group cursor-pointer"
+                  >
+                    <span className="font-medium text-[#1F2421] group-hover:text-[#1E4D3B] underline decoration-[#1E342A]/20 group-hover:decoration-[#1E4D3B]/50 underline-offset-2 transition-colors">
+                      {col.phrase}
+                    </span>
+                    {col.zh && <span className="text-[12px] text-[#7B847E]">{col.zh}</span>}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {confusables.length > 0 && (
+              <div className="space-y-1 pl-1">
+                <span className="text-[11.5px] font-semibold text-[#535C56] block">易混辨析</span>
+                <div className="space-y-1">
+                  {confusables.slice(0, 3).map((cf, idx) => (
+                    <div key={`cf-${idx}`} className="flex items-baseline gap-2 text-[12.5px]">
+                      <button
+                        type="button"
+                        onClick={() => onJumpLookupWord?.(cf.word)}
+                        title={`在词典中查询 ${cf.word}`}
+                        className="font-semibold text-[#1E4D3B] underline decoration-[#1E4D3B]/35 underline-offset-2 hover:text-[#163B2D] shrink-0 cursor-pointer"
+                      >
+                        {cf.word}
+                      </button>
+                      <span className="text-[#48524C]">{cf.diff}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {usageNote && (
+              <p className="pl-1 text-[12.5px] text-[#535C56] leading-relaxed">
+                <span className="text-[11.5px] font-semibold text-[#7B847E] mr-2">用法提示</span>
+                {usageNote}
+              </p>
+            )}
+          </div>
         )}
 
         {/* 5. Etymology & Cognates */}

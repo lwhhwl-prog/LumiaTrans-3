@@ -430,6 +430,7 @@ export function buildDictBadgeInfo(rawWord: string, fromLocalSqliteOverride?: bo
     inflectedFrom: resolved.inflectedFrom,
     pos: rec?.pos || '',
     tag: rec?.tag || '',
+    cefr: rec?.cefr || '',
     bnc: rec?.bnc || 0,
     frq: rec?.frq || 0,
     collins: rec?.collins || 0,
@@ -437,6 +438,10 @@ export function buildDictBadgeInfo(rawWord: string, fromLocalSqliteOverride?: bo
     exchange: rec?.exchange || '',
     definition: rec?.definition || '',
     translation: rec?.translation || '',
+    collocations: rec?.collocations || [],
+    examSenses: rec?.examSenses || [],
+    confusables: rec?.confusables || [],
+    usageNote: rec?.usageNote || '',
     inBooks,
     fromLocalSqlite: fromLocalSqliteOverride ?? Boolean(rec),
   };

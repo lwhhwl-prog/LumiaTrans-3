@@ -3,7 +3,7 @@ name: unified-free-tts
 description: Design a zero-key, consistent-voice 7-language multilingual TTS pipeline (zh/en-US/en-GB/ja/ko/fr/de/es) across Web and Chrome MV3 extensions using Microsoft Edge Neural TTS, proper multilingual SpeechSynthesis fallback, LRU/IndexedDB audio caching, and playback rate control.
 ---
 
-# 7 语种统一音色免费神经语音（TTS）Skill（v3.1.9）
+# 7 语种统一音色免费神经语音（TTS）Skill（v3.2.1）
 
 ## 适用场景
 - 语言学习、划词翻译、双语阅读器、听写/磨耳朵等需要「免注册免 Key、支持中/英/美/日/韩/法/德/西 7 语种自然发音、跨端一致」的应用。

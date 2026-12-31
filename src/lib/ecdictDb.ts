@@ -13,6 +13,9 @@ import { scheduleFsrsGrade } from '../shared/fsrs/index';
 import {
   expandWordbookWords,
   normalizeCompactCognates,
+  normalizeCompactCollocations,
+  normalizeCompactConfusables,
+  normalizeCompactExamSenses,
   normalizeCompactExamples,
   type WordbookSourceEntry,
 } from '../shared/db/luminaDb';
@@ -20,6 +23,8 @@ import {
 const DAY_MS = 24 * 60 * 60 * 1000;
 const ALLOWED_CATEGORIES = new Set<WordbookCategory>(['custom', 'k12', 'university', 'abroad', 'career']);
 const ALLOWED_STATUSES = new Set(['new', 'learning', 'mastered']);
+
+export type CefrLevel = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2' | '';
 
 export interface DictExample {
   en: string;
@@ -29,6 +34,23 @@ export interface DictExample {
 export interface DictCognate {
   word: string;
   gloss: string;
+}
+
+export interface DictCollocation {
+  phrase: string;
+  zh: string;
+}
+
+export interface DictExamSense {
+  pos: string;
+  meaning: string;
+  en: string;
+  zh: string;
+}
+
+export interface DictConfusable {
+  word: string;
+  diff: string;
 }
 
 export interface DictionaryWord {
@@ -43,6 +65,7 @@ export interface DictionaryWord {
   collins: number;
   oxford: 0 | 1;
   tag: string;
+  cefr: string;
   bnc: number;
   frq: number;
   exchange: string;
@@ -50,6 +73,10 @@ export interface DictionaryWord {
   etymologyMnemonic: string;
   cognates: DictCognate[];
   examples: DictExample[];
+  collocations: DictCollocation[];
+  examSenses: DictExamSense[];
+  confusables: DictConfusable[];
+  usageNote: string;
   source: string;
   updatedAt: number;
   inBookIds?: string[];
@@ -103,6 +130,7 @@ export interface BookWordEntry {
   collins: number;
   oxford: 0 | 1;
   tag: string;
+  cefr: string;
   bnc: number;
   frq: number;
   exchange: string;
@@ -110,6 +138,10 @@ export interface BookWordEntry {
   etymologyMnemonic: string;
   cognates: DictCognate[];
   examples: DictExample[];
+  collocations: DictCollocation[];
+  examSenses: DictExamSense[];
+  confusables: DictConfusable[];
+  usageNote: string;
   dictSource: string;
   inBookIds: string[];
 }
@@ -480,6 +512,23 @@ export class LocalEcdictSqlite {
         updated_at INTEGER NOT NULL
       );
     `);
+
+    // Schema v4 additive column migrations (idempotent for existing SQLite files)
+    const cols = this.db.prepare(`PRAGMA table_info(words)`).all() as Array<{ name: string }>;
+    const colSet = new Set(cols.map((c) => c.name));
+    const v4Columns: Array<[string, string]> = [
+      ['cefr', "TEXT DEFAULT ''"],
+      ['collocations_json', "TEXT DEFAULT '[]'"],
+      ['exam_senses_json', "TEXT DEFAULT '[]'"],
+      ['confusables_json', "TEXT DEFAULT '[]'"],
+      ['usage_note', "TEXT DEFAULT ''"],
+    ];
+    for (const [colName, colDef] of v4Columns) {
+      if (!colSet.has(colName)) {
+        this.db.exec(`ALTER TABLE words ADD COLUMN ${colName} ${colDef}`);
+      }
+    }
+    this.db.exec(`CREATE INDEX IF NOT EXISTS idx_words_cefr ON words(cefr)`);
   }
 
   private seedDefaults(): void {
@@ -640,6 +689,15 @@ export class LocalEcdictSqlite {
       'preset-ielts': '留学 · 雅思',
       'preset-gre': '留学 · GRE',
       'preset-toeic': '职场 · 托业',
+      'preset-oxford5000': '权威分级 · 牛津',
+      'preset-awl': '学术 · AWL',
+      'preset-ai-tech': '科技 · AI/开发',
+      'preset-journalism': '外刊 · 精读',
+      'preset-phrasal-exam': '专项 · 短语僻义',
+      'preset-gre-3000': '留学 · GRE 3000',
+      'preset-spoken-idioms': '专项 · 口语习语',
+      'preset-finance-law': '专业 · 金融商法',
+      'preset-biomed-sci': '专业 · 生物医学',
     };
     const sortOrderMap: Record<string, number> = {
       'preset-primary': 10,
@@ -653,25 +711,36 @@ export class LocalEcdictSqlite {
       'preset-ielts': 75,
       'preset-gre': 80,
       'preset-toeic': 90,
+      'preset-oxford5000': 35,
+      'preset-awl': 65,
+      'preset-ai-tech': 92,
+      'preset-journalism': 94,
+      'preset-phrasal-exam': 96,
+      'preset-gre-3000': 82,
+      'preset-spoken-idioms': 98,
+      'preset-finance-law': 100,
+      'preset-biomed-sci': 102,
     };
 
     const now = Date.now();
     const upsertWord = this.db.prepare(`
       INSERT INTO words (
         word, sw, phonetic, phonetic_uk, phonetic_us, definition, translation, pos,
-        collins, oxford, tag, bnc, frq, exchange, etymology_summary, etymology_mnemonic,
-        cognates_json, examples_json, source, updated_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ecdict-core-bundle', ?)
+        collins, oxford, tag, cefr, bnc, frq, exchange, etymology_summary, etymology_mnemonic,
+        cognates_json, examples_json, collocations_json, exam_senses_json, confusables_json,
+        usage_note, source, updated_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ecdict-core-bundle', ?)
       ON CONFLICT(word) DO UPDATE SET
         phonetic = CASE WHEN excluded.phonetic != '' THEN excluded.phonetic ELSE words.phonetic END,
-        phonetic_us = CASE WHEN words.phonetic_us != '' THEN words.phonetic_us ELSE excluded.phonetic_us END,
-        phonetic_uk = CASE WHEN words.phonetic_uk != '' THEN words.phonetic_uk ELSE excluded.phonetic_uk END,
+        phonetic_us = CASE WHEN excluded.phonetic_us != '' THEN excluded.phonetic_us ELSE words.phonetic_us END,
+        phonetic_uk = CASE WHEN excluded.phonetic_uk != '' THEN excluded.phonetic_uk ELSE words.phonetic_uk END,
         definition = CASE WHEN excluded.definition != '' THEN excluded.definition ELSE words.definition END,
         translation = CASE WHEN excluded.translation != '' THEN excluded.translation ELSE words.translation END,
         pos = CASE WHEN excluded.pos != '' THEN excluded.pos ELSE words.pos END,
         collins = CASE WHEN excluded.collins > 0 THEN excluded.collins ELSE words.collins END,
         oxford = CASE WHEN excluded.oxford = 1 THEN 1 ELSE words.oxford END,
         tag = CASE WHEN excluded.tag != '' THEN excluded.tag ELSE words.tag END,
+        cefr = CASE WHEN excluded.cefr != '' THEN excluded.cefr ELSE words.cefr END,
         bnc = CASE WHEN excluded.bnc > 0 THEN excluded.bnc ELSE words.bnc END,
         frq = CASE WHEN excluded.frq > 0 THEN excluded.frq ELSE words.frq END,
         exchange = CASE WHEN excluded.exchange != '' THEN excluded.exchange ELSE words.exchange END,
@@ -679,6 +748,10 @@ export class LocalEcdictSqlite {
         etymology_mnemonic = CASE WHEN excluded.etymology_mnemonic != '' THEN excluded.etymology_mnemonic ELSE words.etymology_mnemonic END,
         cognates_json = CASE WHEN excluded.cognates_json != '[]' THEN excluded.cognates_json ELSE words.cognates_json END,
         examples_json = CASE WHEN excluded.examples_json != '[]' THEN excluded.examples_json ELSE words.examples_json END,
+        collocations_json = CASE WHEN excluded.collocations_json != '[]' THEN excluded.collocations_json ELSE words.collocations_json END,
+        exam_senses_json = CASE WHEN excluded.exam_senses_json != '[]' THEN excluded.exam_senses_json ELSE words.exam_senses_json END,
+        confusables_json = CASE WHEN excluded.confusables_json != '[]' THEN excluded.confusables_json ELSE words.confusables_json END,
+        usage_note = CASE WHEN excluded.usage_note != '' THEN excluded.usage_note ELSE words.usage_note END,
         updated_at = excluded.updated_at
     `);
 
@@ -717,7 +790,6 @@ export class LocalEcdictSqlite {
         updated_at = excluded.updated_at
     `);
 
-    const t0 = Date.now();
     this.db.exec('BEGIN');
     try {
       for (const rawWord of dictKeys) {
@@ -743,19 +815,33 @@ export class LocalEcdictSqlite {
         const examplesJson = Array.isArray(row[13])
           ? JSON.stringify(normalizeCompactExamples(row[13]))
           : '[]';
+        const phUk = typeof row[14] === 'string' && row[14] ? row[14] : ph;
+        const phUs = typeof row[15] === 'string' && row[15] ? row[15] : ph;
+        const cefr = typeof row[16] === 'string' ? row[16] : '';
+        const collocationsJson = Array.isArray(row[17])
+          ? JSON.stringify(normalizeCompactCollocations(row[17]))
+          : '[]';
+        const examSensesJson = Array.isArray(row[18])
+          ? JSON.stringify(normalizeCompactExamSenses(row[18]))
+          : '[]';
+        const confusablesJson = Array.isArray(row[19])
+          ? JSON.stringify(normalizeCompactConfusables(row[19]))
+          : '[]';
+        const usageNote = typeof row[20] === 'string' ? row[20] : '';
 
         upsertWord.run(
           norm,
           stripWordKey(norm),
           ph,
-          ph,
-          ph,
+          phUk,
+          phUs,
           definition,
           translation,
           pos,
           collins,
           oxford,
           tag,
+          cefr,
           bnc,
           frq,
           exchange,
@@ -763,6 +849,10 @@ export class LocalEcdictSqlite {
           etymMnemonic,
           cognatesJson,
           examplesJson,
+          collocationsJson,
+          examSensesJson,
+          confusablesJson,
+          usageNote,
           now,
         );
       }
@@ -798,7 +888,32 @@ export class LocalEcdictSqlite {
             if (!norm) continue;
             // Ensure word exists in words table to satisfy FK even if edge case
             if (!dictObj[norm] && !dictObj[item.word]) {
-              upsertWord.run(norm, stripWordKey(norm), '', '', '', '', '', '', 0, 0, '', 0, 0, '', '', '', '[]', '[]', now);
+              upsertWord.run(
+                norm,
+                stripWordKey(norm),
+                '',
+                '',
+                '',
+                '',
+                '',
+                '',
+                0,
+                0,
+                '',
+                '',
+                0,
+                0,
+                '',
+                '',
+                '',
+                '[]',
+                '[]',
+                '[]',
+                '[]',
+                '[]',
+                '',
+                now,
+              );
             }
             upsertBookWord.run(book.id, norm, i + 1, item.chapter, now, now);
           }
@@ -811,9 +926,6 @@ export class LocalEcdictSqlite {
       } catch {
         // non-fatal checkpoint
       }
-      console.log(
-        `[ecdictDb] Hydrated SQLite from chrome-extension/data/ in ${Date.now() - t0}ms (${dictKeys.length} words, ${booksList.length} preset books).`,
-      );
     } catch (err) {
       try {
         this.db.exec('ROLLBACK');
@@ -837,6 +949,7 @@ export class LocalEcdictSqlite {
       collins: Number(row.collins || 0),
       oxford: Number(row.oxford || 0) === 1 ? 1 : 0,
       tag: String(row.tag || ''),
+      cefr: String(row.cefr || ''),
       bnc: Number(row.bnc || 0),
       frq: Number(row.frq || 0),
       exchange: String(row.exchange || ''),
@@ -844,6 +957,10 @@ export class LocalEcdictSqlite {
       etymologyMnemonic: String(row.etymology_mnemonic || ''),
       cognates: safeParseJson<DictCognate[]>(row.cognates_json, []),
       examples: safeParseJson<DictExample[]>(row.examples_json, []),
+      collocations: safeParseJson<DictCollocation[]>(row.collocations_json, []),
+      examSenses: safeParseJson<DictExamSense[]>(row.exam_senses_json, []),
+      confusables: safeParseJson<DictConfusable[]>(row.confusables_json, []),
+      usageNote: String(row.usage_note || ''),
       source: String(row.source || 'ecdict-seed'),
       updatedAt: Number(row.updated_at || Date.now()),
       ...(inBookIds ? { inBookIds } : {}),
@@ -1042,6 +1159,7 @@ export class LocalEcdictSqlite {
       collins: Number(r.collins || 0),
       oxford: Number(r.oxford || 0) === 1 ? 1 : 0,
       tag: String(r.tag || ''),
+      cefr: String(r.cefr || ''),
       bnc: Number(r.bnc || 0),
       frq: Number(r.frq || 0),
       exchange: String(r.exchange || ''),
@@ -1049,6 +1167,10 @@ export class LocalEcdictSqlite {
       etymologyMnemonic: String(r.etymology_mnemonic || ''),
       cognates: safeParseJson<DictCognate[]>(r.cognates_json, []),
       examples: mergedExamples,
+      collocations: safeParseJson<DictCollocation[]>(r.collocations_json, []),
+      examSenses: safeParseJson<DictExamSense[]>(r.exam_senses_json, []),
+      confusables: safeParseJson<DictConfusable[]>(r.confusables_json, []),
+      usageNote: String(r.usage_note || ''),
       dictSource: String(r.dict_source || 'ecdict-seed'),
       inBookIds,
     };
@@ -1063,6 +1185,32 @@ export class LocalEcdictSqlite {
     };
   }
 
+  private appendCefrAndFeatureFilter(
+    whereParts: string[],
+    params: (string | number)[],
+    cefr?: string,
+    feature?: string,
+  ): void {
+    const cleanCefr = String(cefr || 'all').trim().toUpperCase();
+    if (cleanCefr === 'A1-A2') {
+      whereParts.push(`w.cefr IN ('A1', 'A2')`);
+    } else if (cleanCefr === 'C1-C2') {
+      whereParts.push(`w.cefr IN ('C1', 'C2')`);
+    } else if (['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].includes(cleanCefr)) {
+      whereParts.push(`w.cefr = ?`);
+      params.push(cleanCefr);
+    }
+
+    const cleanFeature = String(feature || 'all').trim();
+    if (cleanFeature === 'examSense') {
+      whereParts.push(`w.exam_senses_json != '[]' AND w.exam_senses_json != ''`);
+    } else if (cleanFeature === 'confusable') {
+      whereParts.push(`w.confusables_json != '[]' AND w.confusables_json != ''`);
+    } else if (cleanFeature === 'collocation') {
+      whereParts.push(`w.collocations_json != '[]' AND w.collocations_json != ''`);
+    }
+  }
+
   /**
    * Server-side filtered, sorted, paginated wordbook query for 10,000+ word books.
    */
@@ -1073,12 +1221,16 @@ export class LocalEcdictSqlite {
       pageSize?: number;
       filter?: 'all' | 'due' | 'new' | 'hot' | 'mastered';
       chapter?: string;
+      cefr?: string;
+      feature?: 'all' | 'examSense' | 'confusable' | 'collocation';
       search?: string;
       sortBy?: 'order' | 'alpha' | 'freq' | 'due' | 'recent';
     },
   ): {
     book: WordbookSummary | null;
     chapters: string[];
+    cefrCounts: Record<string, number>;
+    featureCounts: { examSense: number; confusable: number; collocation: number };
     entries: BookWordEntry[];
     page: number;
     pageSize: number;
@@ -1088,13 +1240,25 @@ export class LocalEcdictSqlite {
     const books = this.listWordbooks();
     const book = books.find((b) => b.id === bookId) || null;
     if (!book) {
-      return { book: null, chapters: [], entries: [], page: 1, pageSize: 40, totalFiltered: 0, totalPages: 1 };
+      return {
+        book: null,
+        chapters: [],
+        cefrCounts: {},
+        featureCounts: { examSense: 0, confusable: 0, collocation: 0 },
+        entries: [],
+        page: 1,
+        pageSize: 40,
+        totalFiltered: 0,
+        totalPages: 1,
+      };
     }
 
     const pageSize = Math.max(1, Math.min(5000, Math.floor(Number(opts?.pageSize) || 40)));
     const requestedPage = Math.max(1, Math.floor(Number(opts?.page) || 1));
     const filter = opts?.filter || 'all';
     const chapter = String(opts?.chapter || 'all').trim();
+    const cefr = String(opts?.cefr || 'all').trim();
+    const feature = opts?.feature || 'all';
     const search = String(opts?.search || '').trim().slice(0, 80);
     const sortBy = opts?.sortBy || 'order';
     const now = Date.now();
@@ -1109,6 +1273,37 @@ export class LocalEcdictSqlite {
       .all(bookId) as Array<{ chapter: string }>;
     const chapters = chapterRows.map((c) => c.chapter);
 
+    const cefrRows = this.db
+      .prepare(
+        `SELECT w.cefr, COUNT(*) AS cnt
+         FROM wordbook_words wbw
+         INNER JOIN words w ON w.word = wbw.word
+         WHERE wbw.book_id = ? AND w.cefr != ''
+         GROUP BY w.cefr`,
+      )
+      .all(bookId) as Array<{ cefr: string; cnt: number }>;
+    const cefrCounts: Record<string, number> = {};
+    for (const cr of cefrRows) {
+      if (cr.cefr) cefrCounts[cr.cefr] = Number(cr.cnt || 0);
+    }
+
+    const featRow = this.db
+      .prepare(
+        `SELECT
+           SUM(CASE WHEN w.exam_senses_json != '[]' AND w.exam_senses_json != '' THEN 1 ELSE 0 END) AS exam_cnt,
+           SUM(CASE WHEN w.confusables_json != '[]' AND w.confusables_json != '' THEN 1 ELSE 0 END) AS conf_cnt,
+           SUM(CASE WHEN w.collocations_json != '[]' AND w.collocations_json != '' THEN 1 ELSE 0 END) AS coll_cnt
+         FROM wordbook_words wbw
+         INNER JOIN words w ON w.word = wbw.word
+         WHERE wbw.book_id = ?`,
+      )
+      .get(bookId) as { exam_cnt?: number; conf_cnt?: number; coll_cnt?: number } | undefined;
+    const featureCounts = {
+      examSense: Number(featRow?.exam_cnt || 0),
+      confusable: Number(featRow?.conf_cnt || 0),
+      collocation: Number(featRow?.coll_cnt || 0),
+    };
+
     const whereParts: string[] = ['wbw.book_id = ?'];
     const params: (string | number)[] = [bookId];
 
@@ -1116,6 +1311,7 @@ export class LocalEcdictSqlite {
       whereParts.push('wbw.chapter = ?');
       params.push(chapter);
     }
+    this.appendCefrAndFeatureFilter(whereParts, params, cefr, feature);
     if (filter === 'due') {
       whereParts.push(`wbw.status != 'mastered' AND wbw.next_review_at <= ?`);
       params.push(now);
@@ -1171,8 +1367,9 @@ export class LocalEcdictSqlite {
            wbw.tags_json, wbw.source_title, wbw.source_url, wbw.source_domain,
            wbw.custom_context_en, wbw.custom_context_zh, wbw.added_at, wbw.updated_at,
            w.phonetic, w.phonetic_uk, w.phonetic_us, w.definition, w.translation,
-           w.pos, w.collins, w.oxford, w.tag, w.bnc, w.frq, w.exchange,
+           w.pos, w.collins, w.oxford, w.tag, w.cefr, w.bnc, w.frq, w.exchange,
            w.etymology_summary, w.etymology_mnemonic, w.cognates_json, w.examples_json,
+           w.collocations_json, w.exam_senses_json, w.confusables_json, w.usage_note,
            w.source AS dict_source
          FROM wordbook_words wbw
          INNER JOIN words w ON w.word = wbw.word
@@ -1190,6 +1387,8 @@ export class LocalEcdictSqlite {
     return {
       book,
       chapters,
+      cefrCounts,
+      featureCounts,
       entries,
       page,
       pageSize,
@@ -1199,7 +1398,7 @@ export class LocalEcdictSqlite {
   }
 
   /**
-   * Returns a focused study session queue filtered by book, chapter, scope (`due | new | learning | random`),
+   * Returns a focused study session queue filtered by book, chapter, CEFR, feature, scope (`due | new | learning | random`),
    * and customizable batch size (`1..200`), along with exact available count, chapter list, and distractor pool
    * for 4-choice quick quizzes.
    */
@@ -1208,6 +1407,8 @@ export class LocalEcdictSqlite {
     opts?: {
       limit?: number;
       chapter?: string;
+      cefr?: string;
+      feature?: 'all' | 'examSense' | 'confusable' | 'collocation';
       scope?: 'due' | 'new' | 'learning' | 'random';
       countOnly?: boolean;
     },
@@ -1241,6 +1442,7 @@ export class LocalEcdictSqlite {
       whereParts.push('wbw.chapter = ?');
       whereParams.push(chapter);
     }
+    this.appendCefrAndFeatureFilter(whereParts, whereParams, opts?.cefr, opts?.feature);
     if (scope === 'new') {
       whereParts.push("wbw.status = 'new'");
     } else if (scope === 'learning') {
@@ -1291,8 +1493,9 @@ export class LocalEcdictSqlite {
            wbw.tags_json, wbw.source_title, wbw.source_url, wbw.source_domain,
            wbw.custom_context_en, wbw.custom_context_zh, wbw.added_at, wbw.updated_at,
            w.phonetic, w.phonetic_uk, w.phonetic_us, w.definition, w.translation,
-           w.pos, w.collins, w.oxford, w.tag, w.bnc, w.frq, w.exchange,
+           w.pos, w.collins, w.oxford, w.tag, w.cefr, w.bnc, w.frq, w.exchange,
            w.etymology_summary, w.etymology_mnemonic, w.cognates_json, w.examples_json,
+           w.collocations_json, w.exam_senses_json, w.confusables_json, w.usage_note,
            w.source AS dict_source
          FROM wordbook_words wbw
          INNER JOIN words w ON w.word = wbw.word
@@ -1464,7 +1667,17 @@ export class LocalEcdictSqlite {
     return Number(res.changes || 0);
   }
 
-  upsertBaseWord(input: Partial<SeedWordRecord> & { word: string; source?: string }): DictionaryWord {
+  upsertBaseWord(
+    input: Partial<SeedWordRecord> & {
+      word: string;
+      source?: string;
+      cefr?: string;
+      collocations?: DictCollocation[];
+      examSenses?: DictExamSense[];
+      confusables?: DictConfusable[];
+      usageNote?: string;
+    },
+  ): DictionaryWord {
     const norm = normalizeDictWord(input.word);
     if (!norm) throw new Error('无效的英文词条');
     const now = Date.now();
@@ -1477,9 +1690,10 @@ export class LocalEcdictSqlite {
         .prepare(
           `INSERT INTO words (
              word, sw, phonetic, phonetic_uk, phonetic_us, definition, translation, pos,
-             collins, oxford, tag, bnc, frq, exchange, etymology_summary, etymology_mnemonic,
-             cognates_json, examples_json, source, updated_at
-           ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+             collins, oxford, tag, cefr, bnc, frq, exchange, etymology_summary, etymology_mnemonic,
+             cognates_json, examples_json, collocations_json, exam_senses_json, confusables_json,
+             usage_note, source, updated_at
+           ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         )
         .run(
           norm,
@@ -1493,6 +1707,7 @@ export class LocalEcdictSqlite {
           input.collins || 0,
           input.oxford || 0,
           input.tag || '',
+          input.cefr || '',
           input.bnc || 0,
           input.frq || 0,
           input.exchange || '',
@@ -1500,6 +1715,10 @@ export class LocalEcdictSqlite {
           input.etymologyMnemonic || '',
           JSON.stringify(input.cognates || []),
           JSON.stringify(input.examples || []),
+          JSON.stringify(input.collocations || []),
+          JSON.stringify(input.examSenses || []),
+          JSON.stringify(input.confusables || []),
+          input.usageNote || '',
           input.source || 'user-enriched',
           now,
         );
@@ -1516,6 +1735,21 @@ export class LocalEcdictSqlite {
         input.cognates && input.cognates.length > 0 && curCognates.length === 0
           ? input.cognates
           : curCognates;
+      const curCollocations = safeParseJson<DictCollocation[]>(existing.collocations_json, []);
+      const nextCollocations =
+        input.collocations && input.collocations.length > 0 && curCollocations.length === 0
+          ? input.collocations
+          : curCollocations;
+      const curExamSenses = safeParseJson<DictExamSense[]>(existing.exam_senses_json, []);
+      const nextExamSenses =
+        input.examSenses && input.examSenses.length > 0 && curExamSenses.length === 0
+          ? input.examSenses
+          : curExamSenses;
+      const curConfusables = safeParseJson<DictConfusable[]>(existing.confusables_json, []);
+      const nextConfusables =
+        input.confusables && input.confusables.length > 0 && curConfusables.length === 0
+          ? input.confusables
+          : curConfusables;
 
       this.db
         .prepare(
@@ -1529,6 +1763,7 @@ export class LocalEcdictSqlite {
              collins = CASE WHEN collins > 0 THEN collins ELSE ? END,
              oxford = CASE WHEN oxford > 0 THEN oxford ELSE ? END,
              tag = COALESCE(NULLIF(tag, ''), ?),
+             cefr = COALESCE(NULLIF(cefr, ''), ?),
              bnc = CASE WHEN bnc > 0 THEN bnc ELSE ? END,
              frq = CASE WHEN frq > 0 THEN frq ELSE ? END,
              exchange = COALESCE(NULLIF(exchange, ''), ?),
@@ -1536,6 +1771,10 @@ export class LocalEcdictSqlite {
              etymology_mnemonic = COALESCE(NULLIF(etymology_mnemonic, ''), ?),
              cognates_json = ?,
              examples_json = ?,
+             collocations_json = ?,
+             exam_senses_json = ?,
+             confusables_json = ?,
+             usage_note = COALESCE(NULLIF(usage_note, ''), ?),
              updated_at = ?
            WHERE word = ?`,
         )
@@ -1549,6 +1788,7 @@ export class LocalEcdictSqlite {
           input.collins || 0,
           input.oxford || 0,
           input.tag || '',
+          input.cefr || '',
           input.bnc || 0,
           input.frq || 0,
           input.exchange || '',
@@ -1556,6 +1796,10 @@ export class LocalEcdictSqlite {
           input.etymologyMnemonic || '',
           JSON.stringify(nextCognates),
           JSON.stringify(mergedExamples.slice(0, 4)),
+          JSON.stringify(nextCollocations.slice(0, 6)),
+          JSON.stringify(nextExamSenses.slice(0, 3)),
+          JSON.stringify(nextConfusables.slice(0, 4)),
+          input.usageNote || '',
           now,
           norm,
         );
@@ -2053,8 +2297,9 @@ export class LocalEcdictSqlite {
            wbw.tags_json, wbw.source_title, wbw.source_url, wbw.source_domain,
            wbw.custom_context_en, wbw.custom_context_zh, wbw.added_at, wbw.updated_at,
            w.phonetic, w.phonetic_uk, w.phonetic_us, w.definition, w.translation,
-           w.pos, w.collins, w.oxford, w.tag, w.bnc, w.frq, w.exchange,
+           w.pos, w.collins, w.oxford, w.tag, w.cefr, w.bnc, w.frq, w.exchange,
            w.etymology_summary, w.etymology_mnemonic, w.cognates_json, w.examples_json,
+           w.collocations_json, w.exam_senses_json, w.confusables_json, w.usage_note,
            w.source AS dict_source
          FROM wordbook_words wbw
          INNER JOIN words w ON w.word = wbw.word
@@ -2068,56 +2313,7 @@ export class LocalEcdictSqlite {
         .prepare('SELECT book_id FROM wordbook_words WHERE word = ?')
         .all(word) as Array<{ book_id: string }>
     ).map((x) => x.book_id);
-    const baseExamples = safeParseJson<DictExample[]>(r.examples_json, []);
-    const customEn = String(r.custom_context_en || '');
-    const customZh = String(r.custom_context_zh || '');
-    const mergedExamples: DictExample[] = [];
-    if (customEn) mergedExamples.push({ en: customEn, zh: customZh });
-    for (const ex of baseExamples) {
-      if (ex?.en && !mergedExamples.some((m) => m.en === ex.en)) {
-        mergedExamples.push({ en: ex.en, zh: ex.zh || '' });
-      }
-    }
-    return {
-      id: word.toLowerCase(),
-      bookId: String(r.book_id),
-      word,
-      orderIndex: Number(r.order_index || 0),
-      chapter: String(r.chapter || ''),
-      status: ALLOWED_STATUSES.has(String(r.status))
-        ? (String(r.status) as 'new' | 'learning' | 'mastered')
-        : 'new',
-      lookupCount: Math.max(1, Number(r.lookup_count || 1)),
-      reviewCount: Math.max(0, Number(r.review_count || 0)),
-      nextReviewAt: Number(r.next_review_at || 0),
-      userNote: String(r.user_note || ''),
-      tags: safeParseJson<string[]>(r.tags_json, []),
-      sourceTitle: String(r.source_title || ''),
-      sourceUrl: String(r.source_url || ''),
-      sourceDomain: String(r.source_domain || ''),
-      customContextEn: customEn,
-      customContextZh: customZh,
-      addedAt: Number(r.added_at || Date.now()),
-      updatedAt: Number(r.updated_at || Date.now()),
-      phonetic: String(r.phonetic || ''),
-      phoneticUk: String(r.phonetic_uk || ''),
-      phoneticUs: String(r.phonetic_us || ''),
-      definition: String(r.definition || ''),
-      translation: String(r.translation || ''),
-      pos: String(r.pos || ''),
-      collins: Number(r.collins || 0),
-      oxford: Number(r.oxford || 0) === 1 ? 1 : 0,
-      tag: String(r.tag || ''),
-      bnc: Number(r.bnc || 0),
-      frq: Number(r.frq || 0),
-      exchange: String(r.exchange || ''),
-      etymologySummary: String(r.etymology_summary || ''),
-      etymologyMnemonic: String(r.etymology_mnemonic || ''),
-      cognates: safeParseJson<DictCognate[]>(r.cognates_json, []),
-      examples: mergedExamples,
-      dictSource: String(r.dict_source || 'ecdict'),
-      inBookIds,
-    };
+    return this.mapJoinedBookWordRow(r, inBookIds);
   }
 
   updateBookWord(
@@ -2540,12 +2736,15 @@ export class LocalEcdictSqlite {
 
     const coreRows = this.db
       .prepare(
-        `SELECT word, phonetic, definition, translation, pos, collins, oxford, tag, bnc, frq, exchange,
-                etymology_summary, etymology_mnemonic, cognates_json, examples_json
+        `SELECT word, phonetic, phonetic_uk, phonetic_us, definition, translation, pos,
+                collins, oxford, tag, cefr, bnc, frq, exchange,
+                etymology_summary, etymology_mnemonic, cognates_json, examples_json,
+                collocations_json, exam_senses_json, confusables_json, usage_note
          FROM words
          WHERE (bnc > 0 AND bnc <= 30000)
             OR (frq > 0 AND frq <= 30000)
             OR tag != ''
+            OR cefr != ''
             OR oxford = 1
             OR collins > 0
             OR word IN (
@@ -2557,15 +2756,19 @@ export class LocalEcdictSqlite {
       )
       .all() as Array<Record<string, unknown>>;
 
-    // Compact tuple format:
+    // Compact tuple format v4:
     // [0:phonetic, 1:translation, 2:definition, 3:pos, 4:tag, 5:collins, 6:oxford, 7:bnc, 8:frq, 9:exchange,
-    //  10?:etymologySummary, 11?:etymologyMnemonic, 12?:cognates, 13?:examples]
+    //  10?:etymologySummary, 11?:etymologyMnemonic, 12?:cognates, 13?:examples,
+    //  14?:phoneticUk, 15?:phoneticUs, 16?:cefr, 17?:collocations, 18?:examSenses, 19?:confusables, 20?:usageNote]
     const dictObj: Record<string, unknown[]> = {};
     for (const r of coreRows) {
       const w = String(r.word || '');
       if (!w) continue;
+      const basePh = String(r.phonetic || r.phonetic_us || r.phonetic_uk || '');
+      const phUk = String(r.phonetic_uk || '');
+      const phUs = String(r.phonetic_us || '');
       const arr: unknown[] = [
-        String(r.phonetic || ''),
+        basePh,
         String(r.translation || ''),
         String(r.definition || ''),
         String(r.pos || ''),
@@ -2578,18 +2781,39 @@ export class LocalEcdictSqlite {
       ];
       const etymSummary = String(r.etymology_summary || '');
       const etymMnemonic = String(r.etymology_mnemonic || '');
-      const cognatesRaw = String(r.cognates_json || '');
-      const examplesRaw = String(r.examples_json || '');
-      const hasExtra =
-        Boolean(etymSummary) ||
-        Boolean(etymMnemonic) ||
-        (cognatesRaw !== '' && cognatesRaw !== '[]') ||
-        (examplesRaw !== '' && examplesRaw !== '[]');
-      if (hasExtra) {
-        arr.push(etymSummary);
-        arr.push(etymMnemonic);
-        arr.push(safeParseJson<DictCognate[]>(cognatesRaw, []).slice(0, 4));
-        arr.push(safeParseJson<DictExample[]>(examplesRaw, []).slice(0, 2));
+      const cognates = safeParseJson<DictCognate[]>(String(r.cognates_json || ''), []).slice(0, 4);
+      const examples = safeParseJson<DictExample[]>(String(r.examples_json || ''), []).slice(0, 2);
+      const cefr = String(r.cefr || '');
+      const collocations = safeParseJson<DictCollocation[]>(String(r.collocations_json || ''), []).slice(0, 5);
+      const examSenses = safeParseJson<DictExamSense[]>(String(r.exam_senses_json || ''), []).slice(0, 2);
+      const confusables = safeParseJson<DictConfusable[]>(String(r.confusables_json || ''), []).slice(0, 3);
+      const usageNote = String(r.usage_note || '');
+      const diffUk = phUk && phUk !== basePh ? phUk : '';
+      const diffUs = phUs && phUs !== basePh ? phUs : '';
+
+      const extSlots: unknown[] = [
+        etymSummary,
+        etymMnemonic,
+        cognates,
+        examples,
+        diffUk,
+        diffUs,
+        cefr,
+        collocations,
+        examSenses,
+        confusables,
+        usageNote,
+      ];
+      while (extSlots.length > 0) {
+        const tail = extSlots[extSlots.length - 1];
+        if (tail === '' || (Array.isArray(tail) && tail.length === 0)) {
+          extSlots.pop();
+        } else {
+          break;
+        }
+      }
+      if (extSlots.length > 0) {
+        arr.push(...extSlots);
       }
       dictObj[w] = arr;
     }
@@ -2610,8 +2834,8 @@ export class LocalEcdictSqlite {
     });
 
     const ecdictCoreJson = JSON.stringify({
-      schemaVersion: 'lumina-ext-ecdict-v1',
-      source: 'ECDICT (MIT) + Exam Wordlists',
+      schemaVersion: 'lumina-ext-ecdict-v4',
+      source: 'ECDICT (MIT) + Curated Lexical v4',
       wordCount: Object.keys(dictObj).length,
       lemmaCount: Object.keys(lemmasObj).length,
       dict: dictObj,
